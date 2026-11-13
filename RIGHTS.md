@@ -216,6 +216,14 @@ product fixture, helper, document, workbook, image or font program is imported, 
 fixture script was not copied. Their review images are Word 2024 prints of these packages and of
 a Docxodus output made from them.
 
+The two note-citation redline cases for Docxodus #1701 contain original Heron pond and Kestrel
+text and literal OOXML authored in `bench/redline_fixtures.py`. No product fixture, helper,
+document, image or font program is imported, and the reproduction scripts attached to the issue
+were not used. The Word 2024 behaviour the new assertion encodes was measured on separately
+authored probe documents and confirmed on each case's own files; their review images are
+Docxodus HTML renders of these packages and of Docxodus outputs made from them. No Word output
+is included.
+
 The two Strict-conformance redline cases for Docxodus #1268 contain original Ledger text and
 literal OOXML authored in `bench/redline_fixtures.py`. No product fixture, helper, document or
 font program is imported. Their review images are LibreOffice renders of these packages and of

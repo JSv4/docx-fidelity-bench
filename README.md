@@ -1,3 +1,11 @@
+`redline-v60` adds a footnote pair for Docxodus #1701: two cited paragraphs are replaced whole, so
+the redline holds two deleted and two inserted citations, and each must name a note of its own;
+the control edits one word in each paragraph and keeps both citations. A new `note-citations`
+assertion (metric contract 38) requires every footnote and endnote reference of the raw redline
+to name one content note that no other reference names: Word 2024 refuses a document in which
+two references share a note, and neither round trip sees it. See
+[the redline notes](docs/REDLINE.md#notes-whose-citations-the-comparison-does-not-keep-docxodus-1701).
+
 `core-v181` adds two inputs for [Docxodus #1710](https://github.com/JSv4/Docxodus/issues/1710): the plain fraction, inline and display, in a document whose `settings.xml` holds the math settings block Word 2024 writes into every document it saves (`m:brkBin`, `m:brkBinSub`, `m:smallFrac`, `m:dispDef`, `m:lMargin`, `m:rMargin`, `m:defJc`, `m:wrapIndent`, `m:intLim`, `m:naryLim`), each at the value it has when absent. Word draws them exactly as `plain-math-fraction-inline` and `plain-math-fraction-display`, which differ only by that block and are their controls. Docxodus 15.1.0 draws the controls and replaces both new equations with a `[MATH]` placeholder, so the existing `math-expression` HTML assertion and the PDF token inventory fail; no new assertion is needed. All earlier DOCX files remain byte-identical. The redline suite is unchanged. New reference registration and full-suite scoring remain pending.
 
 `editor-ui-v3` adds eight browser cases for four Docxodus editor defects, each reproducer with a control that differs
