@@ -1,3 +1,10 @@
+The two table range-boundary cases for Docxodus #1737 (`table-range-boundaries`,
+`table-range-boundaries-control`) contain original Medlar labels and literal OOXML authored in
+`bench/fixtures.py`. No product fixture, helper, document, image or font program is imported, and
+no reporter attachment was opened or used. The review renders under
+`docs/results/table-range-boundaries/` show only Times New Roman copies of these authored inputs,
+printed by Word 2024 and exported by Docxodus with installed fonts.
+
 The eight editor cases for Docxodus #1911, #1912, #1914 and #1916 contain original harbour text, field instructions,
 list numbering, clipboard markup and literal OOXML authored in `bench/editor_fixtures.py`; the pasted link's address
 is the reserved `https://example.com/berths`. No product fixture, test, helper, document, image or font program is

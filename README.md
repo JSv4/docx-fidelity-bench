@@ -1,3 +1,13 @@
+`core-v182` adds an original Medlar table and a control for [Docxodus #1737](https://github.com/JSv4/Docxodus/issues/1737):
+40 bordered rows taller than a Letter page, each holding a tracked custom XML insertion range
+(`w:customXmlInsRangeStart`/`w:customXmlInsRangeEnd`) between its first and second cells, beside the
+same table without the ranges. Word 2024 prints both alike in final view and in All Markup, on
+three pages (rows 1–19, 20–38, 39–40) with no mark for the ranges; Word-adjudicated whole-page
+`marker-region` assertions pin those pages in the final print. Each case's PDF companion prints the
+All Markup balloon profile and must hold every Medlar label exactly once on the paper, so a renderer
+that cannot split the table there fails it. All earlier DOCX files remain byte-identical.
+LibreOffice references are pending. See [the evidence and limits](docs/results/table-range-boundaries/README.md).
+
 `redline-v60` adds a footnote pair for Docxodus #1701: two cited paragraphs are replaced whole, so
 the redline holds two deleted and two inserted citations, and each must name a note of its own;
 the control edits one word in each paragraph and keeps both citations. A new `note-citations`
