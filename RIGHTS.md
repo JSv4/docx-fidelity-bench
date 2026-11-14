@@ -1,3 +1,8 @@
+The four rewritten-clause redline cases for Docxodus #1739 contain original clause text
+(pseudo-legal word lists and invented `aword`-style tokens) and literal OOXML authored in
+`bench/redline_fixtures.py`. No product fixture, helper, document or font program is imported,
+and no reporter attachment was opened or used.
+
 The four off-paper content cases for Docxodus #1733 and #1734 contain original Pawpaw and Wolfberry
 labels and literal OOXML authored in `bench/fixtures.py`. No product fixture, helper, document, image
 or font program is imported, and no reporter attachment was opened or used. Their review sheet shows
