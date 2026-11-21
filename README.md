@@ -1,3 +1,19 @@
+`redline-v63` adds fourteen reproducers and twelve controls for [Docxodus #1809](https://github.com/JSv4/Docxodus/issues/1809),
+[#1810](https://github.com/JSv4/Docxodus/issues/1810) and [#1812](https://github.com/JSv4/Docxodus/issues/1812). Six
+merge, move or split the paragraph that holds a section break whose header the last section inherits, as the revision
+turns two sections into one; each control makes the same merge, move or split on a paragraph without the break. Seven
+change only a table's content controls (a row wrapped in a new control, a control renamed beside an edit, a row moved
+into the next control, a cell given a row-level control) or keep them beside an edit. Thirteen are consolidations: two
+reviewers editing a table with a controlled row, and a reviewer's comment or bookmark beside another reviewer's edit or
+table formatting, or a control holding only a bookmark between two rows another two reviewers edit. Docxodus main
+c70ea5e9 fails every reproducer and passes every control: it lost the header or the first section, kept revised controls
+on reject or replaced a table whole, kept the base's table, and dropped the comments and bookmarks. A scoring-only merge
+of the fixes ([#1820](https://github.com/JSv4/Docxodus/pull/1820), [#1826](https://github.com/JSv4/Docxodus/pull/1826)
+and [#1827](https://github.com/JSv4/Docxodus/pull/1827)) passes all twenty-six. No new assertion or
+metric contract is added. The comparison's preserved-input-revisions shape of #1809 is not benched, since the adapter
+never preserves input revisions. All earlier DOCX files remain byte-identical, and the PDF suite stays `core-v185`. See
+[the redline notes](docs/REDLINE.md#break-paragraphs-merged-moved-or-split-content-control-changes-reviewers-markers-docxodus-1809-1810-1812).
+
 `core-v185` adds three original cases for [Docxodus #1735](https://github.com/JSv4/Docxodus/issues/1735) and [#1736](https://github.com/JSv4/Docxodus/issues/1736), paragraphs longer than a page that could not be broken across pages. `inline-text-box-paragraph` puts a 150 by 60pt legacy text box in the line flow of 78 Bryony lines; its control `inline-text-box-paragraph-control` drops the box. `late-wrapped-paragraph-square-offset-after-30` places the Chive square tile by a column offset that puts its right edge on the column's; its control is the existing right-aligned `late-wrapped-paragraph-square-right-after-30`, and it reuses that case's assertions. Word 2024 breaks both paragraphs like their controls, keeps the box whole on page 2's last line and prints the offset tile at the top of page 2's part of the paragraph. Docxodus 16.0.0 refuses both inputs with clipped body content. Regions hold Word 2024's word boxes; the box's fill is Word-adjudicated. All earlier DOCX files remain byte-identical. The redline suite is unchanged. LibreOffice references and full-suite scoring are pending. See [the evidence and limits](docs/results/long-paragraph-inline-boxes/README.md).
 
 `redline-v62` adds four comparison cases for [Docxodus #1739](https://github.com/JSv4/Docxodus/issues/1739):
