@@ -2,8 +2,9 @@
 // colour and decoration declarations through the Python contract (Docxodus #1870).
 //
 // The validate workflow has no browser, so this test also records what the observer saw in
-// tests/link-style-observations.json, bound to the observer's source digest; test_html_style.py
-// replays that record in CI and fails once the observer changes until this test records it again:
+// tests/link-style-observations.json, bound to the digests of the observer and of this file;
+// test_html_style.py replays that record in CI and fails once either changes until this test records
+// it again:
 //   LINK_STYLE_RECORD=1 DOCXODUS_SOURCE_ROOT=... node --test tests/test-link-style-browser.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,6 +57,11 @@ const paintProbes = [
   ['underlined SVG text element', svgRed('', '<text x="0" y="28" style="font:24px serif;fill:#f00;text-decoration:underline"><tspan style="fill:#000">WisteriaCourt</tspan></text>'), true],
   ['underlined SVG root', svgRed('style="text-decoration:underline;fill:#f00"', '<text x="0" y="28" style="font:24px serif"><tspan style="fill:#000">WisteriaCourt</tspan></text>'), true],
   ['HTML in an SVG foreign object, in an underlined link', `<p><a href="#x" style="color:#000;${RED}">${svgRed('', '<foreignObject x="0" y="0" width="400" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#000">WisteriaCourt</div></foreignObject>')}</a></p>`, false],
+  ['underlined outer SVG around a nested SVG', svgRed('style="text-decoration:underline;fill:#f00"', '<svg width="400" height="40" style="overflow:visible"><text x="0" y="28" style="font:24px serif"><tspan style="fill:#000">WisteriaCourt</tspan></text></svg>'), true],
+  ['SVG text line with a transparent decoration colour', svgRed('', '<text x="0" y="28" style="font:24px serif;fill:#f00;text-decoration:underline;text-decoration-color:transparent"><tspan style="fill:#000">WisteriaCourt</tspan></text>'), true],
+  ['MathML in an underlined link', `<p><a href="#x" style="color:#000;${RED}"><math><mi>WisteriaCourt</mi></math></a></p>`, false],
+  ['underlined MathML root', `<p><math style="color:#000;${RED}"><mi>WisteriaCourt</mi></math></p>`, true],
+  ['inline box in an underlined paragraph', `<p style="${RED}"><span style="display:-webkit-inline-box">WisteriaCourt</span></p>`, false],
 ];
 const colour = (equals, body, failed) => ({ declarations: [{ type: 'marker-computed-style', version: 1, marker: 'WisteriaCourt', property: 'color', equals }],
   body, failed: failed ? ['WisteriaCourt color'] : [] });
@@ -102,6 +108,9 @@ const CASES = [
     '<defs><linearGradient id="g"><stop offset="0" stop-color="#000"/></linearGradient></defs>' +
     '<text x="0" y="20" style="font:16px serif;fill:url(#g)">WisteriaCourt</text></svg>', true) },
   { name: 'half-transparent text', ...colour('rgb(0, 0, 0)', '<p style="color:rgba(0, 0, 0, 0.5)">WisteriaCourt</p>', true) },
+  // Text placed directly in a <foreignObject> is laid out as HTML and paints with its colour, not a fill.
+  { name: 'text directly in an SVG foreign object', ...colour('rgb(0, 0, 238)', '<svg width="400" height="40" xmlns="http://www.w3.org/2000/svg">' +
+    '<foreignObject width="400" height="40" style="color:#0000ee;fill:#000">WisteriaCourt</foreignObject></svg>', false) },
   ...paintProbes.map(([name, body, painted]) => ({ name, body, painted, failed: painted ? ['WisteriaCourt text-decoration-line'] : [],
     declarations: [{ type: 'marker-computed-style', version: 1, marker: 'WisteriaCourt', property: 'text-decoration-line', equals: 'none' }] })),
 ];
@@ -147,18 +156,23 @@ test('link colour and painted decoration observations pass correct renderings, f
       const { facts, failed } = await replay(browser, html, declarations);
       assert.deepEqual(failed, c.failed, c.name);
       if (c.painted !== undefined) {
+        // The reported lines themselves, apart from the marker's geometry, must say what the screenshot shows.
+        const lines = facts.observations[0].computedStyle?.['text-decoration-line'];
+        assert.ok(lines?.length && lines.every(value => (value !== 'none') === c.painted), c.name + ': reported lines');
         assert.equal((await redPixels(browser, html)) > 20, c.painted, c.name + ': painted red line');
       }
       recorded.push({ name: c.name, ...(c.id ? { id: c.id } : {}), declarations, html, failed: c.failed,
         ...(c.painted !== undefined ? { painted: c.painted } : {}), observations: facts.observations });
     }
-    const inspectorSha256 = createHash('sha256').update(readFileSync(new URL('../bench/html_browser.mjs', import.meta.url))).digest('hex');
+    const digest = url => createHash('sha256').update(readFileSync(url)).digest('hex');
+    const inspectorSha256 = digest(new URL('../bench/html_browser.mjs', import.meta.url)), testSha256 = digest(new URL(import.meta.url));
     if (process.env.LINK_STYLE_RECORD) {
-      writeFileSync(RECORD, JSON.stringify({ schema: 1, inspectorSha256, browserVersion: browser.version(), cases: recorded }, null, 2) + '\n');
+      writeFileSync(RECORD, JSON.stringify({ schema: 1, inspectorSha256, testSha256, browserVersion: browser.version(), cases: recorded }, null, 2) + '\n');
     } else {
-      // The committed record must come from this observer and hold these cases.
+      // The committed record must come from this observer and this file, and hold these cases.
       const committed = JSON.parse(readFileSync(RECORD, 'utf8'));
       assert.equal(committed.inspectorSha256, inspectorSha256, 'Record the observations again: LINK_STYLE_RECORD=1');
+      assert.equal(committed.testSha256, testSha256, 'Record the observations again: LINK_STYLE_RECORD=1');
       const strip = cases => cases.map(({ observations, ...rest }) => rest);
       assert.deepEqual(strip(committed.cases), strip(recorded), 'Record the observations again: LINK_STYLE_RECORD=1');
     }

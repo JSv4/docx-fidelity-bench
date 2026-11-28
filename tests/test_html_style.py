@@ -153,17 +153,67 @@ class ComputedLinkStyle(unittest.TestCase):
 class RecordedLinkStyleObservations(unittest.TestCase):
     """Replay what the real browser observer saw (tests/test-link-style-browser.mjs records it).
 
-    The validate workflow runs no browser. This record is bound to the observer's source digest, so CI
-    fails once bench/html_browser.mjs changes until the browser test records it again."""
+    The validate workflow runs no browser. This record is bound to the digests of the observer and of the
+    browser test, and must hold every case below, so CI fails once bench/html_browser.mjs or the test
+    changes until the browser test records it again, and fails if a case goes missing from the record."""
+
+    CASES = [
+        'correct contents',
+        'correct contents, control',
+        'correct contents in oklch() and color(srgb) notation',
+        'review mutant (a): black, underlined entries',
+        'review mutant (b): entries in the link blue, underlined',
+        'underline from the paragraph',
+        'outside link drawn black',
+        'outside link drawn as black SVG text in a blue, underlined link',
+        'correct simple fields',
+        'correct simple fields, WisteriaArbor as black SVG text in a default link',
+        "review mutant (b'): WisteriaArbor as a link-blue underlined link",
+        'WisteriaArbor in the Hyperlink style',
+        'WisteriaPergola as black SVG text in a blue, underlined link',
+        'SVG text filled with the link colour',
+        'SVG text filled with a gradient',
+        'half-transparent text',
+        'text directly in an SVG foreign object',
+        'inline child of an underlined link',
+        'underlined paragraph around a link',
+        'underlined flex container',
+        'underlined grid container',
+        'inline block in an underlined link',
+        'inline table in an underlined paragraph',
+        'inline flex box in an underlined paragraph',
+        'inline grid in an underlined paragraph',
+        'float in an underlined paragraph',
+        'float in an underlined flex container',
+        'absolutely positioned in an underlined paragraph',
+        'fixed in an underlined paragraph',
+        'underlined link without a box',
+        'blink line',
+        'transparent line',
+        'no decoration',
+        'SVG text in an underlined link',
+        'underlined SVG text element',
+        'underlined SVG root',
+        'HTML in an SVG foreign object, in an underlined link',
+        'underlined outer SVG around a nested SVG',
+        'SVG text line with a transparent decoration colour',
+        'MathML in an underlined link',
+        'underlined MathML root',
+        'inline box in an underlined paragraph',
+    ]
+
 
     def setUp(self):
         from bench.common import ROOT, digest, read_json
         self.record = read_json(ROOT / 'tests/link-style-observations.json')
         self.observer = digest(ROOT / 'bench/html_browser.mjs')
+        self.test = digest(ROOT / 'tests/test-link-style-browser.mjs')
         self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases'] if c['id'].startswith('field-link-')}
 
     def test_the_record_comes_from_the_current_observer(self):
         self.assertEqual(self.record['inspectorSha256'], self.observer,
+                         'Record again: LINK_STYLE_RECORD=1 node --test tests/test-link-style-browser.mjs')
+        self.assertEqual(self.record['testSha256'], self.test,
                          'Record again: LINK_STYLE_RECORD=1 node --test tests/test-link-style-browser.mjs')
 
     def test_recorded_observations_give_the_expected_verdicts(self):
@@ -183,18 +233,11 @@ class RecordedLinkStyleObservations(unittest.TestCase):
                     failed.append(f"{declaration['marker']} {declaration['property']}")
             self.assertEqual(failed, case['failed'], case['name'])
             if 'painted' in case:
+                # A probe's verdict says something about its lines only when its marker is plainly visible.
+                self.assertTrue(html_artifacts.marker_geometry_pass(declarations[0], case['observations'][0], 0), case['name'])
                 lines = case['observations'][0]['computedStyle']['text-decoration-line']
                 self.assertEqual(lines != ['none'], case['painted'], case['name'])
 
-    def test_the_record_covers_the_review_mutants_svg_text_and_each_propagation_stop(self):
-        names = {c['name'] for c in self.record['cases']}
-        for name in ["review mutant (a): black, underlined entries", "review mutant (b): entries in the link blue, underlined",
-                     "review mutant (b'): WisteriaArbor as a link-blue underlined link",
-                     'WisteriaPergola as black SVG text in a blue, underlined link',
-                     'correct simple fields, WisteriaArbor as black SVG text in a default link',
-                     'inline table in an underlined paragraph', 'inline flex box in an underlined paragraph',
-                     'inline grid in an underlined paragraph', 'float in an underlined paragraph',
-                     'absolutely positioned in an underlined paragraph', 'fixed in an underlined paragraph',
-                     'underlined flex container', 'underlined grid container', 'SVG text in an underlined link']:
-            self.assertIn(name, names)
+    def test_the_record_holds_every_case_of_the_browser_test(self):
+        self.assertEqual([c['name'] for c in self.record['cases']], self.CASES)
         self.assertEqual({c['id'] for c in self.record['cases'] if 'id' in c}, set(self.cases))

@@ -93,26 +93,28 @@ Other properties and malformed values are rejected. The same independent browser
 marker, read from the fragment's parent element:
 
 - `font-size` is its computed value.
-- `color` is the colour the text is drawn in: the computed `color` of HTML text and the computed `fill`
-  of SVG text. A colour the browser writes in another notation, such as `oklch()`, `lab()` or
+- `color` is the colour the text is drawn in: the computed `color` of HTML and MathML text (and of text
+  placed directly in a `<foreignObject>`, which is laid out as HTML) and the computed `fill` of SVG text. A colour the browser writes in another notation, such as `oklch()`, `lab()` or
   `color(srgb …)`, is drawn on a canvas and reported as the `rgb(R, G, B)` it paints, or `rgba(…)` when
   it is not opaque. A paint that is not a colour, such as an SVG gradient, is reported unchanged, so it
   cannot match.
 - `text-decoration-line` is not inherited: an ancestor's line, such as a link's default underline, is
   drawn through an inline child whose own computed value is `none`. So the observer reports the union of
   the lines of the parent element and of every ancestor whose decoration reaches the text. In HTML it
-  stops at the first inline block, inline table, inline flex or grid box, float, or absolutely or fixed
-  positioned box, which an outer decoration does not enter. An `<svg>` in HTML is a replaced element:
-  no HTML ancestor decorates its text, while the SVG elements down to the text, the `<svg>` included, do,
-  so the observer stops there. An element with `display: contents` adds no line, nor does a `blink` line,
-  which is never drawn, or an HTML line whose `text-decoration-color` is fully transparent.
+  stops at the first inline block, inline table, inline flex or grid box, `-webkit-inline-box`, float, or
+  absolutely or fixed positioned box, which an outer decoration does not enter. No HTML ancestor
+  decorates the text inside an `<svg>` or `<math>` placed in HTML, while every element between that
+  outermost `<svg>` or `<math>` and the text does: the root itself, a nested `<svg>`, and HTML inside a
+  `<foreignObject>`. So the observer stops at that outermost root. An element with `display: contents`
+  adds no line, nor does a `blink` line, which is never drawn, or a line whose `text-decoration-color` is
+  fully transparent, except in SVG, which draws its lines with the fill.
 
 Python requires every value to match, in addition to a positive range fully contained in the final
 viewport and each clipping ancestor. A missing observation is unmeasured; an observed mismatch or clipped
 marker is a measured failure. This does not claim to inspect every character's font across the whole
 document or to measure paint occlusion. A colour check reads the computed colour or fill, not the pixels:
-a paint override such as `-webkit-text-fill-color`, a `::first-line` rule, opacity, `fill-opacity` or a
-filter is outside it. A
+a paint override such as `-webkit-text-fill-color`, a `::first-line` rule, opacity, `fill-opacity`, an SVG
+`stroke` drawn around the glyphs, or a filter is outside it. A
 decoration check names the lines, not their colour, style or thickness; a line drawn some other way, such
 as a border, and lines a `::first-line` rule draws are outside it. The source-bound observer, browser
 policy and artifact identities are unchanged. `tests/test-link-style-browser.mjs` checks these rules

@@ -1,6 +1,7 @@
 {
   "schema": 1,
-  "inspectorSha256": "bee0d1af4328a2baa190fad4c6cbd79a548b8ed509b8868937c92e9f95a0fe95",
+  "inspectorSha256": "9f53107c12f03cb758b1be09a2d82758ee1c53ea8da87c78a16a8ec7f1690970",
+  "testSha256": "c9a260380d3660ca070021555c824f76dd91bcb8075aaa08a1684499887b25b6",
   "browserVersion": "158.0.8127.36",
   "cases": [
     {
@@ -3700,6 +3701,102 @@
       ]
     },
     {
+      "name": "text directly in an SVG foreign object",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "color",
+          "equals": "rgb(0, 0, 238)"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><svg width=\"400\" height=\"40\" xmlns=\"http://www.w3.org/2000/svg\"><foreignObject width=\"400\" height=\"40\" style=\"color:#0000ee;fill:#000\">WisteriaCourt</foreignObject></svg></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [
+            {
+              "overflowY": "hidden",
+              "overflowX": "hidden",
+              "before": [
+                20,
+                20,
+                110,
+                37
+              ],
+              "clipBefore": [
+                20,
+                20,
+                420,
+                60
+              ],
+              "scrollHeight": 40,
+              "clientHeight": 40,
+              "clipAfter": [
+                20,
+                20,
+                420,
+                60
+              ]
+            },
+            {
+              "overflowY": "hidden",
+              "overflowX": "hidden",
+              "before": [
+                20,
+                20,
+                110,
+                37
+              ],
+              "clipBefore": [
+                20,
+                20,
+                420,
+                60
+              ],
+              "scrollHeight": 40,
+              "clientHeight": 40,
+              "clipAfter": [
+                20,
+                20,
+                420,
+                60
+              ]
+            }
+          ],
+          "computedStyle": {
+            "color": [
+              "rgb(0, 0, 238)"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
       "name": "inline child of an underlined link",
       "declarations": [
         {
@@ -4768,6 +4865,302 @@
               ]
             }
           ],
+          "computedStyle": {
+            "text-decoration-line": [
+              "none"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "underlined outer SVG around a nested SVG",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "text-decoration-line",
+          "equals": "none"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><svg width=\"400\" height=\"40\" xmlns=\"http://www.w3.org/2000/svg\" style=\"text-decoration:underline;fill:#f00\"><svg width=\"400\" height=\"40\" style=\"overflow:visible\"><text x=\"0\" y=\"28\" style=\"font:24px serif\"><tspan style=\"fill:#000\">WisteriaCourt</tspan></text></svg></svg></body></html>",
+      "failed": [
+        "WisteriaCourt text-decoration-line"
+      ],
+      "painted": true,
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [
+            {
+              "overflowY": "hidden",
+              "overflowX": "hidden",
+              "before": [
+                20,
+                27,
+                155,
+                53
+              ],
+              "clipBefore": [
+                20,
+                20,
+                420,
+                60
+              ],
+              "scrollHeight": 40,
+              "clientHeight": 40,
+              "clipAfter": [
+                20,
+                20,
+                420,
+                60
+              ]
+            }
+          ],
+          "computedStyle": {
+            "text-decoration-line": [
+              "underline"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            27,
+            155,
+            53
+          ],
+          "after": [
+            20,
+            27,
+            155,
+            53
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SVG text line with a transparent decoration colour",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "text-decoration-line",
+          "equals": "none"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><svg width=\"400\" height=\"40\" xmlns=\"http://www.w3.org/2000/svg\" ><text x=\"0\" y=\"28\" style=\"font:24px serif;fill:#f00;text-decoration:underline;text-decoration-color:transparent\"><tspan style=\"fill:#000\">WisteriaCourt</tspan></text></svg></body></html>",
+      "failed": [
+        "WisteriaCourt text-decoration-line"
+      ],
+      "painted": true,
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [
+            {
+              "overflowY": "hidden",
+              "overflowX": "hidden",
+              "before": [
+                20,
+                27,
+                155,
+                53
+              ],
+              "clipBefore": [
+                20,
+                20,
+                420,
+                60
+              ],
+              "scrollHeight": 40,
+              "clientHeight": 40,
+              "clipAfter": [
+                20,
+                20,
+                420,
+                60
+              ]
+            }
+          ],
+          "computedStyle": {
+            "text-decoration-line": [
+              "underline"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            27,
+            155,
+            53
+          ],
+          "after": [
+            20,
+            27,
+            155,
+            53
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MathML in an underlined link",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "text-decoration-line",
+          "equals": "none"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"#x\" style=\"color:#000;text-decoration:underline;text-decoration-color:#ff0000\"><math><mi>WisteriaCourt</mi></math></a></p></body></html>",
+      "failed": [],
+      "painted": false,
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [],
+          "computedStyle": {
+            "text-decoration-line": [
+              "none"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "underlined MathML root",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "text-decoration-line",
+          "equals": "none"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><math style=\"color:#000;text-decoration:underline;text-decoration-color:#ff0000\"><mi>WisteriaCourt</mi></math></p></body></html>",
+      "failed": [
+        "WisteriaCourt text-decoration-line"
+      ],
+      "painted": true,
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [],
+          "computedStyle": {
+            "text-decoration-line": [
+              "underline"
+            ]
+          },
+          "blockText": "WisteriaCourt",
+          "before": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            110,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inline box in an underlined paragraph",
+      "declarations": [
+        {
+          "type": "marker-computed-style",
+          "version": 1,
+          "marker": "WisteriaCourt",
+          "property": "text-decoration-line",
+          "equals": "none"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p style=\"text-decoration:underline;text-decoration-color:#ff0000\"><span style=\"display:-webkit-inline-box\">WisteriaCourt</span></p></body></html>",
+      "failed": [],
+      "painted": false,
+      "observations": [
+        {
+          "index": 0,
+          "marker": "WisteriaCourt",
+          "matches": 1,
+          "text": "WisteriaCourt",
+          "ports": [],
           "computedStyle": {
             "text-decoration-line": [
               "none"

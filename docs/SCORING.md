@@ -168,17 +168,19 @@ Version 1 `marker-computed-style` adds exact computed-style checks for unique HT
 fragment of the marker must have the declared value, and the marker must have positive, accessible
 geometry under the same clipping policy as readability assertions. Mixed styles cannot pass by reporting
 only the first fragment. A font size is the computed value of the fragment's element. A colour is the
-colour the text is drawn in: the computed `color` of HTML text, or the `fill` of SVG text, written as the
-sRGB `rgb()` it paints whatever notation the page used. A decoration line is not inherited: a link's
+colour the text is drawn in: the computed `color` of HTML and MathML text, or the `fill` of SVG text,
+written as the sRGB `rgb()` it paints whatever notation the page used. A decoration line is not inherited: a link's
 underline is painted through a child element whose own computed value is `none`. So the observer reports
 the lines painted on the text, the union of the lines of the fragment's element and of each ancestor
 whose decoration reaches it. In HTML that stops at an inline block, a float or an absolutely or fixed
-positioned box. Text in an `<svg>` takes lines only from SVG elements, the `<svg>` included, since no
-HTML decoration reaches into it. An element with `display: contents`, a `blink` line and a fully
+positioned box. Text in an `<svg>` or `<math>` placed in HTML takes lines only from the elements inside
+that outermost root and the root itself (SVG elements, and HTML inside a `<foreignObject>`), since no HTML
+decoration around it reaches in. An element with `display: contents`, a `blink` line and a fully
 transparent line add nothing; `none` means no line reaches the text. `docs/ADAPTERS.md` gives the rules;
 `tests/test-link-style-browser.mjs` checks each against what Chrome paints. The colour check reads the
 computed colour, not pixels, and the decoration check names lines, not their colour or thickness. A
-colour or line that a `::first-line` rule gives the text, or an underline drawn as a border, is outside them. `font-size` declarations are read
+colour or line that a `::first-line` rule gives the text, an SVG `stroke` around the glyphs, or an underline
+drawn as a border, is outside them. `font-size` declarations are read
 as before. These checks remain separate from PDF scores.
 
 Version 1 `marker-block-width` compares the content-box width of a unique marker's nearest block with
