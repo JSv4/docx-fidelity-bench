@@ -21,10 +21,16 @@ field's characters (`tests/test_direction_marks.py`). The right-to-left control 
 break was, so each label still has a line of its own: the order of two right-to-left runs sharing a line is a
 separate question the reproducer never asks. Every case pins each label to its page with a whole-page
 `marker-region` check, so a page break that a renderer dropped, or a label it printed glued to `#x200e`, fails too.
-The line break that writes the left-to-right mark is pinned as well: a `marker-reference-position` check requires
-`TamariskBeacon` and `TamariskSounding`, the words after it, to start where the LibreOffice reference starts them,
-within 0.5pt. A renderer that lost the break while moving the text, and printed both words on one line, would
-otherwise pass every check.
+The line break in each left-to-right paragraph, which writes the left-to-right mark, is pinned as well: a
+`marker-reference-position` check requires `TamariskBeacon` and `TamariskSounding`, the words after it, to start
+where the LibreOffice reference starts them, within 0.5pt, in the reproducers and in their controls. A renderer that
+lost the break while moving the text, and printed both words on one line, would otherwise pass every check. That
+moves the word up a whole line (14.25pt in Docxodus, 14.5pt in LibreOffice) and right by the first word's width (66
+to 78pt), far outside the tolerance. The 0.5pt is the suite's usual marker tolerance, and Docxodus meets it with
+little margin: its first line sits 0.25pt below LibreOffice's and its line pitch is 0.25pt shorter, so the two
+offsets cancel on the second line (0.003pt). A renderer whose line metrics differ by more than about half a point
+would fail this check with the break kept. The right-to-left control's line break, which writes a right-to-left
+mark, is not pinned: its reproducer has a page break in that place, so the pair could not carry the same check.
 
 ## Measurements
 
@@ -56,7 +62,8 @@ mark characters and the printed names:
 | `direction-mark-page-split-ltr` | `#x200e` ×1 | U+200E ×1 | none |
 | `direction-mark-page-split-rtl` | `#x200f` ×5 | U+200F ×5 | fix: `\u200f`, `\u200fTamariskMole` |
 | `direction-mark-field-link-line-break` | `#x200e` ×1 | U+200E ×1 | none |
-| each control | U+200E ×1 (U+200F ×6 right to left) | the same | right to left: `\u200f`, `\u200fTamariskMole` |
+| left-to-right and field-link controls | U+200E ×1 | the same | none |
+| right-to-left control | U+200F ×6 (no U+200E) | the same | `\u200f`, `\u200fTamariskMole` |
 
 Neither build prints a mark's name in any control, and the fix never does. Poppler keeps U+200F in the raw words of
 the right-to-left pages and reports none for the left-to-right mark after a line break.

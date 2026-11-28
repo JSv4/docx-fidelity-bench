@@ -5,8 +5,8 @@ paragraph that a page break splits, `direction-mark-page-split-rtl` a right-to-l
 that a page break splits, and `direction-mark-field-link-line-break` a link holding a line break inside a HYPERLINK
 field's result; the controls drop the page break (the right-to-left one puts a line break in its place) or the field.
 The visible-word inventory leaves the marks out but counts the printed words, a whole-page `marker-region` check
-pins each label to its page, and a `marker-reference-position` check pins the word after each line break that writes
-a mark. In unscored public-API captures Docxodus 9af576ec fails the three reproducers and the fix
+pins each label to its page, and a `marker-reference-position` check pins the word after each line break in a
+left-to-right paragraph. In unscored public-API captures Docxodus 9af576ec fails the three reproducers and the fix
 ([JSv4/Docxodus#1866](https://github.com/JSv4/Docxodus/pull/1866), merged with head d368acdc) passes the mandatory
 checks of all six;
 all six LibreOffice references are eligible. The field-link case's raster stays below close until Docxodus #1869 (an
