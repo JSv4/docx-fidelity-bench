@@ -121,6 +121,19 @@ policy and artifact identities are unchanged. `tests/test-link-style-browser.mjs
 against what Chrome paints; it needs a browser, so it runs locally, and CI replays its committed
 observations (`tests/link-style-observations.json`), which are bound to the observer's source digest.
 
+Version 1 `marker-dom-attribute` declares a unique `marker`, an `attribute` (a lower-case attribute name)
+and `equals`: the exact value, or `null`. The independent browser observer records `attribute`, the value
+of that attribute on the nearest element around each visible fragment of the marker that carries it
+(`Element.closest`), read from the document the browser built after parsing the delivered HTML, or `null`
+when no element around the fragment carries it. Python requires every fragment's value to equal `equals`,
+so `null` means no element around the marker carries the attribute, and the marker to pass the readable
+geometry policy. An empty attribute value is a value, not `null`. The element's tag does not matter. Unlike
+`marker-attribute`, which reads the HTML file as written, this check sees what the browser's parser makes
+of it: when a file nests one link inside another, the parser closes the outer link at the inner one, and
+text after it is in no link. A file serialized from a browser's parsed document (as the Docxodus export's
+is) already shows that, and the two checks agree on it; they differ for a file written from a document
+built by API calls. A missing observation is unmeasured; a mismatch is a measured failure.
+
 Version 1 `marker-block-width` declares a unique `marker`, a different unique `reference` marker and a
 `tolerancePx` greater than 0 and at most 2. The observer records `blockWidth`, the content-box width
 (border box less padding and borders) of the marker's nearest block, and `reference` with the reference

@@ -59,13 +59,17 @@ class ComputedHtmlStyle(unittest.TestCase):
         self.assertFalse(html_artifacts.computed_style_pass(DECLARATION, value, 0))
 
 
+# The five #1870 link-form cases (core-v177) whose labels carry colour and decoration checks.
+FIELD_LINK_CASES = ('field-link-simple-hyperlink', 'field-link-simple-hyperlink-control', 'field-link-toc-complex-entries',
+                    'field-link-toc-simple-entries', 'field-link-toc-element-entries-control')
+
+
 class ComputedLinkStyle(unittest.TestCase):
     """Colour and painted decoration lines, as the field-link cases declare them (Docxodus #1870)."""
 
     def setUp(self):
         from bench.common import ROOT, read_json
-        self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases']
-                      if c['id'].startswith('field-link-')}
+        self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases'] if c['id'] in FIELD_LINK_CASES}
 
     @staticmethod
     def observe(declaration, index, colour, lines):
@@ -151,7 +155,8 @@ class ComputedLinkStyle(unittest.TestCase):
 
 
 class RecordedLinkStyleObservations(unittest.TestCase):
-    """Replay what the real browser observer saw (tests/test-link-style-browser.mjs records it).
+    """Replay what the real browser observer saw (tests/test-link-style-browser.mjs records it): colours,
+    painted decoration lines and DOM attributes.
 
     The validate workflow runs no browser. This record is bound to the digests of the observer and of the
     browser test, and must hold every case below, so CI fails once bench/html_browser.mjs or the test
@@ -175,6 +180,17 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         'SVG text filled with a gradient',
         'half-transparent text',
         'text directly in an SVG foreign object',
+        'a link left without an href',
+        'no link at all',
+        'a script target written into href',
+        'an empty href',
+        'an href on an element that is not a link',
+        'the declared address',
+        'another address',
+        'a note reference link nested in the link',
+        'the link split around its note reference',
+        'the note reference after the link',
+        'the note reference glued to the label',
         'inline child of an underlined link',
         'underlined paragraph around a link',
         'underlined flex container',
@@ -208,7 +224,8 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         self.record = read_json(ROOT / 'tests/link-style-observations.json')
         self.observer = digest(ROOT / 'bench/html_browser.mjs')
         self.test = digest(ROOT / 'tests/test-link-style-browser.mjs')
-        self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases'] if c['id'].startswith('field-link-')}
+        self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases']
+                      if c['id'] in FIELD_LINK_CASES or c['id'] in ('link-note-reference-inside', 'link-note-reference-inside-control')}
 
     def test_the_record_comes_from_the_current_observer(self):
         self.assertEqual(self.record['inspectorSha256'], self.observer,
@@ -222,15 +239,16 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         for case in self.record['cases']:
             declarations = case['declarations']
             if 'id' in case:
-                # The field-link cases' own declarations, not a copy that could drift from the manifest.
+                # The cases' own declarations of the recorded kind, not a copy that could drift from the manifest.
                 self.assertEqual(declarations, [d for d in self.cases[case['id']]['htmlAssertions']
-                                                if d['type'] == 'marker-computed-style'], case['name'])
+                                                if d['type'] == declarations[0]['type']], case['name'])
             self.assertEqual([o['index'] for o in case['observations']], list(range(len(declarations))))
             failed = []
             for index, (declaration, observation) in enumerate(zip(declarations, case['observations'])):
                 html_artifacts.validate_declaration(declaration)
-                if not html_artifacts.computed_style_pass(declaration, observation, index):
-                    failed.append(f"{declaration['marker']} {declaration['property']}")
+                dom = declaration['type'] == 'marker-dom-attribute'
+                if not (html_artifacts.dom_attribute_pass if dom else html_artifacts.computed_style_pass)(declaration, observation, index):
+                    failed.append(f"{declaration['marker']} {declaration['attribute' if dom else 'property']}")
             self.assertEqual(failed, case['failed'], case['name'])
             if 'painted' in case:
                 # A probe's verdict says something about its lines only when its marker is plainly visible.

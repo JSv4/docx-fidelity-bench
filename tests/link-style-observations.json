@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "inspectorSha256": "9f53107c12f03cb758b1be09a2d82758ee1c53ea8da87c78a16a8ec7f1690970",
-  "testSha256": "c9a260380d3660ca070021555c824f76dd91bcb8075aaa08a1684499887b25b6",
+  "inspectorSha256": "bcc7025dd76dda61f70f4e87f020e913b81f61984c14ed77855b875f9e4eaa89",
+  "testSha256": "d672535a43147bcb165c858f2b6a90a4fb8fea0c02076c71cbd04d81f0fea3d7",
   "browserVersion": "158.0.8127.36",
   "cases": [
     {
@@ -3793,6 +3793,639 @@
             1280,
             1024
           ]
+        }
+      ]
+    },
+    {
+      "name": "a link left without an href",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a>DomProbe</a></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "no link at all",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><span>DomProbe</span></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a script target written into href",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"javascript:void(0)\">DomProbe</a></p></body></html>",
+      "failed": [
+        "DomProbe href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            "javascript:void(0)"
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an empty href",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"\">DomProbe</a></p></body></html>",
+      "failed": [
+        "DomProbe href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an href on an element that is not a link",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><div href=\"x\"><span>DomProbe</span></div></body></html>",
+      "failed": [
+        "DomProbe href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            "x"
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the declared address",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": "https://example.com/probe"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/probe\">DomProbe</a></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            "https://example.com/probe"
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "another address",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "DomProbe",
+          "attribute": "href",
+          "equals": "https://example.com/probe"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/other\">DomProbe</a></p></body></html>",
+      "failed": [
+        "DomProbe href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "DomProbe",
+          "matches": 1,
+          "text": "DomProbe",
+          "ports": [],
+          "attribute": [
+            "https://example.com/other"
+          ],
+          "blockText": "DomProbe",
+          "before": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            89.328125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a note reference link nested in the link",
+      "id": "link-note-reference-inside",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore <sup><a href=\"#note1\">1</a></sup> BryonyAfter</a></p><p>1 BryonyNote</p></body></html>",
+      "failed": [
+        "BryonyAfter href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            127.53125,
+            24.328125,
+            209.296875,
+            41.328125
+          ],
+          "after": [
+            127.53125,
+            24.328125,
+            209.296875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the link split around its note reference",
+      "id": "link-note-reference-inside",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore </a><sup><a href=\"#note1\">1</a></sup><a href=\"https://example.com/bryony-link\"> BryonyAfter</a></p><p>1 BryonyNote</p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            126.203125,
+            24.328125,
+            207.96875,
+            41.328125
+          ],
+          "after": [
+            126.203125,
+            24.328125,
+            207.96875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the note reference after the link",
+      "id": "link-note-reference-inside-control",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore  BryonyAfter</a> <sup><a href=\"#note1\">1</a></sup></p><p>1 BryonyNote</p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter 1",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter 1",
+          "before": [
+            115.53125,
+            24.328125,
+            197.296875,
+            41.328125
+          ],
+          "after": [
+            115.53125,
+            24.328125,
+            197.296875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the note reference glued to the label",
+      "id": "link-note-reference-inside-control",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore  BryonyAfter</a><sup><a href=\"#note1\">1</a></sup></p><p>1 BryonyNote</p></body></html>",
+      "failed": [
+        "BryonyAfter href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter1",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 0,
+          "text": "BryonyBefore BryonyAfter1 1 BryonyNote",
+          "ports": []
         }
       ]
     },

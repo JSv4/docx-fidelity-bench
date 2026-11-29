@@ -51,6 +51,10 @@ RULES = {
         'control': 'paragraph-mark-hidden-run-in-keep-control',
         'rule': 'run-in-heading-keep-removed-v1',
     },
+    **{'nested-field-code-' + name: {
+        'control': 'nested-field-code-' + name + '-control',
+        'rule': 'nested-field-result-in-code-v1',
+    } for name in ('if', 'hyperlink')},
 }
 
 
@@ -237,6 +241,55 @@ def run_in_heading_keep_removed(data):
 
 
 
+def nested_field_result_in_code(data):
+    """Write the one field nested in another field's code as its cached result, in an instrText run.
+
+    Word shows a field's result only, and a field nested in another's code feeds that code its result
+    (Docxodus #1875). LibreOffice 25.8.7.3 prints the nested result as text and evaluates an IF itself, so its
+    capture of such a field is no reference. With the nested field written as its result, the document Word
+    shows is unchanged and LibreOffice prints it. The original must hold exactly one complex field nested in
+    another's code, shaped begin, instruction runs, separate, one plain result run, end.
+    """
+    root = ET.fromstring(data)
+    kind = lambda run: next((c.get(W + 'fldCharType') for c in run if c.tag == W + 'fldChar'), None)
+    instruction = lambda run: run.tag == W + 'r' and [c.tag for c in run] == [W + 'instrText']
+    nested = []
+    for paragraph in root.iter(W + 'p'):
+        children, in_code = list(paragraph), []
+        for i, child in enumerate(children):
+            field = kind(child) if child.tag == W + 'r' else None
+            if field == 'begin':
+                if in_code and in_code[-1]:
+                    nested.append((paragraph, children, i))
+                in_code.append(True)
+            elif field == 'separate' and in_code:
+                in_code[-1] = False
+            elif field == 'end' and in_code:
+                in_code.pop()
+    if len(nested) != 1:
+        raise ValueError('Expected exactly one field nested in another field\'s code')
+    paragraph, children, start = nested[0]
+    end = start + 1
+    while end < len(children) and instruction(children[end]):
+        end += 1
+    shape = children[start:end + 3]
+    if (end == start + 1 or len(shape) != end + 3 - start or kind(shape[-3]) != 'separate' or kind(shape[-1]) != 'end'
+            or any(kind(c) for c in children[start + 1:end])):
+        raise ValueError('Nested field is not begin, instruction, separate, one result run, end')
+    result = shape[-2]
+    texts = [c for c in result if c.tag == W + 't']
+    properties = [c for c in result if c.tag == W + 'rPr']
+    if (result.tag != W + 'r' or len(texts) != 1 or len(result) != 1 + len(properties) or len(properties) > 1
+            or properties and len(properties[0]) or not texts[0].text):
+        raise ValueError('Nested field result is not one plain text run')
+    replacement = ET.Element(W + 'r')
+    ET.SubElement(replacement, W + 'instrText', {XML + 'space': 'preserve'}).text = texts[0].text
+    for child in shape:
+        paragraph.remove(child)
+    paragraph.insert(start, replacement)
+    return root
+
+
 def emf_picture_expanded(data):
     """Expand one fixed, page-anchored Iris viewport by 5/4; the artwork stays put."""
     root = ET.fromstring(data)
@@ -308,6 +361,9 @@ def source(case, registry, root):
     elif rule['rule'] == 'vertical-merge-keep-with-next-v1':
         changed_part, normalize = 'word/document.xml', merge_kept_with_next
         changed_error = 'Equivalent control changes the ledger beyond keeping its merged rows together'
+    elif rule['rule'] == 'nested-field-result-in-code-v1':
+        changed_part, normalize = 'word/document.xml', nested_field_result_in_code
+        changed_error = 'Equivalent control changes the field beyond writing the nested field as its result'
     elif rule['rule'] == 'run-in-heading-keep-removed-v1':
         changed_part, normalize = 'word/document.xml', run_in_heading_keep_removed
         changed_error = 'Equivalent control changes the run-in sections beyond the headings\' keep properties'
