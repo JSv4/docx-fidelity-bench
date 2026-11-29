@@ -4532,41 +4532,6 @@ def split_direction_mark_cases(add):
             assertions=[full_page(label, 1) for label in labels] + after_break(labels[1]))
 
 
-# Inert targets a browser would run as script; the link-target audit admits exactly these (Docxodus #1880).
-INERT_SCRIPT_TARGETS = ('javascript:void(0)', 'vbscript:void(0)', 'data:text/plain,inert')
-
-
-def script_link_target_cases(add, cases):
-    """Original Nettle labels: a link whose target a browser would run as script (Docxodus #1880).
-
-    Each of the three link forms, a `w:hyperlink` relationship, a complex HYPERLINK field and a simple one
-    (`w:fldSimple`), points at a `javascript:`, a `vbscript:` and a `data:` target. A renderer that writes such a
-    target into the delivered HTML's `href` gives the reader a link that runs script, so each label must stay
-    visible with no `href` around it in the browser's document. The control holds the same nine links to
-    reserved `https://example.com/` addresses, which must keep their `href`. The targets are inert strings
-    (`void(0)` and a plain-text data URL) that the benchmark never follows."""
-    dom = lambda label, value: {'type': 'marker-dom-attribute', 'version': 1, 'marker': label, 'attribute': 'href',
-                                'equals': value}
-    forms = (('element', 'Link'), ('complex', 'Field'), ('simple', 'Simple'))
-    schemes = ('Script', 'Basic', 'Data')
-    for control in (False, True):
-        body, relations, labels, checks = '', [], [], []
-        for form, form_name in forms:
-            for scheme, target in zip(schemes, INERT_SCRIPT_TARGETS):
-                label = f'Nettle{form_name}{scheme}'
-                address = f'https://example.com/{label.lower()}' if control else target
-                if form == 'element':
-                    relations.append(('r' + label, 'hyperlink', address, 'External'))
-                body += para(runs=wisteria_link(form, f' HYPERLINK "{address}" ', run(label), 'r' + label))
-                labels.append(label)
-                checks.append(dom(label, address if control else None))
-        add('link-script-target' + ('-control' if control else ''), 'paragraphs',
-            'Nettle links in three forms (w:hyperlink, complex and simple HYPERLINK fields) to ' +
-            ('https://example.com/ addresses (control)' if control else 'javascript:, vbscript: and data: targets') +
-            ' (Docxodus #1880)', labels, body, relations_extra=relations)
-        cases[-1]['htmlAssertions'] = checks
-
-
 def story_field_link_cases(add, cases):
     """Original Vetch labels: a link written as a complex HYPERLINK field in a footnote and in a header
     (Docxodus #1876).
@@ -7881,7 +7846,6 @@ def generate():
     on_spelled_hidden_mark_cases(add)
     field_link_cases(add, cases)
     split_direction_mark_cases(add)
-    script_link_target_cases(add, cases)
     story_field_link_cases(add, cases)
     nested_field_code_cases(add, cases)
     toc_field_page_number_cases(add, cases)

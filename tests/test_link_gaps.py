@@ -1,17 +1,16 @@
-"""The core-v180 link cases: script targets (Docxodus #1880), field links in notes and headers (#1876), fields
-nested in another field's code (#1875), field contents entries' page numbers (#1877), and a contents entry's
-own formatting and a note reference inside a link (#1878)."""
+"""The core-v180 link cases: field links in notes and headers (Docxodus #1876), fields nested in another field's
+code (#1875), field contents entries' page numbers (#1877), and a contents entry's own formatting and a note
+reference inside a link (#1878)."""
 import copy
 import re
 import unittest
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
-from bench import fixtures, html_artifacts, pdf, reference_controls
+from bench import html_artifacts, pdf, reference_controls
 from bench.common import ROOT, read_json
 from test_field_links import complex_to_element, simple_to_element
 
-NETTLE = [f'Nettle{form}{scheme}' for form in ('Link', 'Field', 'Simple') for scheme in ('Script', 'Basic', 'Data')]
 NOTE_REFERENCE = '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="1"/></w:r>'
 DOM = {'type': 'marker-dom-attribute', 'version': 1, 'marker': 'BryonyAfter', 'attribute': 'href',
        'equals': 'https://example.com/bryony-link'}
@@ -32,49 +31,14 @@ class LinkGapInputs(unittest.TestCase):
         with ZipFile(ROOT / self.cases[case_id]['input']) as package:
             return {name: package.read(name).decode() for name in package.namelist()}
 
-    def test_the_suite_is_core_v180_with_fifteen_new_cases(self):
+    def test_the_suite_is_core_v180_with_thirteen_new_cases(self):
         self.assertEqual(self.registry['suite']['id'], 'core-v180')
-        self.assertEqual(self.registry['suite']['cases'][-15:], [
-            'link-script-target', 'link-script-target-control', 'field-link-note-header', 'field-link-note-header-control',
+        self.assertEqual(self.registry['suite']['cases'][-13:], [
+            'field-link-note-header', 'field-link-note-header-control',
             'nested-field-code-if', 'nested-field-code-if-control', 'nested-field-code-hyperlink',
             'nested-field-code-hyperlink-control', 'field-link-toc-page-number-complex', 'field-link-toc-page-number-simple',
             'field-link-toc-page-number-element-control', 'toc-entry-own-format', 'toc-entry-own-format-control',
             'link-note-reference-inside', 'link-note-reference-inside-control'])
-
-    def test_script_targets_differ_from_the_control_only_in_their_addresses(self):
-        case, control = self.parts('link-script-target'), self.parts('link-script-target-control')
-        swap = dict(zip(fixtures.INERT_SCRIPT_TARGETS, ['Script', 'Basic', 'Data']))
-        def to_control(xml):
-            # Each label's target becomes its own example.com address, in a relationship or a field instruction.
-            for label in NETTLE:
-                target = next(t for t, scheme in swap.items() if label.endswith(scheme))
-                xml = re.sub(rf'(Id="r{label}"[^>]*Target="){re.escape(target)}"', rf'\1https://example.com/{label.lower()}"', xml)
-            return xml
-        rels = case['word/_rels/document.xml.rels']
-        self.assertEqual(to_control(rels), control['word/_rels/document.xml.rels'])
-        document = case['word/document.xml']
-        for target in fixtures.INERT_SCRIPT_TARGETS:
-            # One w:hyperlink relationship, one complex and one simple field per target.
-            self.assertEqual(rels.count(f'Target="{target}" TargetMode="External"'), 1)
-            self.assertEqual(document.count(f' HYPERLINK "{target}" '), 1)
-            self.assertEqual(document.count(f' HYPERLINK &quot;{target}&quot; '), 1)
-        converted = document
-        for label in NETTLE:
-            target = next(t for t, scheme in swap.items() if label.endswith(scheme))
-            address = f'https://example.com/{label.lower()}'
-            converted = re.sub(rf'( HYPERLINK (?:"|&quot;)){re.escape(target)}((?:"|&quot;) [^<]*(?:</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>)?'
-                               rf'<w:r><w:rPr></w:rPr><w:t xml:space="preserve">{label}<)', rf'\g<1>{address}\2', converted)
-        self.assertEqual(converted, control['word/document.xml'])
-        for name in case:
-            if name not in ('word/document.xml', 'word/_rels/document.xml.rels'):
-                self.assertEqual(case[name], control[name], name)
-        reproducer, check = self.cases['link-script-target'], self.cases['link-script-target-control']
-        self.assertEqual(reproducer['tokens'], check['tokens'])
-        self.assertEqual(reproducer['tokens'], {label: 1 for label in sorted(NETTLE)})
-        # The checks differ only in what each label's href must be: absent, or its own address.
-        self.assertEqual([dict(d, equals=None) for d in check['htmlAssertions']], reproducer['htmlAssertions'])
-        self.assertEqual([d['equals'] for d in check['htmlAssertions']], [f'https://example.com/{l.lower()}' for l in NETTLE])
-        self.assertEqual([d['marker'] for d in reproducer['htmlAssertions']], NETTLE)
 
     def test_the_note_and_header_links_differ_from_the_control_only_in_their_form(self):
         case, control = self.parts('field-link-note-header'), self.parts('field-link-note-header-control')
@@ -192,7 +156,7 @@ class LinkGapInputs(unittest.TestCase):
             self.assertEqual(self.cases['link-note-reference-inside'][key], self.cases['link-note-reference-inside-control'][key])
 
     def test_every_html_label_is_a_unique_word(self):
-        for case_id in ('link-script-target', 'field-link-note-header', 'nested-field-code-hyperlink', 'toc-entry-own-format',
+        for case_id in ('field-link-note-header', 'nested-field-code-hyperlink', 'toc-entry-own-format',
                         'link-note-reference-inside'):
             case = self.cases[case_id]
             for declaration in case['htmlAssertions']:

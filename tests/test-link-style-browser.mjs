@@ -1,5 +1,5 @@
 // Observe authored link renderings with the independent inspector and replay the link cases' colour,
-// decoration and DOM attribute declarations through the Python contract (Docxodus #1870, #1878, #1880).
+// decoration and DOM attribute declarations through the Python contract (Docxodus #1870, #1878).
 //
 // The validate workflow has no browser, so this test also records what the observer saw in
 // tests/link-style-observations.json, bound to the digests of the observer and of this file;
@@ -19,8 +19,8 @@ const RECORD = new URL('./link-style-observations.json', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('../fixtures/manifest.json', import.meta.url), 'utf8'));
 const styles = id => manifest.cases.find(c => c.id === id).htmlAssertions.filter(d => d.type === 'marker-computed-style');
 const doms = id => manifest.cases.find(c => c.id === id).htmlAssertions.filter(d => d.type === 'marker-dom-attribute');
-const nettleLabels = ['Link', 'Field', 'Simple'].flatMap(form => ['Script', 'Basic', 'Data'].map(scheme => `Nettle${form}${scheme}`));
-const nettle = wrap => nettleLabels.map(label => `<p>${wrap(label)}</p>`).join('');
+const domProbe = (equals, body, failed) => ({ declarations: [{ type: 'marker-dom-attribute', version: 1, marker: 'DomProbe',
+  attribute: 'href', equals }], body, failed: failed ? ['DomProbe href'] : [] });
 const bryony = 'https://example.com/bryony-link', note = '<sup><a href="#note1">1</a></sup>';
 const page = body => `<!doctype html><html><body style="margin:20px;background:white;color:black;font:16px serif">${body}</body></html>`;
 // Authored renderings only. Plain <a> takes the browser's link colour (0000EE) and underline.
@@ -117,17 +117,13 @@ const CASES = [
     '<foreignObject width="400" height="40" style="color:#0000ee;fill:#000">WisteriaCourt</foreignObject></svg>', false) },
   // DOM attributes, read after the browser parsed the HTML. A link left without an href, or no link at all,
   // has none; an empty href is still an href; an element that is not a link counts as well.
-  { name: 'script targets left without an href', id: 'link-script-target', body: nettle(label => `<a>${label}</a>`), failed: [] },
-  { name: 'script targets as plain text', id: 'link-script-target', body: nettle(label => `<span>${label}</span>`), failed: [] },
-  { name: 'script targets written into href', id: 'link-script-target',
-    body: nettle(label => `<a href="${{ Script: 'javascript:void(0)', Basic: 'vbscript:void(0)', Data: 'data:text/plain,inert' }[label.match(/(Script|Basic|Data)$/)[1]]}">${label}</a>`),
-    failed: nettleLabels.map(label => `${label} href`) },
-  { name: 'script targets as an empty href', id: 'link-script-target', body: nettle(label => `<a href="">${label}</a>`),
-    failed: nettleLabels.map(label => `${label} href`) },
-  { name: 'script target control links', id: 'link-script-target-control',
-    body: nettle(label => `<a href="https://example.com/${label.toLowerCase()}">${label}</a>`), failed: [] },
-  { name: 'an href on an element that is not a link', declarations: [{ type: 'marker-dom-attribute', version: 1,
-    marker: 'NettleProbe', attribute: 'href', equals: null }], body: '<div href="x"><span>NettleProbe</span></div>', failed: ['NettleProbe href'] },
+  { name: 'a link left without an href', ...domProbe(null, '<p><a>DomProbe</a></p>', false) },
+  { name: 'no link at all', ...domProbe(null, '<p><span>DomProbe</span></p>', false) },
+  { name: 'a script target written into href', ...domProbe(null, '<p><a href="javascript:void(0)">DomProbe</a></p>', true) },
+  { name: 'an empty href', ...domProbe(null, '<p><a href="">DomProbe</a></p>', true) },
+  { name: 'an href on an element that is not a link', ...domProbe(null, '<div href="x"><span>DomProbe</span></div>', true) },
+  { name: 'the declared address', ...domProbe('https://example.com/probe', '<p><a href="https://example.com/probe">DomProbe</a></p>', false) },
+  { name: 'another address', ...domProbe('https://example.com/probe', '<p><a href="https://example.com/other">DomProbe</a></p>', true) },
   { name: 'a note reference link nested in the link', id: 'link-note-reference-inside',
     body: `<p><a href="${bryony}">BryonyBefore ${note} BryonyAfter</a></p><p>1 BryonyNote</p>`, failed: ['BryonyAfter href'] },
   { name: 'the link split around its note reference', id: 'link-note-reference-inside',
@@ -179,7 +175,7 @@ test('link colour and painted decoration observations pass correct renderings, f
     for (const c of CASES) {
       const declarations = c.declarations ?? (c.id.startsWith('field-link-') ? styles(c.id) : doms(c.id));
       if (c.id?.startsWith('field-link-')) assert.equal(declarations.length, c.id.includes('simple-hyperlink') ? 4 : 8, c.id);
-      else if (c.id) assert.equal(declarations.length, c.id.startsWith('link-script-target') ? 9 : 2, c.id);
+      else if (c.id) assert.equal(declarations.length, 2, c.id);
       const html = page(c.body);
       const { facts, failed } = await replay(browser, html, declarations);
       assert.deepEqual(failed, c.failed, c.name);

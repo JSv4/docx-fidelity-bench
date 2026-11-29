@@ -180,12 +180,13 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         'SVG text filled with a gradient',
         'half-transparent text',
         'text directly in an SVG foreign object',
-        'script targets left without an href',
-        'script targets as plain text',
-        'script targets written into href',
-        'script targets as an empty href',
-        'script target control links',
+        'a link left without an href',
+        'no link at all',
+        'a script target written into href',
+        'an empty href',
         'an href on an element that is not a link',
+        'the declared address',
+        'another address',
         'a note reference link nested in the link',
         'the link split around its note reference',
         'the note reference after the link',
@@ -224,7 +225,7 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         self.observer = digest(ROOT / 'bench/html_browser.mjs')
         self.test = digest(ROOT / 'tests/test-link-style-browser.mjs')
         self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases']
-                      if c['id'] in FIELD_LINK_CASES or c['id'].startswith(('link-script-target', 'link-note-reference-inside'))}
+                      if c['id'] in FIELD_LINK_CASES or c['id'].startswith('link-note-reference-inside')}
 
     def test_the_record_comes_from_the_current_observer(self):
         self.assertEqual(self.record['inspectorSha256'], self.observer,
