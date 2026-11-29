@@ -41,7 +41,9 @@ defect from its fix.
   because the PDF colour check reads ink blended over white channel by channel, and a channel at 255 carries no
   blend. The control has no direct properties, so it has no red to check in the PDF. The `-field` pair also gives
   `BryonyDouble`'s leader tab a direct double underline, which LibreOffice draws under the leader. No check names the
-  tab, which holds no word, and Word was not measured for it; the sheets show it.
+  tab, which holds no word, and Word was not measured for it, so the tab affects only the raster score: a renderer
+  that keeps the run's own colour and underline on the entry's text but draws no line across its tab passes every
+  check of the case. The sheets show the line.
 - **A note reference inside a link.** A renderer that nests the reference's own link inside the outer one writes HTML
   in which a browser's parser closes the outer link at the reference, so `BryonyAfter` is in no link. The export
   serializes the browser's parsed document (`outerHTML`), so the file the benchmark reads already shows that: a
@@ -51,7 +53,11 @@ defect from its fix.
   space separates the reference from `BryonyAfter`, so the label stays a whole word. No case puts a comment marker in
   a link: these cases hide comments, so the marker is not drawn.
 - **A complex field inside a simple field.** The schema allows a complex field in a `w:fldSimple`'s result; it must
-  convert as it would in a paragraph. QUOTE is a simple field whose result LibreOffice prints as written.
+  convert as it would in a paragraph. QUOTE is a simple field whose result LibreOffice prints as written. Word was not
+  measured for this case. Its cached result (`FennelQuoted` and the linked `FennelLinked`) deliberately differs from
+  what the instruction `QUOTE "FennelLiteral"` would compute, so, like the rest of the suite, the case expects the
+  cached result to be shown: a renderer that evaluated QUOTE again would print `FennelLiteral` and fail the word
+  inventory.
 
 ## Measurements
 
@@ -100,8 +106,10 @@ defect from its fix.
 - **The note reference.** The raster cannot see this defect, since a link here draws no different ink; the link checks
   decide it. A `marker-attribute` check of the delivered files gives the same verdicts as the DOM check on both builds.
 - **The complex field inside a simple field.** `FennelLinked` is plain text on `main`; `FennelQuoted` is no link on
-  either build. The reproducer's raster (95.11) is below the control's (99.99) on both builds, a layout difference that
-  does not change with the fix.
+  either build. The reproducer's raster (95.11) is below the control's (99.99) on both builds because LibreOffice draws
+  `FennelLinked` blue and underlined (a link's default look) in the reproducer only, while Docxodus draws it in its own
+  run formatting, black with no line, in both documents and on both builds. A renderer that draws a field result in
+  its own run formatting therefore loses about five raster points on this case; no check that decides it is affected.
 
 All twenty-one LibreOffice references are eligible on the equivalent-control track, and the `libreoffice-reference`
 calibration scores 100.00 on each. The direct captures of `nested-field-code-if` (`BurdockWhen BurdockLater`) and
