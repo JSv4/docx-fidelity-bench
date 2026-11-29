@@ -2,7 +2,9 @@ The thirteen link and field cases for Docxodus #1875, #1876, #1877 and #1878 con
 Campion and Bryony labels and literal OOXML authored in `bench/fixtures.py`. Their links, fields and relationships
 point at reserved `https://example.com/` addresses or at bookmarks in the same document. No product fixture, helper, document, image or font program is
 imported, and no text, document or script from the issues was used. The link renderings added to
-`tests/test-link-style-browser.mjs` are original HTML written for that test.
+`tests/test-link-style-browser.mjs` are original HTML written for that test. The thirteen screenshot sheets in
+`docs/results/link-field-gaps/` show LibreOffice 25.8.7.3 PDFs and Docxodus PDFs of these inputs, rasterized by
+Poppler; no Word output is included.
 
 The six direction-mark cases for Docxodus #1862 contain original Tamarisk labels and literal OOXML authored in
 `bench/fixtures.py`; the field and the link point at the reserved `https://example.com/`. No product fixture, helper,
