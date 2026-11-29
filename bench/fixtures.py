@@ -4556,6 +4556,41 @@ def story_field_link_cases(add, cases):
             sect=section().replace('<w:sectPr>', '<w:sectPr><w:headerReference w:type="default" r:id="rStory"/>'),
             story=('header', para(runs=link('VetchHeader'))), notes=('footnote', ''), notes_xml=note)
         cases[-1]['htmlAssertions'] = [href('VetchNote'), href('VetchHeader')]
+    # The same field in an endnote. A paginated view already groups a header's or footer's fields, so the header
+    # half above cannot tell a renderer that links note fields from one that does not; the endnote can.
+    for form in ('complex', 'element'):
+        reference = '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:endnoteReference w:id="1"/></w:r>'
+        body = (para(runs=run('VetchEnd ') + reference) +
+                para(runs='<w:bookmarkStart w:id="1" w:name="VetchMark"/>' + run('VetchTarget') + '<w:bookmarkEnd w:id="1"/>'))
+        note = para(runs='<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:endnoteRef/></w:r>' + run(' ') +
+                    wisteria_link(form, ' HYPERLINK \\l "VetchMark" ', run('VetchEndnote')))
+        add('field-link-endnote' + ('-control' if form == 'element' else ''), 'notes',
+            'Vetch link in an endnote written as ' +
+            ('a w:hyperlink w:anchor element (control)' if form == 'element' else 'a complex HYPERLINK field') +
+            ' (Docxodus #1876)', ['VetchEnd', 'i', 'VetchTarget', 'i', 'VetchEndnote'], body,
+            notes=('endnote', ''), notes_xml=note)
+        cases[-1]['htmlAssertions'] = [href('VetchEndnote')]
+
+
+def simple_field_complex_link_cases(add, cases):
+    """Original Fennel labels: a complex HYPERLINK field inside a simple field (Docxodus #1878).
+
+    A `w:fldSimple` (here a QUOTE field) holds `FennelQuoted` and a complex HYPERLINK field whose result is
+    `FennelLinked`. The schema allows a complex field inside a simple field's result; it must convert as it does in
+    a paragraph, so `FennelLinked` is a link to its address and `FennelQuoted` is no link. The control moves the
+    complex field out, just after the simple field."""
+    address = 'https://example.com/fennel-linked'
+    instruction = escape(' QUOTE "FennelLiteral" ', {'"': '&quot;'})
+    link = complex_field(f' HYPERLINK "{address}" ', run('FennelLinked'))
+    for control in (False, True):
+        inner = run('FennelQuoted ') + ('' if control else link)
+        body = para(runs=f'<w:fldSimple w:instr="{instruction}">{inner}</w:fldSimple>' + (link if control else ''))
+        add('field-link-inside-simple-field' + ('-control' if control else ''), 'paragraphs',
+            'Fennel complex HYPERLINK field ' + ('after a simple QUOTE field (control)' if control
+            else 'inside a simple QUOTE field\'s result') + ' (Docxodus #1878)', ['FennelQuoted', 'FennelLinked'], body)
+        cases[-1]['htmlAssertions'] = [
+            {'type': 'marker-attribute', 'version': 1, 'marker': 'FennelLinked', 'attribute': 'href', 'equals': address},
+            {'type': 'marker-dom-attribute', 'version': 1, 'marker': 'FennelQuoted', 'attribute': 'href', 'equals': None}]
 
 
 def nested_field_code_cases(add, cases):
@@ -4635,29 +4670,36 @@ def toc_entry_own_format_cases(add, cases):
     `FF0000`, because the PDF colour check measures ink blended over white channel by channel, and a channel at
     255 carries no blend. The control is the same document without the two direct properties, where every
     entry is black with no line. The delivered HTML's colour and decoration checks decide both cases, and the
-    reproducer's PDF must show LibreOffice's red, within the static-image cases' 1.5pt and 8%."""
+    reproducer's PDF must show LibreOffice's red, within the static-image cases' 1.5pt and 8%.
+
+    The `-field` pair writes the same entries as complex HYPERLINK fields, and gives `BryonyDouble`'s leader tab the
+    same direct double underline: LibreOffice draws it under the leader. No check names the tab, which holds no word,
+    and Word was not measured for it; the page shows it."""
     style = lambda label, colour, lines: [{'type': 'marker-computed-style', 'version': 1, 'marker': label, 'property': name,
                                            'equals': value} for name, value in (('color', colour), ('text-decoration-line', lines))]
     toc_begin = complex_field(' TOC \\o "1-3" \\h \\z \\u ', '', end=False)
     toc_end = '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
-    for control in (False, True):
+    for form, control in [(form, control) for form in ('element', 'complex') for control in (False, True)]:
         entries = [('BryonyRed', 'Bryony north', WISTERIA_LINK_STYLE + ('' if control else '<w:color w:val="C00000"/>')),
                    ('BryonyDouble', 'Bryony middle', '' if control else '<w:u w:val="double"/>'),
                    ('BryonyPlain', 'Bryony south', WISTERIA_LINK_STYLE)]
         body = ''
         for i, (label, _, props) in enumerate(entries):
             location = f'_Toc9200{i + 1}'
-            content = (run(label + ' ', props) + f'<w:r><w:rPr>{WISTERIA_LINK_STYLE}</w:rPr><w:tab/></w:r>' + run(' ') +
+            tab = WISTERIA_LINK_STYLE + ('<w:u w:val="double"/>' if form == 'complex' and label == 'BryonyDouble' and not control else '')
+            content = (run(label + ' ', props) + f'<w:r><w:rPr>{tab}</w:rPr><w:tab/></w:r>' + run(' ') +
                        complex_field(f' PAGEREF {location} \\h ', run('1', '<w:webHidden/>')))
             body += para(props='<w:pStyle w:val="TOC1"/>', runs=(toc_begin if i == 0 else '') +
-                         wisteria_link('element', f' HYPERLINK \\l "{location}" ', content) +
+                         wisteria_link(form, f' HYPERLINK \\l "{location}" ', content) +
                          (toc_end if i == len(entries) - 1 else ''))
         for i, (_, heading, _) in enumerate(entries):
             body += para(props='<w:pStyle w:val="Heading1"/>', runs=f'<w:bookmarkStart w:id="{i + 1}" '
                          f'w:name="_Toc9200{i + 1}"/>' + run(heading) + f'<w:bookmarkEnd w:id="{i + 1}"/>')
-        add('toc-entry-own-format' + ('-control' if control else ''), 'paragraphs',
-            'Bryony contents entries whose runs set ' + ('nothing of their own (control)' if control
-            else 'their own red colour and double underline') + ' (Docxodus #1878)',
+        add('toc-entry-own-format' + ('-field' if form == 'complex' else '') + ('-control' if control else ''), 'paragraphs',
+            'Bryony contents entries ' + ('written as complex HYPERLINK fields ' if form == 'complex' else '') +
+            'whose runs set ' + ('nothing of their own (control)' if control
+            else 'their own red colour and double underline' + (', the leader tab too' if form == 'complex' else '')) +
+            ' (Docxodus #1878)',
             [f'{label} 1' for label, _, _ in entries] + [h for _, h, _ in entries], body, styles_xml=WISTERIA_STYLES,
             assertions=[] if control else [{'type': 'color-reference-geometry', 'version': 1, 'page': 1, 'rgb': [192, 0, 0],
                                             'tolerancePt': 1.5, 'coverageTolerance': 0.08}])
@@ -4670,23 +4712,29 @@ def toc_entry_own_format_cases(add, cases):
 def link_note_reference_cases(add, cases):
     """Original Bryony labels: a footnote reference inside a link (Docxodus #1878).
 
-    A `w:hyperlink` to a reserved address holds `BryonyBefore`, a footnote reference and `BryonyAfter`. The link
-    goes on after the reference, so both labels must be inside it in the browser's document, read after the
-    browser has parsed the delivered HTML: a renderer that nests the reference's own link inside the outer one
-    gets the outer link closed by the HTML parser at the reference. The control moves the reference out of the
-    link, after the space that follows it in both documents (a reference glued to `BryonyAfter` would hide the
-    label from a whole-word search)."""
+    A link to a reserved address holds `BryonyBefore`, a footnote reference and `BryonyAfter`, written as a
+    `w:hyperlink` or as a complex HYPERLINK field. The link goes on after the reference, so both labels must be in
+    it. A renderer that nests the reference's own link inside the outer one writes HTML in which the outer link is
+    closed at the reference once a browser parses it. The delivered file is serialized from the browser's parsed
+    document, so the `href` read from the file and from the browser's document agree; the check reads the browser's
+    document, which also holds for a renderer whose file still nests the two links. The control moves the
+    reference out of the link, after the space that follows it in both documents (a reference glued to
+    `BryonyAfter` would hide the label from a whole-word search)."""
     address = 'https://example.com/bryony-link'
     reference = '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="1"/></w:r>'
-    for control in (False, True):
-        link = f'<w:hyperlink r:id="rBryonyLink">{run("BryonyBefore ")}{"" if control else reference}{run(" BryonyAfter")}</w:hyperlink>'
-        add('link-note-reference-inside' + ('-control' if control else ''), 'notes',
-            'Bryony link with a footnote reference ' + ('after it (control)' if control else 'between its words') +
-            ' (Docxodus #1878)', ['BryonyBefore', '1', 'BryonyAfter', '1', 'BryonyNote'],
-            para(runs=link + run(' ') + (reference if control else '')), notes=('footnote', 'BryonyNote'),
-            relations_extra=[('rBryonyLink', 'hyperlink', address, 'External')])
-        cases[-1]['htmlAssertions'] = [{'type': 'marker-dom-attribute', 'version': 1, 'marker': label, 'attribute': 'href',
-                                        'equals': address} for label in ('BryonyBefore', 'BryonyAfter')]
+    for form in ('element', 'complex'):
+        for control in (False, True):
+            content = run('BryonyBefore ') + ('' if control else reference) + run(' BryonyAfter')
+            link = (f'<w:hyperlink r:id="rBryonyLink">{content}</w:hyperlink>' if form == 'element'
+                    else complex_field(f' HYPERLINK "{address}" ', content))
+            add('link-note-reference-inside' + ('-field' if form == 'complex' else '') + ('-control' if control else ''),
+                'notes', 'Bryony link ' + ('written as a complex HYPERLINK field ' if form == 'complex' else '') +
+                'with a footnote reference ' + ('after it (control)' if control else 'between its words') + ' (Docxodus #1878)',
+                ['BryonyBefore', '1', 'BryonyAfter', '1', 'BryonyNote'],
+                para(runs=link + run(' ') + (reference if control else '')), notes=('footnote', 'BryonyNote'),
+                relations_extra=[('rBryonyLink', 'hyperlink', address, 'External')] if form == 'element' else ())
+            cases[-1]['htmlAssertions'] = [{'type': 'marker-dom-attribute', 'version': 1, 'marker': label, 'attribute': 'href',
+                                            'equals': address} for label in ('BryonyBefore', 'BryonyAfter')]
 
 
 def unused_grid_column_cases(add):
@@ -7851,6 +7899,7 @@ def generate():
     toc_field_page_number_cases(add, cases)
     toc_entry_own_format_cases(add, cases)
     link_note_reference_cases(add, cases)
+    simple_field_complex_link_cases(add, cases)
     registry = {'schema': 1, 'suite': {'id': 'core-v180', 'version': 180, 'cases': [c['id'] for c in cases]}, 'cases': cases}
     (ROOT / 'fixtures' / 'manifest.json').write_text(json.dumps(registry, indent=2) + '\n', newline='\n')
     return registry

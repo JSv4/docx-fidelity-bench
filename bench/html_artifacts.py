@@ -474,7 +474,8 @@ def aggregate(cases, declarations, browser_sha=None, profiles=None):
                              item['passed'] == checkbox_pass(declaration, item.get('observation'), index))
                 elif declaration['type'] == 'marker-dom-attribute':
                     valid = (item.get('name') == f'html-dom-attribute-{index + 1}' and
-                             item.get('attribute') == declaration['attribute'] and item.get('expected') == declaration['equals'] and
+                             item.get('attribute') == declaration['attribute'] and
+                             'expected' in item and item['expected'] == declaration['equals'] and
                              item['passed'] == dom_attribute_pass(declaration, item.get('observation'), index))
                 elif declaration['type'] == 'marker-computed-style':
                     valid = (item.get('name') == f'html-style-{index + 1}' and item.get('property') == declaration['property'] and

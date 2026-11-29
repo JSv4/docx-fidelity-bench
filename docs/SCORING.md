@@ -187,7 +187,7 @@ Version 1 `marker-dom-attribute` checks an attribute of the element around each 
 marker, such as a link's `href`, in the document the browser built from the delivered HTML: its exact
 value, or (`equals: null`) that no element around the marker carries it at all. It sees links as a reader
 gets them, after the parser has closed one link nested inside another; `marker-attribute` reads the HTML as
-written. The marker must have positive, accessible geometry. These checks remain separate from PDF scores.
+written, which agrees whenever the file was serialized from a browser's parsed document. The marker must have positive, accessible geometry. These checks remain separate from PDF scores.
 
 Version 1 `marker-block-width` compares the content-box width of a unique marker's nearest block with
 that of a unique `reference` marker's block, within a declared `tolerancePx` of at most 2px. The

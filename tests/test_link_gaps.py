@@ -1,6 +1,6 @@
 """The core-v180 link cases: field links in notes and headers (Docxodus #1876), fields nested in another field's
-code (#1875), field contents entries' page numbers (#1877), and a contents entry's own formatting and a note
-reference inside a link (#1878)."""
+code (#1875), field contents entries' page numbers (#1877), and a contents entry's own formatting, a note reference
+inside a link and a complex field inside a simple one (#1878)."""
 import copy
 import re
 import unittest
@@ -12,6 +12,9 @@ from bench.common import ROOT, read_json
 from test_field_links import complex_to_element, simple_to_element
 
 NOTE_REFERENCE = '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="1"/></w:r>'
+FENNEL_LINK = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> HYPERLINK '
+               '"https://example.com/fennel-linked" </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+               '<w:r><w:rPr></w:rPr><w:t xml:space="preserve">FennelLinked</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>')
 DOM = {'type': 'marker-dom-attribute', 'version': 1, 'marker': 'BryonyAfter', 'attribute': 'href',
        'equals': 'https://example.com/bryony-link'}
 
@@ -31,14 +34,16 @@ class LinkGapInputs(unittest.TestCase):
         with ZipFile(ROOT / self.cases[case_id]['input']) as package:
             return {name: package.read(name).decode() for name in package.namelist()}
 
-    def test_the_suite_is_core_v180_with_thirteen_new_cases(self):
+    def test_the_suite_is_core_v180_with_twenty_one_new_cases(self):
         self.assertEqual(self.registry['suite']['id'], 'core-v180')
-        self.assertEqual(self.registry['suite']['cases'][-13:], [
-            'field-link-note-header', 'field-link-note-header-control',
+        self.assertEqual(self.registry['suite']['cases'][-21:], [
+            'field-link-note-header', 'field-link-note-header-control', 'field-link-endnote', 'field-link-endnote-control',
             'nested-field-code-if', 'nested-field-code-if-control', 'nested-field-code-hyperlink',
             'nested-field-code-hyperlink-control', 'field-link-toc-page-number-complex', 'field-link-toc-page-number-simple',
             'field-link-toc-page-number-element-control', 'toc-entry-own-format', 'toc-entry-own-format-control',
-            'link-note-reference-inside', 'link-note-reference-inside-control'])
+            'toc-entry-own-format-field', 'toc-entry-own-format-field-control', 'link-note-reference-inside',
+            'link-note-reference-inside-control', 'link-note-reference-inside-field', 'link-note-reference-inside-field-control',
+            'field-link-inside-simple-field', 'field-link-inside-simple-field-control'])
 
     def test_the_note_and_header_links_differ_from_the_control_only_in_their_form(self):
         case, control = self.parts('field-link-note-header'), self.parts('field-link-note-header-control')
@@ -56,6 +61,36 @@ class LinkGapInputs(unittest.TestCase):
             self.assertEqual(self.cases['field-link-note-header'][key], self.cases['field-link-note-header-control'][key], key)
         self.assertEqual([(d['marker'], d['equals']) for d in self.cases['field-link-note-header']['htmlAssertions']],
                          [('VetchNote', '#VetchMark'), ('VetchHeader', '#VetchMark')])
+
+    def test_the_endnote_link_differs_from_the_control_only_in_its_form(self):
+        case, control = self.parts('field-link-endnote'), self.parts('field-link-endnote-control')
+        self.assertEqual(case.keys(), control.keys())
+        for name in case:
+            self.assertEqual(complex_to_element(case[name]) if name == 'word/endnotes.xml' else case[name], control[name], name)
+        self.assertEqual(case['word/endnotes.xml'].count(' HYPERLINK \\l "VetchMark" '), 1)
+        self.assertIn('<w:endnoteReference w:id="1"/>', case['word/document.xml'])
+        for key in ('tokens', 'assertions', 'htmlAssertions', 'fonts', 'profile'):
+            self.assertEqual(self.cases['field-link-endnote'][key], self.cases['field-link-endnote-control'][key], key)
+        self.assertEqual(self.cases['field-link-endnote']['htmlAssertions'],
+                         [{'type': 'marker-attribute', 'version': 1, 'marker': 'VetchEndnote', 'attribute': 'href',
+                           'equals': '#VetchMark'}])
+
+    def test_the_simple_field_pair_differs_only_in_where_the_complex_field_sits(self):
+        case, control = self.parts('field-link-inside-simple-field'), self.parts('field-link-inside-simple-field-control')
+        document = case['word/document.xml']
+        self.assertEqual(document.count(FENNEL_LINK), 1)
+        self.assertTrue(document.index('<w:fldSimple w:instr=" QUOTE &quot;FennelLiteral&quot; ">') < document.index(FENNEL_LINK)
+                        < document.index('</w:fldSimple>'))
+        moved = document.replace(FENNEL_LINK, '', 1).replace('</w:fldSimple>', '</w:fldSimple>' + FENNEL_LINK, 1)
+        self.assertEqual(moved, control['word/document.xml'])
+        for name in case:
+            if name != 'word/document.xml':
+                self.assertEqual(case[name], control[name], name)
+        for key in ('tokens', 'assertions', 'htmlAssertions', 'fonts', 'profile'):
+            self.assertEqual(self.cases['field-link-inside-simple-field'][key], self.cases['field-link-inside-simple-field-control'][key])
+        self.assertEqual([(d['type'], d['marker'], d['equals']) for d in self.cases['field-link-inside-simple-field']['htmlAssertions']],
+                         [('marker-attribute', 'FennelLinked', 'https://example.com/fennel-linked'),
+                          ('marker-dom-attribute', 'FennelQuoted', None)])
 
     def test_each_nested_field_is_proven_equal_to_its_control_with_the_result_in_the_code(self):
         for name, result in (('if', '1'), ('hyperlink', 'https://example.com/burdock-merged')):
@@ -118,6 +153,21 @@ class LinkGapInputs(unittest.TestCase):
         self.assertEqual(failed(reference, info(531.0)), ['assertion-marker-reference-position'] * 3)
         self.assertEqual(failed(reference, info(537.9)), ['assertion-marker-reference-position'] * 3)
 
+    def test_the_field_own_format_pair_also_underlines_the_leader_tab(self):
+        case, control = self.parts('toc-entry-own-format-field'), self.parts('toc-entry-own-format-field-control')
+        document = case['word/document.xml']
+        tab = '<w:r><w:rPr><w:rStyle w:val="Hyperlink"/><w:u w:val="double"/></w:rPr><w:tab/></w:r>'
+        self.assertEqual(document.count(tab), 1)
+        self.assertNotIn('<w:hyperlink', document)
+        converted = (document.replace('<w:color w:val="C00000"/>', '').replace('<w:rPr><w:u w:val="double"/></w:rPr>', '<w:rPr></w:rPr>')
+                     .replace(tab, '<w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:tab/></w:r>'))
+        self.assertEqual(converted, control['word/document.xml'])
+        # As w:hyperlink entries, the field pair is the element pair: only the link form and the tab's line differ.
+        self.assertEqual(complex_to_element(converted), self.parts('toc-entry-own-format-control')['word/document.xml'])
+        for key in ('tokens', 'htmlAssertions', 'assertions', 'pdfTextNormalization'):
+            self.assertEqual(self.cases['toc-entry-own-format-field'][key], self.cases['toc-entry-own-format'][key], key)
+            self.assertEqual(self.cases['toc-entry-own-format-field-control'][key], self.cases['toc-entry-own-format-control'][key], key)
+
     def test_the_own_format_pair_differs_only_in_the_two_direct_properties(self):
         case, control = self.parts('toc-entry-own-format'), self.parts('toc-entry-own-format-control')
         for name in case:
@@ -139,25 +189,30 @@ class LinkGapInputs(unittest.TestCase):
         self.assertEqual(reproducer['assertions'], [{'type': 'color-reference-geometry', 'version': 1, 'page': 1,
                                                      'rgb': [192, 0, 0], 'tolerancePt': 1.5, 'coverageTolerance': 0.08}])
 
-    def test_the_note_reference_pair_differs_only_in_where_the_reference_sits(self):
-        case, control = self.parts('link-note-reference-inside'), self.parts('link-note-reference-inside-control')
-        document = case['word/document.xml']
-        self.assertEqual(document.count(NOTE_REFERENCE), 1)
-        inside = document.index('<w:hyperlink') < document.index(NOTE_REFERENCE) < document.index('</w:hyperlink>')
-        self.assertTrue(inside)
-        moved = document.replace(NOTE_REFERENCE, '', 1).replace('</w:p>', NOTE_REFERENCE + '</w:p>', 1)
-        self.assertEqual(moved, control['word/document.xml'])
-        # A space separates the reference from BryonyAfter in both, so the label is a whole word.
-        self.assertIn('BryonyAfter</w:t></w:r></w:hyperlink><w:r><w:rPr></w:rPr><w:t xml:space="preserve"> </w:t></w:r>', document)
-        for name in case:
-            if name != 'word/document.xml':
-                self.assertEqual(case[name], control[name], name)
-        for key in ('tokens', 'assertions', 'htmlAssertions', 'fonts', 'profile'):
-            self.assertEqual(self.cases['link-note-reference-inside'][key], self.cases['link-note-reference-inside-control'][key])
+    def test_the_note_reference_pairs_differ_only_in_where_the_reference_sits(self):
+        for case_id, opens, closes, ending in (
+                ('link-note-reference-inside', '<w:hyperlink', '</w:hyperlink>', '</w:hyperlink>'),
+                ('link-note-reference-inside-field', 'w:fldCharType="separate"', 'w:fldCharType="end"', '<w:r><w:fldChar w:fldCharType="end"/></w:r>')):
+            case, control = self.parts(case_id), self.parts(case_id + '-control')
+            document = case['word/document.xml']
+            self.assertEqual(document.count(NOTE_REFERENCE), 1)
+            self.assertTrue(document.index(opens) < document.index(NOTE_REFERENCE) < document.index(closes), case_id)
+            moved = document.replace(NOTE_REFERENCE, '', 1).replace('</w:p>', NOTE_REFERENCE + '</w:p>', 1)
+            self.assertEqual(moved, control['word/document.xml'], case_id)
+            # A space separates the reference from BryonyAfter in both, so the label is a whole word.
+            self.assertIn(f'BryonyAfter</w:t></w:r>{ending}<w:r><w:rPr></w:rPr><w:t xml:space="preserve"> </w:t></w:r>', document)
+            for name in case:
+                if name != 'word/document.xml':
+                    self.assertEqual(case[name], control[name], name)
+            for key in ('tokens', 'assertions', 'htmlAssertions', 'fonts', 'profile'):
+                self.assertEqual(self.cases[case_id][key], self.cases[case_id + '-control'][key])
+        self.assertNotIn('HYPERLINK', self.parts('link-note-reference-inside')['word/document.xml'])
+        self.assertNotIn('<w:hyperlink', self.parts('link-note-reference-inside-field')['word/document.xml'])
 
     def test_every_html_label_is_a_unique_word(self):
-        for case_id in ('field-link-note-header', 'nested-field-code-hyperlink', 'toc-entry-own-format',
-                        'link-note-reference-inside'):
+        for case_id in ('field-link-note-header', 'field-link-endnote', 'nested-field-code-hyperlink', 'toc-entry-own-format',
+                        'toc-entry-own-format-field', 'link-note-reference-inside', 'link-note-reference-inside-field',
+                        'field-link-inside-simple-field'):
             case = self.cases[case_id]
             for declaration in case['htmlAssertions']:
                 self.assertEqual(case['tokens'][declaration['marker']], 1, (case_id, declaration['marker']))
@@ -199,9 +254,11 @@ class DomAttribute(unittest.TestCase):
             with self.assertRaises(ValueError):
                 html_artifacts.dom_attribute_pass(absent, value, 0)
 
-    def test_the_static_reading_cannot_see_a_link_the_browser_closes(self):
-        # Nested links: a browser's parser closes the outer <a> at the inner one, so BryonyAfter is no link in
-        # the document a reader uses; a nesting-blind reading still finds the outer href. Hence a DOM check.
+    def test_a_file_that_still_nests_links_reads_differently_as_written(self):
+        # The export serializes the browser's parsed document, so in its files the two readings agree. A file that
+        # still nests links (one written from a document built by API calls) does not: a browser's parser closes the
+        # outer <a> at the inner one, so BryonyAfter is no link in the document a reader uses, while a reading of the
+        # file as written still finds the outer href. The DOM check reads what the browser built.
         html = ('<p><a href="https://example.com/bryony-link">BryonyBefore <sup><a href="#note1">1</a></sup> BryonyAfter</a></p>')
         static = html_artifacts.check(html, [dict(DOM, type='marker-attribute')])
         self.assertTrue(static[0]['passed'])
@@ -219,6 +276,11 @@ class DomAttribute(unittest.TestCase):
         self.assertEqual(result['cases'][0]['html']['checks'][0]['name'], 'html-dom-attribute-1')
         changed = copy.deepcopy(result)
         changed['cases'][0]['html']['checks'][0]['observation']['attribute'] = ['javascript:void(0)']
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            runner.validate_result(changed)
+        # A record that drops what it expected cannot stand in for `equals: null`.
+        changed = copy.deepcopy(result)
+        del changed['cases'][0]['html']['checks'][0]['expected']
         with self.assertRaisesRegex(ValueError, 'coverage'):
             runner.validate_result(changed)
 

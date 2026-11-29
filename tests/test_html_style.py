@@ -225,7 +225,7 @@ class RecordedLinkStyleObservations(unittest.TestCase):
         self.observer = digest(ROOT / 'bench/html_browser.mjs')
         self.test = digest(ROOT / 'tests/test-link-style-browser.mjs')
         self.cases = {c['id']: c for c in read_json(ROOT / 'fixtures/manifest.json')['cases']
-                      if c['id'] in FIELD_LINK_CASES or c['id'].startswith('link-note-reference-inside')}
+                      if c['id'] in FIELD_LINK_CASES or c['id'] in ('link-note-reference-inside', 'link-note-reference-inside-control')}
 
     def test_the_record_comes_from_the_current_observer(self):
         self.assertEqual(self.record['inspectorSha256'], self.observer,

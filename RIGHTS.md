@@ -1,8 +1,8 @@
-The thirteen link and field cases for Docxodus #1875, #1876, #1877 and #1878 contain original Vetch, Burdock,
-Campion and Bryony labels and literal OOXML authored in `bench/fixtures.py`. Their links, fields and relationships
+The twenty-one link and field cases for Docxodus #1875, #1876, #1877 and #1878 contain original Vetch, Burdock,
+Campion, Bryony and Fennel labels and literal OOXML authored in `bench/fixtures.py`. Their links, fields and relationships
 point at reserved `https://example.com/` addresses or at bookmarks in the same document. No product fixture, helper, document, image or font program is
 imported, and no text, document or script from the issues was used. The link renderings added to
-`tests/test-link-style-browser.mjs` are original HTML written for that test. The thirteen screenshot sheets in
+`tests/test-link-style-browser.mjs` are original HTML written for that test. The twenty-one screenshot sheets in
 `docs/results/link-field-gaps/` show LibreOffice 25.8.7.3 PDFs and Docxodus PDFs of these inputs, rasterized by
 Poppler; no Word output is included.
 
