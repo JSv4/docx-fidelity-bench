@@ -1,3 +1,12 @@
+The fifteen link and field cases for Docxodus #1875, #1876, #1877, #1878 and #1880 contain original Nettle, Vetch,
+Burdock, Campion and Bryony labels and literal OOXML authored in `bench/fixtures.py`. Their links, fields and
+relationships point at reserved `https://example.com/` addresses, at bookmarks in the same document, or (in
+`link-script-target` only) at three inert strings, `javascript:void(0)`, `vbscript:void(0)` and
+`data:text/plain,inert`, which a renderer must not write into `href`; the benchmark never follows them, and its
+HTML observer runs offline with scripts disabled. No product fixture, helper, document, image or font program is
+imported, and no text, document or script from the issues was used. The link renderings added to
+`tests/test-link-style-browser.mjs` are original HTML written for that test.
+
 The six direction-mark cases for Docxodus #1862 contain original Tamarisk labels and literal OOXML authored in
 `bench/fixtures.py`; the field and the link point at the reserved `https://example.com/`. No product fixture, helper,
 document, image or font program is imported, and no text, document or script from the issue was used. The six

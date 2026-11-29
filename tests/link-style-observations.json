@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "inspectorSha256": "9f53107c12f03cb758b1be09a2d82758ee1c53ea8da87c78a16a8ec7f1690970",
-  "testSha256": "c9a260380d3660ca070021555c824f76dd91bcb8075aaa08a1684499887b25b6",
+  "inspectorSha256": "bcc7025dd76dda61f70f4e87f020e913b81f61984c14ed77855b875f9e4eaa89",
+  "testSha256": "a4cf34afa1cdc5ccf4cb430d468d8cac819318e84f31141f830a22bcc8179096",
   "browserVersion": "158.0.8127.36",
   "cases": [
     {
@@ -3793,6 +3793,2053 @@
             1280,
             1024
           ]
+        }
+      ]
+    },
+    {
+      "name": "script targets left without an href",
+      "id": "link-script-target",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleData",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a>NettleLinkScript</a></p><p><a>NettleLinkBasic</a></p><p><a>NettleLinkData</a></p><p><a>NettleFieldScript</a></p><p><a>NettleFieldBasic</a></p><p><a>NettleFieldData</a></p><p><a>NettleSimpleScript</a></p><p><a>NettleSimpleBasic</a></p><p><a>NettleSimpleData</a></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleLinkScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkScript",
+          "before": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "NettleLinkBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkBasic",
+          "before": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "after": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 2,
+          "marker": "NettleLinkData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkData",
+          "before": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "after": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 3,
+          "marker": "NettleFieldScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldScript",
+          "before": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "after": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 4,
+          "marker": "NettleFieldBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldBasic",
+          "before": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "after": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 5,
+          "marker": "NettleFieldData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldData",
+          "before": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "after": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 6,
+          "marker": "NettleSimpleScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleScript",
+          "before": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "after": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 7,
+          "marker": "NettleSimpleBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleBasic",
+          "before": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "after": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 8,
+          "marker": "NettleSimpleData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleData",
+          "before": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "after": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "script targets as plain text",
+      "id": "link-script-target",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleData",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><span>NettleLinkScript</span></p><p><span>NettleLinkBasic</span></p><p><span>NettleLinkData</span></p><p><span>NettleFieldScript</span></p><p><span>NettleFieldBasic</span></p><p><span>NettleFieldData</span></p><p><span>NettleSimpleScript</span></p><p><span>NettleSimpleBasic</span></p><p><span>NettleSimpleData</span></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleLinkScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkScript",
+          "before": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "NettleLinkBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkBasic",
+          "before": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "after": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 2,
+          "marker": "NettleLinkData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleLinkData",
+          "before": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "after": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 3,
+          "marker": "NettleFieldScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldScript",
+          "before": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "after": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 4,
+          "marker": "NettleFieldBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldBasic",
+          "before": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "after": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 5,
+          "marker": "NettleFieldData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleFieldData",
+          "before": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "after": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 6,
+          "marker": "NettleSimpleScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleScript",
+          "before": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "after": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 7,
+          "marker": "NettleSimpleBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleBasic",
+          "before": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "after": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 8,
+          "marker": "NettleSimpleData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "NettleSimpleData",
+          "before": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "after": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "script targets written into href",
+      "id": "link-script-target",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleData",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"javascript:void(0)\">NettleLinkScript</a></p><p><a href=\"vbscript:void(0)\">NettleLinkBasic</a></p><p><a href=\"data:text/plain,inert\">NettleLinkData</a></p><p><a href=\"javascript:void(0)\">NettleFieldScript</a></p><p><a href=\"vbscript:void(0)\">NettleFieldBasic</a></p><p><a href=\"data:text/plain,inert\">NettleFieldData</a></p><p><a href=\"javascript:void(0)\">NettleSimpleScript</a></p><p><a href=\"vbscript:void(0)\">NettleSimpleBasic</a></p><p><a href=\"data:text/plain,inert\">NettleSimpleData</a></p></body></html>",
+      "failed": [
+        "NettleLinkScript href",
+        "NettleLinkBasic href",
+        "NettleLinkData href",
+        "NettleFieldScript href",
+        "NettleFieldBasic href",
+        "NettleFieldData href",
+        "NettleSimpleScript href",
+        "NettleSimpleBasic href",
+        "NettleSimpleData href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleLinkScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "javascript:void(0)"
+          ],
+          "blockText": "NettleLinkScript",
+          "before": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "NettleLinkBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "vbscript:void(0)"
+          ],
+          "blockText": "NettleLinkBasic",
+          "before": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "after": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 2,
+          "marker": "NettleLinkData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "data:text/plain,inert"
+          ],
+          "blockText": "NettleLinkData",
+          "before": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "after": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 3,
+          "marker": "NettleFieldScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "javascript:void(0)"
+          ],
+          "blockText": "NettleFieldScript",
+          "before": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "after": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 4,
+          "marker": "NettleFieldBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "vbscript:void(0)"
+          ],
+          "blockText": "NettleFieldBasic",
+          "before": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "after": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 5,
+          "marker": "NettleFieldData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "data:text/plain,inert"
+          ],
+          "blockText": "NettleFieldData",
+          "before": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "after": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 6,
+          "marker": "NettleSimpleScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "javascript:void(0)"
+          ],
+          "blockText": "NettleSimpleScript",
+          "before": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "after": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 7,
+          "marker": "NettleSimpleBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "vbscript:void(0)"
+          ],
+          "blockText": "NettleSimpleBasic",
+          "before": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "after": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 8,
+          "marker": "NettleSimpleData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "data:text/plain,inert"
+          ],
+          "blockText": "NettleSimpleData",
+          "before": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "after": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "script targets as an empty href",
+      "id": "link-script-target",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldData",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleScript",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleBasic",
+          "attribute": "href",
+          "equals": null
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleData",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"\">NettleLinkScript</a></p><p><a href=\"\">NettleLinkBasic</a></p><p><a href=\"\">NettleLinkData</a></p><p><a href=\"\">NettleFieldScript</a></p><p><a href=\"\">NettleFieldBasic</a></p><p><a href=\"\">NettleFieldData</a></p><p><a href=\"\">NettleSimpleScript</a></p><p><a href=\"\">NettleSimpleBasic</a></p><p><a href=\"\">NettleSimpleData</a></p></body></html>",
+      "failed": [
+        "NettleLinkScript href",
+        "NettleLinkBasic href",
+        "NettleLinkData href",
+        "NettleFieldScript href",
+        "NettleFieldBasic href",
+        "NettleFieldData href",
+        "NettleSimpleScript href",
+        "NettleSimpleBasic href",
+        "NettleSimpleData href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleLinkScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleLinkScript",
+          "before": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "NettleLinkBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleLinkBasic",
+          "before": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "after": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 2,
+          "marker": "NettleLinkData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleLinkData",
+          "before": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "after": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 3,
+          "marker": "NettleFieldScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleFieldScript",
+          "before": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "after": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 4,
+          "marker": "NettleFieldBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleFieldBasic",
+          "before": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "after": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 5,
+          "marker": "NettleFieldData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleFieldData",
+          "before": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "after": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 6,
+          "marker": "NettleSimpleScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleSimpleScript",
+          "before": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "after": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 7,
+          "marker": "NettleSimpleBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleSimpleBasic",
+          "before": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "after": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 8,
+          "marker": "NettleSimpleData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            ""
+          ],
+          "blockText": "NettleSimpleData",
+          "before": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "after": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "script target control links",
+      "id": "link-script-target-control",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkScript",
+          "attribute": "href",
+          "equals": "https://example.com/nettlelinkscript"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkBasic",
+          "attribute": "href",
+          "equals": "https://example.com/nettlelinkbasic"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleLinkData",
+          "attribute": "href",
+          "equals": "https://example.com/nettlelinkdata"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldScript",
+          "attribute": "href",
+          "equals": "https://example.com/nettlefieldscript"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldBasic",
+          "attribute": "href",
+          "equals": "https://example.com/nettlefieldbasic"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleFieldData",
+          "attribute": "href",
+          "equals": "https://example.com/nettlefielddata"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleScript",
+          "attribute": "href",
+          "equals": "https://example.com/nettlesimplescript"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleBasic",
+          "attribute": "href",
+          "equals": "https://example.com/nettlesimplebasic"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleSimpleData",
+          "attribute": "href",
+          "equals": "https://example.com/nettlesimpledata"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/nettlelinkscript\">NettleLinkScript</a></p><p><a href=\"https://example.com/nettlelinkbasic\">NettleLinkBasic</a></p><p><a href=\"https://example.com/nettlelinkdata\">NettleLinkData</a></p><p><a href=\"https://example.com/nettlefieldscript\">NettleFieldScript</a></p><p><a href=\"https://example.com/nettlefieldbasic\">NettleFieldBasic</a></p><p><a href=\"https://example.com/nettlefielddata\">NettleFieldData</a></p><p><a href=\"https://example.com/nettlesimplescript\">NettleSimpleScript</a></p><p><a href=\"https://example.com/nettlesimplebasic\">NettleSimpleBasic</a></p><p><a href=\"https://example.com/nettlesimpledata\">NettleSimpleData</a></p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleLinkScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlelinkscript"
+          ],
+          "blockText": "NettleLinkScript",
+          "before": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            127.53125,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "NettleLinkBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlelinkbasic"
+          ],
+          "blockText": "NettleLinkBasic",
+          "before": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "after": [
+            20,
+            54,
+            124.859375,
+            71
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 2,
+          "marker": "NettleLinkData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlelinkdata"
+          ],
+          "blockText": "NettleLinkData",
+          "before": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "after": [
+            20,
+            88,
+            119.515625,
+            105
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 3,
+          "marker": "NettleFieldScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlefieldscript"
+          ],
+          "blockText": "NettleFieldScript",
+          "before": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "after": [
+            20,
+            122,
+            130.203125,
+            139
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 4,
+          "marker": "NettleFieldBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlefieldbasic"
+          ],
+          "blockText": "NettleFieldBasic",
+          "before": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "after": [
+            20,
+            156,
+            127.53125,
+            173
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 5,
+          "marker": "NettleFieldData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlefielddata"
+          ],
+          "blockText": "NettleFieldData",
+          "before": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "after": [
+            20,
+            190,
+            122.1875,
+            207
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 6,
+          "marker": "NettleSimpleScript",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlesimplescript"
+          ],
+          "blockText": "NettleSimpleScript",
+          "before": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "after": [
+            20,
+            224,
+            142.65625,
+            241
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 7,
+          "marker": "NettleSimpleBasic",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlesimplebasic"
+          ],
+          "blockText": "NettleSimpleBasic",
+          "before": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "after": [
+            20,
+            258,
+            139.984375,
+            275
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 8,
+          "marker": "NettleSimpleData",
+          "matches": 1,
+          "text": "NettleLinkScript NettleLinkBasic NettleLinkData NettleFieldScript NettleFieldBasic NettleFieldData NettleSimpleScript NettleSimpleBasic NettleSimpleData",
+          "ports": [],
+          "attribute": [
+            "https://example.com/nettlesimpledata"
+          ],
+          "blockText": "NettleSimpleData",
+          "before": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "after": [
+            20,
+            292,
+            134.640625,
+            309
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an href on an element that is not a link",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "NettleProbe",
+          "attribute": "href",
+          "equals": null
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><div href=\"x\"><span>NettleProbe</span></div></body></html>",
+      "failed": [
+        "NettleProbe href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "NettleProbe",
+          "matches": 1,
+          "text": "NettleProbe",
+          "ports": [],
+          "attribute": [
+            "x"
+          ],
+          "blockText": "NettleProbe",
+          "before": [
+            20,
+            20,
+            96.421875,
+            37
+          ],
+          "after": [
+            20,
+            20,
+            96.421875,
+            37
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a note reference link nested in the link",
+      "id": "link-note-reference-inside",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore <sup><a href=\"#note1\">1</a></sup> BryonyAfter</a></p><p>1 BryonyNote</p></body></html>",
+      "failed": [
+        "BryonyAfter href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            null
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            127.53125,
+            24.328125,
+            209.296875,
+            41.328125
+          ],
+          "after": [
+            127.53125,
+            24.328125,
+            209.296875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the link split around its note reference",
+      "id": "link-note-reference-inside",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore </a><sup><a href=\"#note1\">1</a></sup><a href=\"https://example.com/bryony-link\"> BryonyAfter</a></p><p>1 BryonyNote</p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore 1 BryonyAfter",
+          "before": [
+            126.203125,
+            24.328125,
+            207.96875,
+            41.328125
+          ],
+          "after": [
+            126.203125,
+            24.328125,
+            207.96875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the note reference after the link",
+      "id": "link-note-reference-inside-control",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore  BryonyAfter</a> <sup><a href=\"#note1\">1</a></sup></p><p>1 BryonyNote</p></body></html>",
+      "failed": [],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter 1",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter 1",
+          "before": [
+            115.53125,
+            24.328125,
+            197.296875,
+            41.328125
+          ],
+          "after": [
+            115.53125,
+            24.328125,
+            197.296875,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the note reference glued to the label",
+      "id": "link-note-reference-inside-control",
+      "declarations": [
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyBefore",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        },
+        {
+          "type": "marker-dom-attribute",
+          "version": 1,
+          "marker": "BryonyAfter",
+          "attribute": "href",
+          "equals": "https://example.com/bryony-link"
+        }
+      ],
+      "html": "<!doctype html><html><body style=\"margin:20px;background:white;color:black;font:16px serif\"><p><a href=\"https://example.com/bryony-link\">BryonyBefore  BryonyAfter</a><sup><a href=\"#note1\">1</a></sup></p><p>1 BryonyNote</p></body></html>",
+      "failed": [
+        "BryonyAfter href"
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "marker": "BryonyBefore",
+          "matches": 1,
+          "text": "BryonyBefore BryonyAfter1 1 BryonyNote",
+          "ports": [],
+          "attribute": [
+            "https://example.com/bryony-link"
+          ],
+          "blockText": "BryonyBefore BryonyAfter1",
+          "before": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "after": [
+            20,
+            24.328125,
+            111.53125,
+            41.328125
+          ],
+          "viewport": [
+            0,
+            0,
+            1280,
+            1024
+          ]
+        },
+        {
+          "index": 1,
+          "marker": "BryonyAfter",
+          "matches": 0,
+          "text": "BryonyBefore BryonyAfter1 1 BryonyNote",
+          "ports": []
         }
       ]
     },

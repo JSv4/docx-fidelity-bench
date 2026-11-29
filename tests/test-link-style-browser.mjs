@@ -1,5 +1,5 @@
-// Observe authored link renderings with the independent inspector and replay the field-link cases'
-// colour and decoration declarations through the Python contract (Docxodus #1870).
+// Observe authored link renderings with the independent inspector and replay the link cases' colour,
+// decoration and DOM attribute declarations through the Python contract (Docxodus #1870, #1878, #1880).
 //
 // The validate workflow has no browser, so this test also records what the observer saw in
 // tests/link-style-observations.json, bound to the digests of the observer and of this file;
@@ -18,6 +18,10 @@ import { inspectReadableHtml, LAUNCH_ARGS } from '../bench/html_browser.mjs';
 const RECORD = new URL('./link-style-observations.json', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('../fixtures/manifest.json', import.meta.url), 'utf8'));
 const styles = id => manifest.cases.find(c => c.id === id).htmlAssertions.filter(d => d.type === 'marker-computed-style');
+const doms = id => manifest.cases.find(c => c.id === id).htmlAssertions.filter(d => d.type === 'marker-dom-attribute');
+const nettleLabels = ['Link', 'Field', 'Simple'].flatMap(form => ['Script', 'Basic', 'Data'].map(scheme => `Nettle${form}${scheme}`));
+const nettle = wrap => nettleLabels.map(label => `<p>${wrap(label)}</p>`).join('');
+const bryony = 'https://example.com/bryony-link', note = '<sup><a href="#note1">1</a></sup>';
 const page = body => `<!doctype html><html><body style="margin:20px;background:white;color:black;font:16px serif">${body}</body></html>`;
 // Authored renderings only. Plain <a> takes the browser's link colour (0000EE) and underline.
 const entry = (label, link = '<a href="#_Toc90001" style="color:#000000;text-decoration:none">') =>
@@ -111,16 +115,39 @@ const CASES = [
   // Text placed directly in a <foreignObject> is laid out as HTML and paints with its colour, not a fill.
   { name: 'text directly in an SVG foreign object', ...colour('rgb(0, 0, 238)', '<svg width="400" height="40" xmlns="http://www.w3.org/2000/svg">' +
     '<foreignObject width="400" height="40" style="color:#0000ee;fill:#000">WisteriaCourt</foreignObject></svg>', false) },
+  // DOM attributes, read after the browser parsed the HTML. A link left without an href, or no link at all,
+  // has none; an empty href is still an href; an element that is not a link counts as well.
+  { name: 'script targets left without an href', id: 'link-script-target', body: nettle(label => `<a>${label}</a>`), failed: [] },
+  { name: 'script targets as plain text', id: 'link-script-target', body: nettle(label => `<span>${label}</span>`), failed: [] },
+  { name: 'script targets written into href', id: 'link-script-target',
+    body: nettle(label => `<a href="${{ Script: 'javascript:void(0)', Basic: 'vbscript:void(0)', Data: 'data:text/plain,inert' }[label.match(/(Script|Basic|Data)$/)[1]]}">${label}</a>`),
+    failed: nettleLabels.map(label => `${label} href`) },
+  { name: 'script targets as an empty href', id: 'link-script-target', body: nettle(label => `<a href="">${label}</a>`),
+    failed: nettleLabels.map(label => `${label} href`) },
+  { name: 'script target control links', id: 'link-script-target-control',
+    body: nettle(label => `<a href="https://example.com/${label.toLowerCase()}">${label}</a>`), failed: [] },
+  { name: 'an href on an element that is not a link', declarations: [{ type: 'marker-dom-attribute', version: 1,
+    marker: 'NettleProbe', attribute: 'href', equals: null }], body: '<div href="x"><span>NettleProbe</span></div>', failed: ['NettleProbe href'] },
+  { name: 'a note reference link nested in the link', id: 'link-note-reference-inside',
+    body: `<p><a href="${bryony}">BryonyBefore ${note} BryonyAfter</a></p><p>1 BryonyNote</p>`, failed: ['BryonyAfter href'] },
+  { name: 'the link split around its note reference', id: 'link-note-reference-inside',
+    body: `<p><a href="${bryony}">BryonyBefore </a>${note}<a href="${bryony}"> BryonyAfter</a></p><p>1 BryonyNote</p>`, failed: [] },
+  { name: 'the note reference after the link', id: 'link-note-reference-inside-control',
+    body: `<p><a href="${bryony}">BryonyBefore  BryonyAfter</a> ${note}</p><p>1 BryonyNote</p>`, failed: [] },
+  // A reference glued to the label hides it from the whole-word search: unmeasured as a match, so it fails.
+  { name: 'the note reference glued to the label', id: 'link-note-reference-inside-control',
+    body: `<p><a href="${bryony}">BryonyBefore  BryonyAfter</a>${note}</p><p>1 BryonyNote</p>`, failed: ['BryonyAfter href'] },
   ...paintProbes.map(([name, body, painted]) => ({ name, body, painted, failed: painted ? ['WisteriaCourt text-decoration-line'] : [],
     declarations: [{ type: 'marker-computed-style', version: 1, marker: 'WisteriaCourt', property: 'text-decoration-line', equals: 'none' }] })),
 ];
 
 async function replay(browser, html, declarations) {
   const facts = await inspectReadableHtml(browser, html, declarations, 10000);
-  const passed = execFileSync('python3', ['-c', 'import json,sys;from bench.html_artifacts import validate_declaration, computed_style_pass as p;' +
-    'ds,os=json.load(sys.stdin);[validate_declaration(d) for d in ds];print(json.dumps([p(d,o,i) for i,(d,o) in enumerate(zip(ds,os))]))'],
+  const passed = execFileSync('python3', ['-c', 'import json,sys;from bench.html_artifacts import validate_declaration, computed_style_pass, dom_attribute_pass;' +
+    'ds,os=json.load(sys.stdin);[validate_declaration(d) for d in ds];' +
+    'print(json.dumps([(dom_attribute_pass if d["type"]=="marker-dom-attribute" else computed_style_pass)(d,o,i) for i,(d,o) in enumerate(zip(ds,os))]))'],
     { input: JSON.stringify([declarations, facts.observations]), encoding: 'utf8' });
-  return { facts, failed: JSON.parse(passed).flatMap((ok, i) => ok ? [] : [`${declarations[i].marker} ${declarations[i].property}`]) };
+  return { facts, failed: JSON.parse(passed).flatMap((ok, i) => ok ? [] : [`${declarations[i].marker} ${declarations[i].property ?? declarations[i].attribute}`]) };
 }
 
 // Red pixels in a screenshot: the decoration colour of the paint probes, never the text's.
@@ -150,8 +177,9 @@ test('link colour and painted decoration observations pass correct renderings, f
   const recorded = [];
   try {
     for (const c of CASES) {
-      const declarations = c.declarations ?? styles(c.id);
-      if (c.id) assert.equal(declarations.length, c.id.includes('simple-hyperlink') ? 4 : 8, c.id);
+      const declarations = c.declarations ?? (c.id.startsWith('field-link-') ? styles(c.id) : doms(c.id));
+      if (c.id?.startsWith('field-link-')) assert.equal(declarations.length, c.id.includes('simple-hyperlink') ? 4 : 8, c.id);
+      else if (c.id) assert.equal(declarations.length, c.id.startsWith('link-script-target') ? 9 : 2, c.id);
       const html = page(c.body);
       const { facts, failed } = await replay(browser, html, declarations);
       assert.deepEqual(failed, c.failed, c.name);

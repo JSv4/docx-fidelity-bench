@@ -42,6 +42,13 @@ def validate_declaration(declaration):
         if set(declaration) != {'type', 'version', 'marker', 'attribute', 'equals'} or any(
                 not isinstance(declaration[k], str) or not declaration[k] for k in ('attribute', 'equals')):
             raise ValueError('Unknown or invalid delivered HTML assertion')
+    elif declaration.get('type') == 'marker-dom-attribute':
+        equals = declaration.get('equals', '')
+        if (set(declaration) != {'type', 'version', 'marker', 'attribute', 'equals'} or
+                not isinstance(declaration.get('attribute'), str) or
+                re.fullmatch(r'[a-z][a-z0-9-]*', declaration['attribute']) is None or
+                equals is not None and (not isinstance(equals, str) or not equals)):
+            raise ValueError('Unknown or invalid DOM attribute assertion')
     elif declaration.get('type') == 'math-expression':
         if (set(declaration) != {'type', 'version', 'marker', 'display', 'tree'} or
                 declaration.get('display') not in {'inline', 'block'} or not valid_math_tree(declaration.get('tree'))):
@@ -238,6 +245,18 @@ def computed_style_pass(declaration, observation, index):
     return passed and all(v == declaration['equals'] for v in values)
 
 
+def dom_attribute_pass(declaration, observation, index):
+    """Every visible fragment of the marker sits inside an element with the declared attribute value, read
+    from the browser's document after it parsed the HTML; `equals: null` requires no such element at all."""
+    passed = marker_geometry_pass(declaration, observation, index)
+    if observation['matches'] != 1: return False
+    values = observation.get('attribute')
+    if (not isinstance(values, list) or not values or
+            any(value is not None and not isinstance(value, str) for value in values)):
+        raise ValueError('Missing DOM attribute observation')
+    return passed and all(value == declaration['equals'] for value in values)
+
+
 def block_width_pass(declaration, observation, index):
     passed = marker_geometry_pass(declaration, observation, index)
     if observation['matches'] != 1: return False
@@ -391,11 +410,18 @@ def inspect(folder, response, declarations, profile=None):
                     checks.append({'name': f'html-checkbox-{index + 1}', 'marker': declaration['marker'],
                                    'checked': declaration['checked'], 'observation': observation,
                                    'passed': checkbox_pass(declaration, observation, index)})
-                else:
+                elif declaration['type'] == 'marker-dom-attribute':
+                    checks.append({'name': f'html-dom-attribute-{index + 1}', 'marker': declaration['marker'],
+                                   'attribute': declaration['attribute'], 'expected': declaration['equals'],
+                                   'observation': observation,
+                                   'passed': dom_attribute_pass(declaration, observation, index)})
+                elif declaration['type'] == 'marker-computed-style':
                     checks.append({'name': f'html-style-{index + 1}', 'marker': declaration['marker'],
                                    'property': declaration['property'], 'expected': declaration['equals'],
                                    'observation': observation,
                                    'passed': computed_style_pass(declaration, observation, index)})
+                else:
+                    raise ValueError('Unknown delivered HTML assertion')
         result['checks'] = sorted(checks, key=lambda c: int(c['name'].rsplit('-', 1)[1]))
     except (UnicodeError, ValueError, TypeError) as error:
         return {'status': 'unmeasured', 'error': str(error)}
@@ -446,10 +472,16 @@ def aggregate(cases, declarations, browser_sha=None, profiles=None):
                 elif declaration['type'] == 'named-checkbox':
                     valid = (item.get('name') == f'html-checkbox-{index + 1}' and item.get('checked') is declaration['checked'] and
                              item['passed'] == checkbox_pass(declaration, item.get('observation'), index))
-                else:
+                elif declaration['type'] == 'marker-dom-attribute':
+                    valid = (item.get('name') == f'html-dom-attribute-{index + 1}' and
+                             item.get('attribute') == declaration['attribute'] and item.get('expected') == declaration['equals'] and
+                             item['passed'] == dom_attribute_pass(declaration, item.get('observation'), index))
+                elif declaration['type'] == 'marker-computed-style':
                     valid = (item.get('name') == f'html-style-{index + 1}' and item.get('property') == declaration['property'] and
                              item.get('expected') == declaration['equals'] and
                              item['passed'] == computed_style_pass(declaration, item.get('observation'), index))
+                else:
+                    valid = False
                 if not valid: raise ValueError('Invalid delivered HTML check coverage')
             measured += 1
             passed += all(c['passed'] for c in checks)

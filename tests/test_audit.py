@@ -65,6 +65,19 @@ class PackageAudit(unittest.TestCase):
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'External document resource'):
                 audit.check_package(archive(document(item)))
 
+    def test_only_the_three_inert_script_targets_pass(self):
+        # The Docxodus #1880 cases need a w:hyperlink relationship whose target a browser would run as script.
+        for target in ('javascript:void(0)', 'vbscript:void(0)', 'data:text/plain,inert'):
+            audit.check_package(archive(document(('rLink', 'hyperlink', target, True))))
+        for target in ('javascript:alert(1)', 'JAVASCRIPT:void(0)', 'javascript:void(0) ', 'vbscript:msgbox(0)',
+                       'data:text/html,inert', 'data:text/plain,other', 'data:text/plain;base64,aW5lcnQ=', 'file:///etc/hosts'):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, 'External document resource'):
+                audit.check_package(archive(document(('rLink', 'hyperlink', target, True))))
+        members = document()
+        members['word/_rels/footnotes.xml.rels'] = rels(('rLink', 'hyperlink', 'javascript:void(0)', True))
+        with self.assertRaisesRegex(ValueError, 'External document resource'):
+            audit.check_package(archive(members))
+
     def test_external_hyperlink_from_another_part_is_refused(self):
         members = document()
         members['word/_rels/header1.xml.rels'] = rels(('rLink', 'hyperlink', 'https://example.com/terms', True))

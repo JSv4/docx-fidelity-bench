@@ -27,8 +27,13 @@ def reserved_link_target(target):
     """A navigation target on the reserved example.com domain: never loaded, names no real party.
 
     A `mailto:` lists one or more lower-case example.com addresses separated by one `;` or `,` (with
-    optional spaces) or by spaces; an `https://example.com` target is a plain path. Anything else,
-    including empty addresses, query strings, ports, upper case and percent-encoding, is refused."""
+    optional spaces) or by spaces; an `https://example.com` target is a plain path. The only other targets
+    are the three inert script targets of the Docxodus #1880 cases (`fixtures.INERT_SCRIPT_TARGETS`, exactly
+    as spelled there): strings a renderer must not write into `href`, which the benchmark never follows.
+    Anything else, including other script or data targets, empty addresses, query strings, ports, upper case
+    and percent-encoding, is refused."""
+    if target in fixtures.INERT_SCRIPT_TARGETS:
+        return True
     if target.startswith('mailto:'):
         return MAILTO.fullmatch(target) is not None
     return re.fullmatch(r'https://example\.com(/[A-Za-z0-9._~/-]*)?', target) is not None
@@ -60,7 +65,8 @@ def check_package(archive):
     """Refuse embedded assets and external resources in an authored package.
 
     Two shapes are permitted because cases about the package itself need them: an external
-    hyperlink from the main document to a reserved example.com target, and the font table with an
+    hyperlink from the main document to a reserved example.com target (or one of the three inert script
+    targets the link-scheme cases test), and the font table with an
     embedded-font relationship whose target holds exactly the placeholder or an authored font part. Every font
     relationship, wherever its target and whatever the target's name, must come from the font table
     and reach the placeholder; so must every part a font content type types. Part names,

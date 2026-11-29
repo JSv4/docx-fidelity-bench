@@ -1,3 +1,29 @@
+`core-v180` adds fifteen cases for five more link and field defects in Docxodus's HTML converter, each reproducer
+with a control that differs only in the defect's trigger:
+- **Script targets** ([JSv4/Docxodus#1880](https://github.com/JSv4/Docxodus/issues/1880), fix JSv4/Docxodus#1881): `link-script-target` holds
+  `javascript:`, `vbscript:` and `data:` targets in a `w:hyperlink`, a complex HYPERLINK field and a simple one. A new
+  version 1 `marker-dom-attribute` check reads each label's `href` from the browser's document and requires it absent;
+  the control's `https://example.com/` links keep theirs. The link audit admits exactly these three inert targets.
+- **Field links in a footnote and a header** ([#1876](https://github.com/JSv4/Docxodus/issues/1876), fix JSv4/Docxodus#1882):
+  `field-link-note-header` writes both as complex HYPERLINK fields to a body bookmark; the control as `w:hyperlink`.
+- **Fields nested in another field's code** ([#1875](https://github.com/JSv4/Docxodus/issues/1875), fix JSv4/Docxodus#1883):
+  `nested-field-code-if` and `nested-field-code-hyperlink` must show only the outer result, as measured in Word
+  reference PDFs. LibreOffice prints the nested results, so these two are measured against their controls'
+  captures on the equivalent-control track (`nested-field-result-in-code-v1`, see `docs/REFERENCE_CONTROLS.md`).
+- **Field contents entries' page numbers** ([#1877](https://github.com/JSv4/Docxodus/issues/1877), fix JSv4/Docxodus#1884):
+  `field-link-toc-page-number-complex` and `-simple` pin each page number (2, 3 and 4, one heading per page) to
+  LibreOffice's position within 1.5pt; the control's entries are `w:hyperlink`.
+- **A contents entry's own formatting and a note reference inside a link**
+  ([#1878](https://github.com/JSv4/Docxodus/issues/1878), fix JSv4/Docxodus#1885): `toc-entry-own-format` requires an entry's direct dark red
+  and another's direct double underline in the delivered HTML and the red in the PDF; `link-note-reference-inside`
+  requires the words on both sides of a footnote reference inside a link to stay in that link in the browser's
+  document.
+
+All fifteen LibreOffice references are eligible on the equivalent-control track and calibrate at 100; the two
+direct captures of the nested-field reproducers are ineligible, as designed. Docxodus measurements are pending.
+All earlier DOCX files remain byte-identical; the other 1,216 manifest records change only in the shared generator
+hash, and the redline suite is unchanged.
+
 `core-v179` adds delivered-HTML colour and decoration checks to the five `field-link-*` cases of `core-v177`
 ([JSv4/Docxodus#1870](https://github.com/JSv4/Docxodus/issues/1870)). An independent review found that their PDF
 colour check, which counts only the Hyperlink style's `0563C1`, passes contents entries drawn in a browser's default

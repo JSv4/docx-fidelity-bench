@@ -97,7 +97,7 @@ export function collectReadableFacts(declarations) {
   for (let index = 0; index < declarations.length; index++) {
     const declaration = declarations[index];
     if (declaration.type === 'marker-attribute') continue;
-    if (!['marker-readable', 'marker-computed-style', 'marker-block-width', 'named-checkbox', 'review-display', 'math-expression'].includes(declaration.type)) throw new Error('Unknown browser HTML assertion');
+    if (!['marker-readable', 'marker-computed-style', 'marker-dom-attribute', 'marker-block-width', 'named-checkbox', 'review-display', 'math-expression'].includes(declaration.type)) throw new Error('Unknown browser HTML assertion');
     if (declaration.type === 'math-expression') {
       const formulas = [...document.querySelectorAll('math')];
       const facts = { index, marker: declaration.marker, matches: formulas.length };
@@ -189,6 +189,13 @@ export function collectReadableFacts(declarations) {
         : declaration.property === 'color' ? paintedColour(element) : getComputedStyle(element).getPropertyValue(declaration.property);
       facts.computedStyle = { [declaration.property]: segments.filter(s => s.start < end && s.end > start)
         .map(s => value(s.node.parentElement)) };
+    }
+    if (declaration.type === 'marker-dom-attribute') {
+      // The attribute of the nearest element around each fragment that carries it, in the document the
+      // browser built from the HTML: a parser that closes a link early leaves the later text outside it.
+      if (!/^[a-z][a-z0-9-]*$/.test(declaration.attribute)) throw new Error('Unknown DOM attribute');
+      facts.attribute = segments.filter(s => s.start < end && s.end > start)
+        .map(s => s.node.parentElement.closest(`[${declaration.attribute}]`)?.getAttribute(declaration.attribute) ?? null);
     }
     const block = blockOf(start);
     if (declaration.type === 'marker-block-width') {

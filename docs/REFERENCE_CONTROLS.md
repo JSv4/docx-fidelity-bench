@@ -93,6 +93,36 @@ pending.** It does not claim Word's printer hairline thickness: Docxodus's brows
 playback uses a one-CSS-pixel cosmetic stroke. Color checks measure the blue interior;
 the black cosmetic outline is excluded.
 
+## Fields nested in another field's code (Docxodus #1875)
+
+`nested-field-code-if` holds `{ IF { PAGE } > 1 "BurdockLater" "BurdockFirst" }` with the nested PAGE's cached
+result `1` and the IF's cached result `BurdockFirst`. `nested-field-code-hyperlink` holds
+`{ HYPERLINK "{ MERGEFIELD BurdockUrl }" }` with the MERGEFIELD's cached result
+`https://example.com/burdock-merged` and the HYPERLINK's result `BurdockVisit`. A field shows its result only:
+a field nested in another's code feeds that code its result and shows nothing. In the Word reference PDFs measured
+for Docxodus #1875 (JSv4/Docxodus#1883), Word printed only the outer result, and linked the HYPERLINK's result to the MERGEFIELD's
+cached address. Each case's tokens and checks therefore expect `BurdockFirst` and `BurdockVisit` alone.
+
+LibreOffice 25.8.7.3 is no reference for the originals. It prints the nested field's result as text, so the
+hyperlink case reads `https://example.com/burdock-mergedBurdockVisit` and makes no link, and it evaluates the IF
+itself, printing `BurdockLater`. Both direct captures fail the token inventory and are ineligible.
+
+Each control, `nested-field-code-if-control` and `nested-field-code-hyperlink-control`, writes the nested field's
+cached result into the outer field's code as plain instruction text: `{ IF 1 > 1 … }` and
+`{ HYPERLINK "https://example.com/burdock-merged" }`. That is the code Word evaluates. LibreOffice prints
+`BurdockFirst` and `BurdockVisit` for them, and both captures are eligible.
+
+The **`nested-field-result-in-code-v1`** proof requires all of the following:
+- exactly one complex field nested in another field's code (between its begin and separate characters);
+- that field shaped as a begin run, one or more instruction runs, a separate run, one result run holding plain
+  text only, and an end run;
+- the control to differ only by that field's runs replaced with one `w:instrText` run holding the result text.
+
+Every other package part, the tokens, the assertions, the delivered HTML checks, the fonts and the profile must
+match. The substitution holds for these fixtures because the cached results are the values Word computes: the
+document has one page, so PAGE is 1, and no merge data replaces the MERGEFIELD's cached address. The original
+inputs, their direct captures and their checks are preserved, and the Docxodus adapter receives the originals.
+
 ## Register the paired captures
 
 First capture every original input with the existing command. Then derive a separately named reference track from that immutable bundle:
