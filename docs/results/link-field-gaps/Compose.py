@@ -87,7 +87,12 @@ def raster(reference_pages, candidate_pages):
 def html_checks(declarations, html_path, facts_path, record):
     """The delivered HTML checks `bench run` makes: link targets from the file, the rest from the observer's facts."""
     for declaration in declarations: html_artifacts.validate_declaration(declaration)
-    checks = html_artifacts.check(html_path.read_text(encoding='utf-8'), declarations)
+    source = html_path.read_text(encoding='utf-8')
+    checks = html_artifacts.check(source, declarations)
+    # How often each static check's label is a whole word of the HTML text: a label glued to other text has none.
+    text = ''.join(value for value, _ in html_artifacts.Document(source).chunks)
+    for check in checks:
+        check['matches'] = len(re.findall(r'(?<!\w)' + re.escape(check['marker']) + r'(?!\w)', text))
     facts = json.loads(facts_path.read_text(encoding='utf-8'))
     assert digest(facts_path) == record['htmlFactsSha256'] and facts['htmlSha256'] == digest(html_path)
     assert facts['policy'] == html_artifacts.BROWSER_POLICY
@@ -107,7 +112,7 @@ def html_checks(declarations, html_path, facts_path, record):
 def observed(check):
     """What a check saw, in a few words."""
     if 'actual' in check:
-        return check['actual'] or 'no ' + check['attribute']
+        return f"{check['matches']} matches" if check['matches'] != 1 else check['actual'] or 'no ' + check['attribute']
     facts = check['observation']
     if facts.get('matches') != 1:
         return f"{facts.get('matches')} matches"

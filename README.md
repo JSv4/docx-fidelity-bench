@@ -19,7 +19,9 @@ There is no case for [JSv4/Docxodus#1880](https://github.com/JSv4/Docxodus/issue
 or `data:` link target written into `href`): the delivered HTML the benchmark reads passes through the export's
 allow-list of link schemes, which already removes such targets, so no case here can tell the converter's defect from
 its fix. All thirteen LibreOffice references are eligible on the equivalent-control track and calibrate at 100; the two
-direct captures of the nested-field reproducers are ineligible, as designed. Docxodus measurements are pending.
+direct captures of the nested-field reproducers are ineligible, as designed. In unscored public-API captures, every
+reproducer fails on Docxodus 547fc77b for its defect and passes on 6b28aaaa (the fix stack's head), and every control
+passes on both.
 All earlier DOCX files remain byte-identical; the 1,216 earlier manifest records change only in the shared generator
 hash, and the redline suite is unchanged.
 

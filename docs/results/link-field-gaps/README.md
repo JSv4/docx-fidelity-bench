@@ -40,10 +40,55 @@ defect from its fix.
 
 ## Measurements
 
-Pending: the Docxodus fixes (JSv4/Docxodus pull requests 1882 to 1885) are open and the measured fix commit is not final yet. All thirteen LibreOffice references are eligible on the
-equivalent-control track, and the `libreoffice-reference` calibration scores 100.00 on each; the direct captures of
-`nested-field-code-if` (`BurdockWhen BurdockLater`) and `nested-field-code-hyperlink`
-(`BurdockMerge https://example.com/burdock-mergedBurdockVisit`) are ineligible, as designed.
+| Case | Kind | LibreOffice 25.8.7.3 | Docxodus `main` `547fc77b` | Docxodus `6b28aaaa` (with the fixes) |
+| --- | --- | --- | --- | --- |
+| `field-link-note-header` | reproducer | calibration 100.00 | PDF pass, raster 92.19; **HTML 1/2**: `VetchNote` is no link | PDF pass, raster 92.19; HTML 2/2 |
+| `field-link-note-header-control` | control | calibration 100.00 | PDF pass, raster 92.19; HTML 2/2 | PDF pass, raster 92.19; HTML 2/2 |
+| `nested-field-code-if` | reproducer | control's capture, calibration 100.00 | **PDF fail** (prints `1BurdockFirst`), raster 93.97 | PDF pass, raster 99.99, close |
+| `nested-field-code-if-control` | control | calibration 100.00 | PDF pass, raster 99.99, close | PDF pass, raster 99.99, close |
+| `nested-field-code-hyperlink` | reproducer | control's capture, calibration 100.00 | **PDF fail** (prints `https://example.com/burdock-mergedBurdockVisit`), raster 58.06; **HTML 0/1**: no `BurdockVisit` word | PDF pass, raster 99.99, close; HTML 1/1 |
+| `nested-field-code-hyperlink-control` | control | calibration 100.00 | PDF pass, raster 99.99, close; HTML 1/1 | PDF pass, raster 99.99, close; HTML 1/1 |
+| `field-link-toc-page-number-complex` | reproducer | calibration 100.00 | **PDF fail**: page numbers 9.00, 10.74 and 8.26pt left of the reference's; raster 84.05 | PDF pass, 0.10pt left; raster 87.22 |
+| `field-link-toc-page-number-simple` | reproducer | calibration 100.00 | **PDF fail**: the same 9.00, 10.74, 8.26pt; raster 84.05 | PDF pass, 0.10pt left; raster 87.22 |
+| `field-link-toc-page-number-element-control` | control | calibration 100.00 | PDF pass, 0.10pt left; raster 87.22 | PDF pass, 0.10pt left; raster 87.22 |
+| `toc-entry-own-format` | reproducer | calibration 100.00 | **PDF fail** (no `C00000` ink), raster 91.44; **HTML 4/6**: `BryonyRed` black, `BryonyDouble` no line | PDF pass, raster 93.08; HTML 6/6 |
+| `toc-entry-own-format-control` | control | calibration 100.00 | PDF pass, raster 92.84; HTML 6/6 | PDF pass, raster 92.84; HTML 6/6 |
+| `link-note-reference-inside` | reproducer | calibration 100.00 | PDF pass, raster 93.17; **HTML 1/2**: `BryonyAfter` outside the link | PDF pass, raster 93.43; HTML 2/2 |
+| `link-note-reference-inside-control` | control | calibration 100.00 | PDF pass, raster 93.40; HTML 2/2 | PDF pass, raster 93.40; HTML 2/2 |
+
+- **Every reproducer fails on `main` for its defect and passes with the fixes; every control passes on both.**
+- "PDF pass" and "PDF fail" are the mandatory PDF checks: the visible-word inventory, the declared font family, page
+  geometry, and each case's assertions (page-number positions; the `C00000` ink). A mandatory failure scores the case 0.
+  "Raster" is the worst page's `100 × min(SSIM, ink F1)` against the LibreOffice reference, as `bench run` computes it;
+  "close" is SSIM ≥ 0.98 and ink F1 ≥ 0.95 with every mandatory check passing. "HTML" counts the delivered HTML checks.
+- **Notes and headers.** The header's `VetchHeader` is a link on both builds: the delivered HTML is paginated, and the
+  paginated view already grouped header fields. The footnote's `VetchNote` is plain text on `main`.
+- **Nested fields.** On `main` the hyperlink case prints the merged address glued to `BurdockVisit`, so there is no
+  `BurdockVisit` word to check a link on. The fix prints and links it as the control does.
+- **Page numbers.** All three entries sit 0.25pt lower than LibreOffice's in every case and on both builds, a line-metric
+  difference; the 1.5pt tolerance leaves 1.25pt of it. The defect moves the numbers 8.3 to 10.7pt across. With the
+  fixes the field entries' page numbers sit exactly where the control's do (0.10pt left), and their raster equals the
+  control's. No contents case reaches close on either build: Docxodus draws a dot leader as a dotted rule where
+  LibreOffice prints dots, as in the #1870 cases.
+- **An entry's own format.** With the fixes the `C00000` ink spans 72.00–122.25pt (the reference's 72.00–123.00) with
+  coverage 180.7 against 190.1 pixels, within the 1.5pt and 8% tolerances.
+- **The note reference.** The raster cannot see this defect, since a link here draws no different ink; the DOM check
+  decides it.
+
+All thirteen LibreOffice references are eligible on the equivalent-control track, and the `libreoffice-reference`
+calibration scores 100.00 on each. The direct captures of `nested-field-code-if` (`BurdockWhen BurdockLater`) and
+`nested-field-code-hyperlink` (`BurdockMerge https://example.com/burdock-mergedBurdockVisit`) are ineligible, as
+designed; those two reproducers are measured against their controls' captures.
+
+The two Docxodus columns are **unscored diagnostics**, not registered candidate scores. On this host the benchmark's
+own adapter reports `ENVIRONMENT_INELIGIBLE` (`user_namespaces_unavailable`) for both builds, so the PDFs, the
+delivered HTML and the observer's facts were captured with `docs/results/export-reliability/Capture.mjs --html`: the
+public export API in a system Chrome 158.0.8127.36, with its sandbox on and strict fonts. Both renderers were built
+with `bench build-docxodus` from clean detached worktrees: `main` at `547fc77b2c19c65e53e1a5ff7cfa347fa859d7f1` and the
+fixes at `6b28aaaa520b2e4bc383a249dd5c3c552708ce23`, the head of JSv4/Docxodus#1885, which holds the fixes for #1876
+(JSv4/Docxodus#1882), #1875 (JSv4/Docxodus#1883), #1877 (JSv4/Docxodus#1884) and #1878. `evidence.json` binds the thirteen-case diagnostic
+manifest, the reference bundle, the calibration, both build identities, the captures, every check and page
+measurement, and the hashes of every PDF, delivered HTML file, raster and sheet.
 
 ## Reproduce
 

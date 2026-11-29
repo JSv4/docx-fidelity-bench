@@ -1,0 +1,5348 @@
+{
+  "scope": "Focused unscored public-API diagnostics; no registered candidate score, Word parity or full-suite result",
+  "manifestSha256": "cbd64e67ca6081aa8043ebfd1e5306236c80a4679686cc040a8b2353f0858184",
+  "referenceBundleSha256": "f16a2bbc69d10c32d32ac7c6fb45ed7678cb740a97418a0bf227c7f81d57a732",
+  "referenceTrack": "libreoffice-equivalent-controls",
+  "referenceEnvironment": {
+    "fonts": {
+      "LiberationSerif-Bold.ttf": {
+        "family": "Liberation Serif",
+        "sha256": "9e66c25e20868756bf12eb24a520a4552727c9cd108f577f7ae33e3c0110e39c"
+      },
+      "LiberationSerif-BoldItalic.ttf": {
+        "family": "Liberation Serif",
+        "sha256": "379010e87421a883f7bbfa7936d23dfe0257a54ce850819b74556e9f2c615a8a"
+      },
+      "LiberationSerif-Italic.ttf": {
+        "family": "Liberation Serif",
+        "sha256": "eaeaf7f2b12544ecde64290c1fa7ec403ff70fd58b313637b265400b20249242"
+      },
+      "LiberationSerif-Regular.ttf": {
+        "family": "Liberation Serif",
+        "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+      }
+    },
+    "tools": {
+      "pdffonts": {
+        "sha256": "de0a6d649710c2ebc226656b08c70814019a93f58889f79bf1dac726a131beda",
+        "version": "pdffonts version 25.03.0"
+      },
+      "pdftocairo": {
+        "sha256": "6f56c7c8c5b015354ebed053d4b52e14b43611c9c86236562bfd112827108dc5",
+        "version": "pdftocairo version 25.03.0"
+      },
+      "pdftoppm": {
+        "sha256": "6c315e59db2a0829ecdfb6c791ad3f56bc9bd508266d20adc22238df447a74a3",
+        "version": "pdftoppm version 25.03.0"
+      },
+      "pdftotext": {
+        "sha256": "451784e28a4593637573e534d9be4c4487a3cccffae22a71e93162faa84de23c",
+        "version": "pdftotext version 25.03.0"
+      },
+      "qpdf": {
+        "sha256": "0d0462ea848601a652b666e83a07a095bb0c4d69d831beb6f94ea8e6e008f34c",
+        "version": "qpdf version 12.2.0"
+      }
+    }
+  },
+  "calibrationResultSha256": "28e9883165818728e3c2e870644161878fd8063412dab8f5ad2a757de8873d62",
+  "metric": {
+    "version": 3,
+    "clippedText": "declared exact-row tokens may be absent or whole up to their authored count",
+    "dpi": 96,
+    "inkThreshold": 24,
+    "inkRadius": 1,
+    "ssimWindow": 8,
+    "ssimC1": 6.5025,
+    "ssimC2": 58.5225,
+    "alignment": "none",
+    "pageScore": "100 * min(ssim, inkF1)",
+    "caseScore": "worst page; zero on mandatory failure",
+    "visibleText": "excludes UAX #9 bidi formatting controls",
+    "canvas": "rasters within 1 pixel per axis share a white union canvas at the CropBox top-left origin; larger differences fail"
+  },
+  "htmlInspectorVersion": 1,
+  "builds": {
+    "main": {
+      "commands": [
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "ci"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:wasm"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:ts"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:pagination-bundle"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:worker-bundle"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:export-browser"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm",
+          "run",
+          "build:export-assets"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm-export",
+          "ci"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-main/npm-export",
+          "run",
+          "build"
+        ]
+      ],
+      "commit": "547fc77b2c19c65e53e1a5ff7cfa347fa859d7f1",
+      "files": {
+        "npm-export/dist/assets.js": "028486e07dc84380f3aadaec6ff4b1d12c1b6690cc8b33dc396a69a807839be0",
+        "npm-export/dist/browser-session.js": "58ef9353572db7ecfc819d67b69a604753225f636c9ecd07a426d94158ff34e4",
+        "npm-export/dist/canonical.js": "7b023712c033bd4446066ed5795d01e8e65f9b265dd27cf41bd189312ffb4db7",
+        "npm-export/dist/cli.js": "a69922835398430cd15281f5168284ee6b1c129c35f1341cff500a3ae073b297",
+        "npm-export/dist/contracts.js": "9f0caa7fbfedb4f03193abbddf47fb72c0f1d47f0b99f23725408580c888ed35",
+        "npm-export/dist/diagnostics.js": "400d6c60b98d59d34306836fe37f28009aa374e7b8a03b0372afc2e2889594d0",
+        "npm-export/dist/environment.js": "1ab8452cd877090e6d254ff1f2c0193d932874c36e51a9a6e5df3eeb775f9dfe",
+        "npm-export/dist/files.js": "b9cc324d964d5a251ee9e4e1559633904590001d47c7e5a039a18276a1c2bced",
+        "npm-export/dist/font-observation.js": "20d511aed4d06761500620f83e9ea05ed738ef968d51b49ef036886c56bcce3e",
+        "npm-export/dist/fonts/discovery.js": "3b1e1352ad11eaa2fdb8abc010ccd4a6bd63050d7f76432b8868813ac4ad682b",
+        "npm-export/dist/fonts/doctor.js": "67f9b4730ac19f63c864a4c52745b4a8b644440bc2b14aaf0245ab2e58f980bd",
+        "npm-export/dist/fonts/document.js": "71cd290ff360442416f4956e2a097cdab5f98abcd973a302fe2f5a62c50b670d",
+        "npm-export/dist/fonts/index.js": "ef3febc49ec719defa8dfafdfcc1b978c186968578d8ecf930fcd4c5da21337c",
+        "npm-export/dist/fonts/local.js": "d9f18d9db548ddd99e51c84b0de12d876804a3dcd5812caf4745e134ecc831e2",
+        "npm-export/dist/fonts/resolver.js": "ab91831b23074d2c0d251ebdea62bf9d2864651f1eec9b9a33e8e7e44dca5729",
+        "npm-export/dist/fonts/sfnt.js": "626c3dce361d156e1f1a6cc6dbd142adae446fb67f461a563df6638cfa547540",
+        "npm-export/dist/host.js": "0339943c76d4939b2b22a7131287215ce7d6d6b3b8f04b41de7b15e6529786f4",
+        "npm-export/dist/index.js": "39364f91d2cb92dd015bf9ab0e39528ca4b1f9cc61c91061be8231c381e71565",
+        "npm-export/dist/pdf.js": "c5ed9fc97fb57656c2ba61e16f46df403cd449e56a87070ce6f61d52ab4281a1",
+        "npm-export/dist/strict-json.js": "451292a5e95b9af5428447115e84e16c984a84519dad0c729d48c8a60d1f84ab",
+        "npm-export/package-lock.json": "01360d1b3c66fdf86041b92ed7360c5be83e8ba9a32d586ad1417aceb7f929a9",
+        "npm/dist/export-assets.json": "40b39fe025d38d3b8d6c34018ec0a4e2447acdc7e8c92b2b23eb2eed42aca423",
+        "npm/package-lock.json": "8efc99d5eed18601cb688028c6a163a0fbe8463090a170e1b7a6b7260576cdeb"
+      },
+      "node": "v24.13.1",
+      "recipeSha256": "ed0eeb5083c8b0837fe2a058543a2b9576b35014f58f9947ec1cd544756f2bf2",
+      "schema": 1,
+      "tree": "ddaf71e1eb4bd8b11a0dfb5dc7172304f1b9e3a8"
+    },
+    "fix": {
+      "commands": [
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "ci"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:wasm"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:ts"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:pagination-bundle"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:worker-bundle"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:export-browser"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm",
+          "run",
+          "build:export-assets"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm-export",
+          "ci"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "/home/jman/.cache/docxodus-1870/bench2/dx-fix/npm-export",
+          "run",
+          "build"
+        ]
+      ],
+      "commit": "6b28aaaa520b2e4bc383a249dd5c3c552708ce23",
+      "files": {
+        "npm-export/dist/assets.js": "028486e07dc84380f3aadaec6ff4b1d12c1b6690cc8b33dc396a69a807839be0",
+        "npm-export/dist/browser-session.js": "58ef9353572db7ecfc819d67b69a604753225f636c9ecd07a426d94158ff34e4",
+        "npm-export/dist/canonical.js": "7b023712c033bd4446066ed5795d01e8e65f9b265dd27cf41bd189312ffb4db7",
+        "npm-export/dist/cli.js": "a69922835398430cd15281f5168284ee6b1c129c35f1341cff500a3ae073b297",
+        "npm-export/dist/contracts.js": "9f0caa7fbfedb4f03193abbddf47fb72c0f1d47f0b99f23725408580c888ed35",
+        "npm-export/dist/diagnostics.js": "400d6c60b98d59d34306836fe37f28009aa374e7b8a03b0372afc2e2889594d0",
+        "npm-export/dist/environment.js": "1ab8452cd877090e6d254ff1f2c0193d932874c36e51a9a6e5df3eeb775f9dfe",
+        "npm-export/dist/files.js": "b9cc324d964d5a251ee9e4e1559633904590001d47c7e5a039a18276a1c2bced",
+        "npm-export/dist/font-observation.js": "20d511aed4d06761500620f83e9ea05ed738ef968d51b49ef036886c56bcce3e",
+        "npm-export/dist/fonts/discovery.js": "3b1e1352ad11eaa2fdb8abc010ccd4a6bd63050d7f76432b8868813ac4ad682b",
+        "npm-export/dist/fonts/doctor.js": "67f9b4730ac19f63c864a4c52745b4a8b644440bc2b14aaf0245ab2e58f980bd",
+        "npm-export/dist/fonts/document.js": "71cd290ff360442416f4956e2a097cdab5f98abcd973a302fe2f5a62c50b670d",
+        "npm-export/dist/fonts/index.js": "ef3febc49ec719defa8dfafdfcc1b978c186968578d8ecf930fcd4c5da21337c",
+        "npm-export/dist/fonts/local.js": "d9f18d9db548ddd99e51c84b0de12d876804a3dcd5812caf4745e134ecc831e2",
+        "npm-export/dist/fonts/resolver.js": "ab91831b23074d2c0d251ebdea62bf9d2864651f1eec9b9a33e8e7e44dca5729",
+        "npm-export/dist/fonts/sfnt.js": "626c3dce361d156e1f1a6cc6dbd142adae446fb67f461a563df6638cfa547540",
+        "npm-export/dist/host.js": "0339943c76d4939b2b22a7131287215ce7d6d6b3b8f04b41de7b15e6529786f4",
+        "npm-export/dist/index.js": "39364f91d2cb92dd015bf9ab0e39528ca4b1f9cc61c91061be8231c381e71565",
+        "npm-export/dist/pdf.js": "c5ed9fc97fb57656c2ba61e16f46df403cd449e56a87070ce6f61d52ab4281a1",
+        "npm-export/dist/strict-json.js": "451292a5e95b9af5428447115e84e16c984a84519dad0c729d48c8a60d1f84ab",
+        "npm-export/package-lock.json": "01360d1b3c66fdf86041b92ed7360c5be83e8ba9a32d586ad1417aceb7f929a9",
+        "npm/dist/export-assets.json": "b099b10a14aa0f7954f25f32e80f280f6c76363b944c57b6de5a9bc9a415531e",
+        "npm/package-lock.json": "8efc99d5eed18601cb688028c6a163a0fbe8463090a170e1b7a6b7260576cdeb"
+      },
+      "node": "v24.13.1",
+      "recipeSha256": "ed0eeb5083c8b0837fe2a058543a2b9576b35014f58f9947ec1cd544756f2bf2",
+      "schema": 1,
+      "tree": "bc75e418dd875e501b9763d7e35aeddd77d14d2b"
+    }
+  },
+  "captures": {
+    "main": {
+      "schema": 1,
+      "status": "unscored-public-api-diagnostic",
+      "candidate": "547fc77b2c19c65e53e1a5ff7cfa347fa859d7f1",
+      "sourceTree": "ddaf71e1eb4bd8b11a0dfb5dc7172304f1b9e3a8",
+      "buildIdentitySha256": "95544cac68ed8aa6b8863aece105d39813e794895d05a0318f861c874136ea6d",
+      "manifestSha256": "cbd64e67ca6081aa8043ebfd1e5306236c80a4679686cc040a8b2353f0858184",
+      "browserVersion": "158.0.8127.36",
+      "executableSha256": "08d5a3fba3197010b28113da201bd31a49b4439619dbf558f8040e4015c787bb",
+      "sandbox": true,
+      "fontContract": {
+        "LiberationSerif-Regular.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+        },
+        "LiberationSerif-Bold.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "9e66c25e20868756bf12eb24a520a4552727c9cd108f577f7ae33e3c0110e39c"
+        },
+        "LiberationSerif-Italic.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "eaeaf7f2b12544ecde64290c1fa7ec403ff70fd58b313637b265400b20249242"
+        },
+        "LiberationSerif-BoldItalic.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "379010e87421a883f7bbfa7936d23dfe0257a54ce850819b74556e9f2c615a8a"
+        }
+      },
+      "fontPolicy": "strict",
+      "note": "Borrowed system Chromium; no pinned-runtime qualification or rendering fidelity score.",
+      "cases": [
+        {
+          "id": "field-link-note-header",
+          "inputSha256": "40570672512463a343c312b814cb8149c3bba4340b129faced2b8f5323ea3bb3",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "04cf2018412fad74c65bcd786f1b4f95b2f3ea409726233106ed4e9e0f9dddc4",
+          "renderReportSha256": "d4e02f334b74f0f2b99f4db3b3c4882ea6b11e5c49a189582bf214f30e100dd2",
+          "htmlSha256": "52cf48bf963389c917ab8cb027ba3d0271cdb66cffb64b8b0304ffa987c51c53",
+          "htmlFactsSha256": "a1c6b5b7802250c9903980249c99041f6c087844e3dd488317ed40719942c104",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-note-header-control",
+          "inputSha256": "872746a8a55435d11e538e26da8ec4f30e4416bbca8aec8540b443d1a600f428",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "75667edc5c45b364e7cec473a83115f9a36405c1eab1b8d7f2450ffea921a66e",
+          "renderReportSha256": "6bd2587db2b0fd5eebbb21ac9c6fb39c1836f30079f46f67857c418827068919",
+          "htmlSha256": "0e4e5c09b28e94aba5150aae423fecfcc4369bebee61d55bc3df959c04059d08",
+          "htmlFactsSha256": "f1b7876cd69697786486055df0602b290bce7688107bb736e0c01c304ff376f8",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-if",
+          "inputSha256": "fff0c0e193a501d041d685b1ad75ecb9cff85c35d25efb95e4ddb87899fc3871",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "fdcbc6742e71daaf813d5e403c0cd44404f4e9b5903addc6f4b4904dd8ba4922",
+          "renderReportSha256": "658aed8950a3b260f304894f9681abc6a0a20b17e1590388d62d0589cccf88bc",
+          "htmlSha256": "e20e689bc4d629a69b57b6ca53d273e9f77ab46b5229eee68ff847bd8aff0b79",
+          "htmlFactsSha256": "d509af6e0521d19c9bff4d3f1a73e39c54a7405680f1f2a0bfdb826f1c4fb1cb",
+          "mandatoryPdfFailures": [
+            "expected-visible-tokens"
+          ]
+        },
+        {
+          "id": "nested-field-code-if-control",
+          "inputSha256": "4310aa835551c12528fbd2d245265f962a7eff98fbc4c75eb7f1d57749a29d2b",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "b3eda6e18e689cb7d219b42478d7b4771a148de362d271deeb6f747160894fc1",
+          "renderReportSha256": "c2fc8070b55d34b2f8e9ead4f75ec4940d484461de0230171f156128e938a0a7",
+          "htmlSha256": "8f7dc2429ad2aa7d05c4f1c9a053ffca8b459c7c7296d9633af69082c0b59e8c",
+          "htmlFactsSha256": "cd847ac5e10c1630fdab73fedc32feeaa8e86a8a2e3bab8136268c2178b11d40",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-hyperlink",
+          "inputSha256": "f45d941eb32c6ea28bc7773020a2490b7250c15b182ea09225c8ec8c63f75715",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "80a0e2f02543626a1bcdab2cb2f547ff0694507117773a60039e6f0f812c946e",
+          "renderReportSha256": "52acade1021edb414f6a502542d7a67d6f1b267c942c7d8dd94afe42a7c3b96f",
+          "htmlSha256": "581b4114369a37f9345cfadbc1b4f000dea0576a8a4a7f874637fbbfc5adc389",
+          "htmlFactsSha256": "6b680b4258747d3a9eb904c4107be96a0733672a9054b307f2e9aca07eb4770e",
+          "mandatoryPdfFailures": [
+            "expected-visible-tokens"
+          ]
+        },
+        {
+          "id": "nested-field-code-hyperlink-control",
+          "inputSha256": "993cb9d3e6002eedb8610efe5652adb0f7cec346f94422d9b08e8647ffe06533",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "d39dad0497e8fa3261f29ed0cd1d8e229c55442828e80cbe2135ba5e132ab932",
+          "renderReportSha256": "6b32a18c0cb0c970f3ba80150234294d73ddd64d102af80541d1f1785d6c19a0",
+          "htmlSha256": "4ce2805aa61c1801f6f2cb36ee37a89ce50c0658c9393abaa872e0a3593f806d",
+          "htmlFactsSha256": "18bcf3877512bfcf5333f34014830e7b870d788e82769e7bb7be29ad7f20b4a9",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-complex",
+          "inputSha256": "f31a2fd2ae2b1471d4f3590e423319b82a64483ac0cf9c43589a1634740c8886",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "56a799894f1deb004ce87b5b432cdcd139393a15a7313d605129d7c11fee119c",
+          "renderReportSha256": "752d43ef9de1017540ef92d83634a0e214f4322844a10084e2be34113b18f011",
+          "htmlSha256": "e17de22b96efe89676d72bc1d94b9e513563e0d16fa668a95f335eaf19da3143",
+          "htmlFactsSha256": "fe84a1abeb722f2a39455fe6135e84c744f2f981d4e604a47cc4b9837a254788",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-simple",
+          "inputSha256": "fe049fafb6828eff4b9f85d4b2a2a78a83a0e5da12405482b1b84745bbae8c9a",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "efa474656ced40d320b7b77d2181f5ee086061b8cb5a264feb3012d63bc7c242",
+          "renderReportSha256": "38daaeae167f74ff96923c58cabfc581124e3f6603057d11d2da9c9737cbbaa4",
+          "htmlSha256": "2bb0d16f5db0594b3559412bb4e43d122db62b6fdde3f0f9f1e66cb898c5c515",
+          "htmlFactsSha256": "cddf9ec37f7d56c61f33915f206a81fd53f90d6eb863a3841d55e478e812752f",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-element-control",
+          "inputSha256": "94f82e7e15c7848e282e2b13b7d9b8c170057c99b329ae70fc801c8c97987249",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "c366c2142434e0b90c72705a39f54f9afbca67b6132b63a2047e354436aa6e9b",
+          "renderReportSha256": "a031acb49daac45cc139e0cd8e11d32c0e3d8cf2f10c126753892309787da5e8",
+          "htmlSha256": "31b62a503e7e268a212e23983861be4e2c828ed675eefa463af0387d65d095d1",
+          "htmlFactsSha256": "901fc14c76f418e5ee6beedd785aa5c19c38a0795a7bacc7e9306a85276331e1",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "toc-entry-own-format",
+          "inputSha256": "3e2f2a58f973729bd1e09eb2be1f0199982937b6e0306bb2f84b47b929ca544c",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "1fbaf9c2159b488a3072e7ccd4065cdd9753cd1064585fffd6a34998da0cb7ef",
+          "renderReportSha256": "320381536015a87b96fad07ae574e7141130535db7c56d67e543447137d7f563",
+          "htmlSha256": "c90ad4f893ee91d7be2e4be1d368ee6d1d3e531aa167cfe2b293d9ca3ba04b2d",
+          "htmlFactsSha256": "c30d8e8cf71d65678d3a40b29452108bf0084fff2408b8534c7db99463bfc6ab",
+          "mandatoryPdfFailures": [
+            "assertion-color-reference-geometry"
+          ]
+        },
+        {
+          "id": "toc-entry-own-format-control",
+          "inputSha256": "82e2d222cfa349587451be72a281e0d19865e1500fca263f1a12b137a47c9f7c",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "c2b0e90a428dcf5c418a3e3ba3da14340472b3354da8775892d445064b339322",
+          "renderReportSha256": "5e60817b973c22da5ae8c1e0b82d29f05fb0df17558361c1437cfbd6a07231d9",
+          "htmlSha256": "16f3a423ddbb5fb560df426c0670eeb668b6e6c96343b59f0dc1a2f7268d34cf",
+          "htmlFactsSha256": "6c343d8b500701703cd94ae267b21524874faa549fcc42db8437cf97c3fd70e9",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "link-note-reference-inside",
+          "inputSha256": "eb964dd7764deb1fbf34093298e488d3f4b10be22a1bb048b15abbb2df9baf72",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "45db9f7b7fc7dfba0f7816f5df8fb257d8ce091c1ad951d04745d9bfb7ce735a",
+          "renderReportSha256": "0350ab1d7b87af2cd13fb33203825a5ba0963d4f3fdeab012aff27c841ff998d",
+          "htmlSha256": "42dc054cc1083b2c74828840cf8bd39c98bb0c6880d6c740a540cc5790a3f388",
+          "htmlFactsSha256": "dc4ba1223cb0c2bf8c7aeefefe5c6a6e39f1ba2439554a8fb307e936f69301e7",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "link-note-reference-inside-control",
+          "inputSha256": "0d01a16a8b4f1b90f7a5c03d898bac3b113b7f92ea22ae4e4ee002fc0af45a95",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "f9158fb1d424eb5ba3ff9e3b171b4c089214ec3914be8f80baeb4b2b211eabc8",
+          "renderReportSha256": "524221fe9a70d67cd5d971a2f3bc14d6b88cc2958d8eebad8674d080dfaae06e",
+          "htmlSha256": "fb73f3c45117d024022cb8f04fdb33d252abf37ef9ab38d1e8a23a8f07d26ba3",
+          "htmlFactsSha256": "a9bcf2499960e49bf49a97bae458db9e3f63fdb45cc0945ce6103e5a4ccd2f75",
+          "mandatoryPdfFailures": []
+        }
+      ],
+      "htmlInspectorSha256": "bcc7025dd76dda61f70f4e87f020e913b81f61984c14ed77855b875f9e4eaa89",
+      "inspectionManifestSha256": "cbd64e67ca6081aa8043ebfd1e5306236c80a4679686cc040a8b2353f0858184"
+    },
+    "fix": {
+      "schema": 1,
+      "status": "unscored-public-api-diagnostic",
+      "candidate": "6b28aaaa520b2e4bc383a249dd5c3c552708ce23",
+      "sourceTree": "bc75e418dd875e501b9763d7e35aeddd77d14d2b",
+      "buildIdentitySha256": "b180937cd0af5244db6c801470ce1f7230e6b902652f7ceca7c9704e476132ea",
+      "manifestSha256": "cbd64e67ca6081aa8043ebfd1e5306236c80a4679686cc040a8b2353f0858184",
+      "browserVersion": "158.0.8127.36",
+      "executableSha256": "08d5a3fba3197010b28113da201bd31a49b4439619dbf558f8040e4015c787bb",
+      "sandbox": true,
+      "fontContract": {
+        "LiberationSerif-Regular.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+        },
+        "LiberationSerif-Bold.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "9e66c25e20868756bf12eb24a520a4552727c9cd108f577f7ae33e3c0110e39c"
+        },
+        "LiberationSerif-Italic.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "eaeaf7f2b12544ecde64290c1fa7ec403ff70fd58b313637b265400b20249242"
+        },
+        "LiberationSerif-BoldItalic.ttf": {
+          "family": "Liberation Serif",
+          "sha256": "379010e87421a883f7bbfa7936d23dfe0257a54ce850819b74556e9f2c615a8a"
+        }
+      },
+      "fontPolicy": "strict",
+      "note": "Borrowed system Chromium; no pinned-runtime qualification or rendering fidelity score.",
+      "cases": [
+        {
+          "id": "field-link-note-header",
+          "inputSha256": "40570672512463a343c312b814cb8149c3bba4340b129faced2b8f5323ea3bb3",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "329ed2af1824c6dea69f7f10e5200a7bef1488480565a9541096cff9d4b0a821",
+          "renderReportSha256": "8b23562dfcf4475313109703a42c536571a1c75dbb273f9014095433e56a4120",
+          "htmlSha256": "6712f047cb36893351c629c2dd7927d7fab01a2ba0851fd8cfadfaa4d7e61c2c",
+          "htmlFactsSha256": "92fcd674d150d3acad29b11e8112345605f5b2505f455a4bcfa94dbb58498fab",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-note-header-control",
+          "inputSha256": "872746a8a55435d11e538e26da8ec4f30e4416bbca8aec8540b443d1a600f428",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "b3d8f53a241b91d0f16a6f204b98895816fee77a97e03d868177deabf0a4917a",
+          "renderReportSha256": "3fbeb7eaca693c25203b5f5273c2713b0231c9d72a89188e6cf0fcd82e54a028",
+          "htmlSha256": "0e4e5c09b28e94aba5150aae423fecfcc4369bebee61d55bc3df959c04059d08",
+          "htmlFactsSha256": "f1b7876cd69697786486055df0602b290bce7688107bb736e0c01c304ff376f8",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-if",
+          "inputSha256": "fff0c0e193a501d041d685b1ad75ecb9cff85c35d25efb95e4ddb87899fc3871",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "c033aa51c0c4153a155b3600637e934e9692646dc3afd47d943c272be0d2c3b8",
+          "renderReportSha256": "20d48a7bc9f7b4d76d241c807fff1a0b30c9f068e5e9173777058a9c9e8597ad",
+          "htmlSha256": "80e5c91e6768be968f945ee352226b9429721c3f22a0303fbff57d393bedb022",
+          "htmlFactsSha256": "7728b5c73afdd8dc60e6ed936c06a9b50399b4cf85d272f998d08467533fc2c9",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-if-control",
+          "inputSha256": "4310aa835551c12528fbd2d245265f962a7eff98fbc4c75eb7f1d57749a29d2b",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "60a5353d87756b19ca4d43adfedd9ebdc3f97b51ae336a2521efffaa33de64ef",
+          "renderReportSha256": "d7dbae3704e943b0729a2333e9ce86a2bf4e577de1e54dc7e6ec10671a27da12",
+          "htmlSha256": "8f7dc2429ad2aa7d05c4f1c9a053ffca8b459c7c7296d9633af69082c0b59e8c",
+          "htmlFactsSha256": "cd847ac5e10c1630fdab73fedc32feeaa8e86a8a2e3bab8136268c2178b11d40",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-hyperlink",
+          "inputSha256": "f45d941eb32c6ea28bc7773020a2490b7250c15b182ea09225c8ec8c63f75715",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "a660d970b39a714c534db38f37d63931d183c20ad09f9ef01230852f4ffdf711",
+          "renderReportSha256": "5810d5886a526e19e17bd2d3ef785b95c9d7d61a5f4a725c0faba5f709a960a1",
+          "htmlSha256": "0cc1f1c2b35cef53bbaa86250a60c5362e4d802de384a630290cac042da6a0cf",
+          "htmlFactsSha256": "d421e86aef8f1dee723437c23ebb9592cf5af5ba3a93cdc1f9a4178f0ce282f1",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "nested-field-code-hyperlink-control",
+          "inputSha256": "993cb9d3e6002eedb8610efe5652adb0f7cec346f94422d9b08e8647ffe06533",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "5078a1610453b8d22ba0869ea60963a2f1b7e6bf258d3ad41043fab0ae4d7d6d",
+          "renderReportSha256": "91913c0b701996e07b8bedcae331628d00e68a271a2a003209f7add31e3b88b5",
+          "htmlSha256": "4ce2805aa61c1801f6f2cb36ee37a89ce50c0658c9393abaa872e0a3593f806d",
+          "htmlFactsSha256": "18bcf3877512bfcf5333f34014830e7b870d788e82769e7bb7be29ad7f20b4a9",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-complex",
+          "inputSha256": "f31a2fd2ae2b1471d4f3590e423319b82a64483ac0cf9c43589a1634740c8886",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "c7fb5da487978e56e48afdfa32a397c19427786656624d6c30d62dfbac89b263",
+          "renderReportSha256": "a4eac965819ec33a1f2349abb6cb09c58f94410de91a148c5445cf420d181ec1",
+          "htmlSha256": "e6d5d441953eaf4a15f0201d5f6c53a14cf852d365b1ec688262eefa86747abb",
+          "htmlFactsSha256": "120203b7c6afb38e0444313ecd964e0384bd189811d24db056c154d7f0245fee",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-simple",
+          "inputSha256": "fe049fafb6828eff4b9f85d4b2a2a78a83a0e5da12405482b1b84745bbae8c9a",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "6e036572a36a3b4e3d2075ea2d1fdd5f296851ad82a20b507e5c7b30e2a426ec",
+          "renderReportSha256": "b28980ad92f3859ccc0caa1e24e16b4db2e675e471ee0bf8daf2a358e9542d8f",
+          "htmlSha256": "256c71c23044c83a030d91b4a4f7d5892ce6af26a5786043b71b48a153240bb9",
+          "htmlFactsSha256": "506ce033011c4a5642ce3934efc00b38b3bc6d0767f57475dac4366b1af7dcb0",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "field-link-toc-page-number-element-control",
+          "inputSha256": "94f82e7e15c7848e282e2b13b7d9b8c170057c99b329ae70fc801c8c97987249",
+          "status": "delivered",
+          "pages": 4,
+          "pdfSha256": "baf3645c7ecf01566c29b79e71f307de39b16feb706bd432a8c895591d9c85a9",
+          "renderReportSha256": "b7d6438cf457e4b2a5ddde1b6e5a0535d87aa1da251bc2a38cc52a9027228cc8",
+          "htmlSha256": "31b62a503e7e268a212e23983861be4e2c828ed675eefa463af0387d65d095d1",
+          "htmlFactsSha256": "901fc14c76f418e5ee6beedd785aa5c19c38a0795a7bacc7e9306a85276331e1",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "toc-entry-own-format",
+          "inputSha256": "3e2f2a58f973729bd1e09eb2be1f0199982937b6e0306bb2f84b47b929ca544c",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "5c5ef7c867c1f6ec6a260d97710314ec07c075be5b5ce255792ebe6fec8aa456",
+          "renderReportSha256": "489842f1a7caeeec5cb473d0949f290756d96cc1744a71f4a3aa86f0c51c6b1d",
+          "htmlSha256": "cdae0c281c331bb9ba76ca1d9bffdb24b6daa005b95100f06ec86eb4ddfad16d",
+          "htmlFactsSha256": "b1e2b01ff65386ebeaf541b01a651d01675e2aa81ea24379f47c59a7fd491166",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "toc-entry-own-format-control",
+          "inputSha256": "82e2d222cfa349587451be72a281e0d19865e1500fca263f1a12b137a47c9f7c",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "0b82d0e085c9ecf04bbaaf9431068077d26a2c39baa0e298a183761bb394a0cd",
+          "renderReportSha256": "9b2c1e5234b594c634bbfbdd63341720334900914b28ee9659718777bc3602f5",
+          "htmlSha256": "16f3a423ddbb5fb560df426c0670eeb668b6e6c96343b59f0dc1a2f7268d34cf",
+          "htmlFactsSha256": "6c343d8b500701703cd94ae267b21524874faa549fcc42db8437cf97c3fd70e9",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "link-note-reference-inside",
+          "inputSha256": "eb964dd7764deb1fbf34093298e488d3f4b10be22a1bb048b15abbb2df9baf72",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "8de880e0d5d5765b4b9e3849c858782ec42976ceeed4b901e02135eef948b334",
+          "renderReportSha256": "c8f684c107b6b22ccfc54aaea1de797a9bc0aa0762bcc358788f974956bd5c1d",
+          "htmlSha256": "8320841c12d42f50f23fba7abb39a4a53408c4c1b254fe9b8081aa691b50a855",
+          "htmlFactsSha256": "c64b4028bd5e85f31654ee09f15a417c7ddd138e92858dc6cd22bed98f199f50",
+          "mandatoryPdfFailures": []
+        },
+        {
+          "id": "link-note-reference-inside-control",
+          "inputSha256": "0d01a16a8b4f1b90f7a5c03d898bac3b113b7f92ea22ae4e4ee002fc0af45a95",
+          "status": "delivered",
+          "pages": 1,
+          "pdfSha256": "ca9b1d4fbb80afef1027be6d42e216abb4538b372f87c5858730a1e7c10d4f45",
+          "renderReportSha256": "02df7ab92136345ce1d71015fdcb5ba8c059f93ca13e71161cbd280eb37f9d59",
+          "htmlSha256": "fb73f3c45117d024022cb8f04fdb33d252abf37ef9ab38d1e8a23a8f07d26ba3",
+          "htmlFactsSha256": "a9bcf2499960e49bf49a97bae458db9e3f63fdb45cc0945ce6103e5a4ccd2f75",
+          "mandatoryPdfFailures": []
+        }
+      ],
+      "htmlInspectorSha256": "bcc7025dd76dda61f70f4e87f020e913b81f61984c14ed77855b875f9e4eaa89",
+      "inspectionManifestSha256": "cbd64e67ca6081aa8043ebfd1e5306236c80a4679686cc040a8b2353f0858184"
+    }
+  },
+  "cases": [
+    {
+      "id": "field-link-note-header",
+      "inputSha256": "40570672512463a343c312b814cb8149c3bba4340b129faced2b8f5323ea3bb3",
+      "screenshot": "field-link-note-header.png",
+      "screenshotSha256": "316406f35e48a5c550be780a9d06520391c886195498fc2526cc33f234cb47c8",
+      "cropPx": [
+        72,
+        26,
+        313,
+        983
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "1a6ad78a3c1d5c7e5afffb59a17a3df7d46813a7297c76fe23256910c6cddb0c",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "field-link-note-header",
+            "input": "fixtures/field-link-note-header.docx",
+            "inputSha256": "40570672512463a343c312b814cb8149c3bba4340b129faced2b8f5323ea3bb3",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "c48f609d5897ffb51f96fecf86e139bff03542688ca344aa55aac85a7ad56733"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "04cf2018412fad74c65bcd786f1b4f95b2f3ea409726233106ed4e9e0f9dddc4",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.1929608813018,
+                "ssim": 0.9956020399794243,
+                "inkF1": 0.921929608813018,
+                "precision": 0.93812375249501,
+                "recall": 0.9062850729517397,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.1929608813018,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.1929608813018
+          },
+          "colour": [],
+          "htmlSha256": "52cf48bf963389c917ab8cb027ba3d0271cdb66cffb64b8b0304ffa987c51c53",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "VetchNote",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": null,
+              "passed": false,
+              "matches": 1
+            },
+            {
+              "name": "html-attribute-2",
+              "marker": "VetchHeader",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "dc092eaf17cb2e5d4fda516c4d92e235a6093673673b3bf0ddb5476175061e73"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "329ed2af1824c6dea69f7f10e5200a7bef1488480565a9541096cff9d4b0a821",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.1929608813018,
+                "ssim": 0.9956020399794243,
+                "inkF1": 0.921929608813018,
+                "precision": 0.93812375249501,
+                "recall": 0.9062850729517397,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.1929608813018,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.1929608813018
+          },
+          "colour": [],
+          "htmlSha256": "6712f047cb36893351c629c2dd7927d7fab01a2ba0851fd8cfadfaa4d7e61c2c",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "VetchNote",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            },
+            {
+              "name": "html-attribute-2",
+              "marker": "VetchHeader",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "dc092eaf17cb2e5d4fda516c4d92e235a6093673673b3bf0ddb5476175061e73"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-link-note-header-control",
+      "inputSha256": "872746a8a55435d11e538e26da8ec4f30e4416bbca8aec8540b443d1a600f428",
+      "screenshot": "field-link-note-header-control.png",
+      "screenshotSha256": "2f5f156cf5b9e3b19d3cf287e370d940cbfb8009f82f5835500809e34336739e",
+      "cropPx": [
+        72,
+        26,
+        313,
+        983
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "8c09f0c5dac2b5b382c646fd0bed645c3e95ea03269e321cfc832c907b567498",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "field-link-note-header-control",
+            "input": "fixtures/field-link-note-header-control.docx",
+            "inputSha256": "872746a8a55435d11e538e26da8ec4f30e4416bbca8aec8540b443d1a600f428",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "c48f609d5897ffb51f96fecf86e139bff03542688ca344aa55aac85a7ad56733"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "75667edc5c45b364e7cec473a83115f9a36405c1eab1b8d7f2450ffea921a66e",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.1929608813018,
+                "ssim": 0.9956020399794243,
+                "inkF1": 0.921929608813018,
+                "precision": 0.93812375249501,
+                "recall": 0.9062850729517397,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.1929608813018,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.1929608813018
+          },
+          "colour": [],
+          "htmlSha256": "0e4e5c09b28e94aba5150aae423fecfcc4369bebee61d55bc3df959c04059d08",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "VetchNote",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            },
+            {
+              "name": "html-attribute-2",
+              "marker": "VetchHeader",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "dc092eaf17cb2e5d4fda516c4d92e235a6093673673b3bf0ddb5476175061e73"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "b3d8f53a241b91d0f16a6f204b98895816fee77a97e03d868177deabf0a4917a",
+          "failures": [],
+          "words": [
+            "VetchHeader",
+            "VetchBody",
+            "1",
+            "VetchTarget",
+            "1",
+            "VetchNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.1929608813018,
+                "ssim": 0.9956020399794243,
+                "inkF1": 0.921929608813018,
+                "precision": 0.93812375249501,
+                "recall": 0.9062850729517397,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.1929608813018,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.1929608813018
+          },
+          "colour": [],
+          "htmlSha256": "0e4e5c09b28e94aba5150aae423fecfcc4369bebee61d55bc3df959c04059d08",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "VetchNote",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            },
+            {
+              "name": "html-attribute-2",
+              "marker": "VetchHeader",
+              "attribute": "href",
+              "expected": "#VetchMark",
+              "actual": "#VetchMark",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "dc092eaf17cb2e5d4fda516c4d92e235a6093673673b3bf0ddb5476175061e73"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-field-code-if",
+      "inputSha256": "fff0c0e193a501d041d685b1ad75ecb9cff85c35d25efb95e4ddb87899fc3871",
+      "screenshot": "nested-field-code-if.png",
+      "screenshotSha256": "9d853cf406a36384cdde435f534c68d7477ac8b3e46ef6bab790627131962da7",
+      "cropPx": [
+        72,
+        74,
+        294,
+        134
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference (capture of nested-field-code-if-control)",
+          "pdfSha256": "dcbc70f092798354401e358ffc57e56959325bbba93131d57d8c56f3ab1e9ebd",
+          "failures": [],
+          "words": [
+            "BurdockWhen",
+            "BurdockFirst"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "nested-field-code-if-control",
+            "input": "fixtures/nested-field-code-if-control.docx",
+            "inputSha256": "4310aa835551c12528fbd2d245265f962a7eff98fbc4c75eb7f1d57749a29d2b",
+            "kind": "equivalent-control",
+            "rule": "nested-field-result-in-code-v1"
+          },
+          "pageRasterSha256": [
+            "a81f3ca95e3c1fb9b0173fea6685bc7ac2336d93bc1cc26cc1f1023cb3d80921"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "fdcbc6742e71daaf813d5e403c0cd44404f4e9b5903addc6f4b4904dd8ba4922",
+          "failures": [
+            "expected-visible-tokens"
+          ],
+          "words": [
+            "BurdockWhen",
+            "1BurdockFirst"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.97376269631052,
+                "ssim": 0.9988827315288266,
+                "inkF1": 0.9397376269631051,
+                "precision": 0.9197530864197531,
+                "recall": 0.9606099110546379,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.97376269631052,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 0.0
+          },
+          "colour": [],
+          "htmlSha256": "e20e689bc4d629a69b57b6ca53d273e9f77ab46b5229eee68ff847bd8aff0b79",
+          "htmlChecks": [],
+          "positions": {},
+          "pageRasterSha256": [
+            "17c87e27aabff288161977e317e150a4a37817abffdba0062928daa1c8616d09"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "c033aa51c0c4153a155b3600637e934e9692646dc3afd47d943c272be0d2c3b8",
+          "failures": [],
+          "words": [
+            "BurdockWhen",
+            "BurdockFirst"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.98863493540813,
+                "ssim": 0.9998863493540813,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.98863493540813,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.98863493540813
+          },
+          "colour": [],
+          "htmlSha256": "80e5c91e6768be968f945ee352226b9429721c3f22a0303fbff57d393bedb022",
+          "htmlChecks": [],
+          "positions": {},
+          "pageRasterSha256": [
+            "5398be37e5facb3eee6ffbedafdad90975061f3607588a17785e5758419aafe4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-field-code-if-control",
+      "inputSha256": "4310aa835551c12528fbd2d245265f962a7eff98fbc4c75eb7f1d57749a29d2b",
+      "screenshot": "nested-field-code-if-control.png",
+      "screenshotSha256": "53474216f405123c2dc87564e8b722378968127acb4e6f3f1175bd4f93d8086f",
+      "cropPx": [
+        72,
+        74,
+        287,
+        134
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "dcbc70f092798354401e358ffc57e56959325bbba93131d57d8c56f3ab1e9ebd",
+          "failures": [],
+          "words": [
+            "BurdockWhen",
+            "BurdockFirst"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "nested-field-code-if-control",
+            "input": "fixtures/nested-field-code-if-control.docx",
+            "inputSha256": "4310aa835551c12528fbd2d245265f962a7eff98fbc4c75eb7f1d57749a29d2b",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "a81f3ca95e3c1fb9b0173fea6685bc7ac2336d93bc1cc26cc1f1023cb3d80921"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "b3eda6e18e689cb7d219b42478d7b4771a148de362d271deeb6f747160894fc1",
+          "failures": [],
+          "words": [
+            "BurdockWhen",
+            "BurdockFirst"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.98863493540813,
+                "ssim": 0.9998863493540813,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.98863493540813,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.98863493540813
+          },
+          "colour": [],
+          "htmlSha256": "8f7dc2429ad2aa7d05c4f1c9a053ffca8b459c7c7296d9633af69082c0b59e8c",
+          "htmlChecks": [],
+          "positions": {},
+          "pageRasterSha256": [
+            "5398be37e5facb3eee6ffbedafdad90975061f3607588a17785e5758419aafe4"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "60a5353d87756b19ca4d43adfedd9ebdc3f97b51ae336a2521efffaa33de64ef",
+          "failures": [],
+          "words": [
+            "BurdockWhen",
+            "BurdockFirst"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.98863493540813,
+                "ssim": 0.9998863493540813,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.98863493540813,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.98863493540813
+          },
+          "colour": [],
+          "htmlSha256": "8f7dc2429ad2aa7d05c4f1c9a053ffca8b459c7c7296d9633af69082c0b59e8c",
+          "htmlChecks": [],
+          "positions": {},
+          "pageRasterSha256": [
+            "5398be37e5facb3eee6ffbedafdad90975061f3607588a17785e5758419aafe4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-field-code-hyperlink",
+      "inputSha256": "f45d941eb32c6ea28bc7773020a2490b7250c15b182ea09225c8ec8c63f75715",
+      "screenshot": "nested-field-code-hyperlink.png",
+      "screenshotSha256": "15effc9ee15c117607b744fe28db4dbe0d326b51b6bc4976f28bb4d42608b84e",
+      "cropPx": [
+        72,
+        74,
+        512,
+        137
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference (capture of nested-field-code-hyperlink-control)",
+          "pdfSha256": "ba7e7a96c9a904c7452302954d94386c5d07ad3183e6f0f5e774b91b72447386",
+          "failures": [],
+          "words": [
+            "BurdockMerge",
+            "BurdockVisit"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "nested-field-code-hyperlink-control",
+            "input": "fixtures/nested-field-code-hyperlink-control.docx",
+            "inputSha256": "993cb9d3e6002eedb8610efe5652adb0f7cec346f94422d9b08e8647ffe06533",
+            "kind": "equivalent-control",
+            "rule": "nested-field-result-in-code-v1"
+          },
+          "pageRasterSha256": [
+            "4de6803a009e2de99415f2e66a95c14d8f16001ff6ca0bf3052001fbbae8252b"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "80a0e2f02543626a1bcdab2cb2f547ff0694507117773a60039e6f0f812c946e",
+          "failures": [
+            "expected-visible-tokens"
+          ],
+          "words": [
+            "BurdockMerge",
+            "https://example.com/burdock-mergedBurdockVisit"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 58.05833134448487,
+                "ssim": 0.994665909619194,
+                "inkF1": 0.5805833134448487,
+                "precision": 0.41822173435784854,
+                "recall": 0.9490049751243781,
+                "close": false
+              }
+            ],
+            "rasterScore": 58.05833134448487,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 0.0
+          },
+          "colour": [],
+          "htmlSha256": "581b4114369a37f9345cfadbc1b4f000dea0576a8a4a7f874637fbbfc5adc389",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "BurdockVisit",
+              "attribute": "href",
+              "expected": "https://example.com/burdock-merged",
+              "actual": null,
+              "passed": false,
+              "matches": 0
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "11c57271672dd14ab1111b45129e7681e32d825219922c7335bf3184c14b2950"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "a660d970b39a714c534db38f37d63931d183c20ad09f9ef01230852f4ffdf711",
+          "failures": [],
+          "words": [
+            "BurdockMerge",
+            "BurdockVisit"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.9876170750694,
+                "ssim": 0.9998761707506939,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.9876170750694,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.9876170750694
+          },
+          "colour": [],
+          "htmlSha256": "0cc1f1c2b35cef53bbaa86250a60c5362e4d802de384a630290cac042da6a0cf",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "BurdockVisit",
+              "attribute": "href",
+              "expected": "https://example.com/burdock-merged",
+              "actual": "https://example.com/burdock-merged",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ff5d680938048df58fddea8c2be87e137bd1e27e082d817ea1ba48b76fe695c6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-field-code-hyperlink-control",
+      "inputSha256": "993cb9d3e6002eedb8610efe5652adb0f7cec346f94422d9b08e8647ffe06533",
+      "screenshot": "nested-field-code-hyperlink-control.png",
+      "screenshotSha256": "3848733736e36429352cda20af341f99fd0412e48866c9ba8e8bb7576e8e54de",
+      "cropPx": [
+        72,
+        74,
+        292,
+        137
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "ba7e7a96c9a904c7452302954d94386c5d07ad3183e6f0f5e774b91b72447386",
+          "failures": [],
+          "words": [
+            "BurdockMerge",
+            "BurdockVisit"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "nested-field-code-hyperlink-control",
+            "input": "fixtures/nested-field-code-hyperlink-control.docx",
+            "inputSha256": "993cb9d3e6002eedb8610efe5652adb0f7cec346f94422d9b08e8647ffe06533",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "4de6803a009e2de99415f2e66a95c14d8f16001ff6ca0bf3052001fbbae8252b"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "d39dad0497e8fa3261f29ed0cd1d8e229c55442828e80cbe2135ba5e132ab932",
+          "failures": [],
+          "words": [
+            "BurdockMerge",
+            "BurdockVisit"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.9876170750694,
+                "ssim": 0.9998761707506939,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.9876170750694,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.9876170750694
+          },
+          "colour": [],
+          "htmlSha256": "4ce2805aa61c1801f6f2cb36ee37a89ce50c0658c9393abaa872e0a3593f806d",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "BurdockVisit",
+              "attribute": "href",
+              "expected": "https://example.com/burdock-merged",
+              "actual": "https://example.com/burdock-merged",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ff5d680938048df58fddea8c2be87e137bd1e27e082d817ea1ba48b76fe695c6"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "5078a1610453b8d22ba0869ea60963a2f1b7e6bf258d3ad41043fab0ae4d7d6d",
+          "failures": [],
+          "words": [
+            "BurdockMerge",
+            "BurdockVisit"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 99.9876170750694,
+                "ssim": 0.9998761707506939,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 99.9876170750694,
+            "worstPage": 1,
+            "close": true,
+            "caseScore": 99.9876170750694
+          },
+          "colour": [],
+          "htmlSha256": "4ce2805aa61c1801f6f2cb36ee37a89ce50c0658c9393abaa872e0a3593f806d",
+          "htmlChecks": [
+            {
+              "name": "html-attribute-1",
+              "marker": "BurdockVisit",
+              "attribute": "href",
+              "expected": "https://example.com/burdock-merged",
+              "actual": "https://example.com/burdock-merged",
+              "passed": true,
+              "matches": 1
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ff5d680938048df58fddea8c2be87e137bd1e27e082d817ea1ba48b76fe695c6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-link-toc-page-number-complex",
+      "inputSha256": "f31a2fd2ae2b1471d4f3590e423319b82a64483ac0cf9c43589a1634740c8886",
+      "screenshot": "field-link-toc-page-number-complex.png",
+      "screenshotSha256": "2b943e675c85b7576e1e1dee7a70699ff237aa37c9613d0d1b202edbb29aaaf7",
+      "cropPx": [
+        72,
+        75,
+        743,
+        189
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "0e1530f8aecc77f7e05ac78105353f8f5818986c9f778662faeada823a5f44ce",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "...............................................................................................................................................",
+            "2",
+            "CampionTerrace",
+            "...........................................................................................................................................",
+            "3",
+            "CampionCourt",
+            "..............................................................................................................................................",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "field-link-toc-page-number-complex",
+            "input": "fixtures/field-link-toc-page-number-complex.docx",
+            "inputSha256": "f31a2fd2ae2b1471d4f3590e423319b82a64483ac0cf9c43589a1634740c8886",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "731f993bac9d85e13c962058d94b2af1113f175f066d1c2d5f7de4fdecbf7a35",
+            "ae152ca21bc0ef6233fc8c97c5fed68eb88abbafd718ac023978257a8715bf5e",
+            "d0a32db651b67f4c379835396159e04cc5de71684d1518f322cec270a6585803",
+            "5c5efff301e16219885a261304b65c9b5179f89c327f8432f969f694673b5f61"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "56a799894f1deb004ce87b5b432cdcd139393a15a7313d605129d7c11fee119c",
+          "failures": [
+            "assertion-marker-reference-position",
+            "assertion-marker-reference-position",
+            "assertion-marker-reference-position"
+          ],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 84.04872522455899,
+                "ssim": 0.980006355262405,
+                "inkF1": 0.84048725224559,
+                "precision": 0.9652173913043478,
+                "recall": 0.7443045563549161,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 84.04872522455899,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 0.0
+          },
+          "colour": [],
+          "htmlSha256": "e17de22b96efe89676d72bc1d94b9e513563e0d16fa668a95f335eaf19da3143",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -8.995,
+              0.253
+            ],
+            "3": [
+              -10.741,
+              0.253
+            ],
+            "4": [
+              -8.256,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9c2477c37a99171f757eda6eb1c37de13ef23f055375a21388be85ee728597de",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "c7fb5da487978e56e48afdfa32a397c19427786656624d6c30d62dfbac89b263",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 87.22284513835167,
+                "ssim": 0.9806762253876486,
+                "inkF1": 0.8722284513835168,
+                "precision": 0.9990453460620525,
+                "recall": 0.7739808153477218,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 87.22284513835167,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 87.22284513835167
+          },
+          "colour": [],
+          "htmlSha256": "e6d5d441953eaf4a15f0201d5f6c53a14cf852d365b1ec688262eefa86747abb",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -0.1,
+              0.253
+            ],
+            "3": [
+              -0.1,
+              0.253
+            ],
+            "4": [
+              -0.1,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9ecc7ef54c7ca1ba99321a9a281540c5df706bf60c0c691488aa4cb861f33e9d",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-link-toc-page-number-simple",
+      "inputSha256": "fe049fafb6828eff4b9f85d4b2a2a78a83a0e5da12405482b1b84745bbae8c9a",
+      "screenshot": "field-link-toc-page-number-simple.png",
+      "screenshotSha256": "b31a8db2251c44103851e07ed6095d42304724ed4cdf6c058a63168f37f4fda9",
+      "cropPx": [
+        72,
+        75,
+        743,
+        189
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "22f75ee58f6806994defc70ac43b6b13fb6beff887ee66e3190dc6867d3c8449",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "...............................................................................................................................................",
+            "2",
+            "CampionTerrace",
+            "...........................................................................................................................................",
+            "3",
+            "CampionCourt",
+            "..............................................................................................................................................",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "field-link-toc-page-number-simple",
+            "input": "fixtures/field-link-toc-page-number-simple.docx",
+            "inputSha256": "fe049fafb6828eff4b9f85d4b2a2a78a83a0e5da12405482b1b84745bbae8c9a",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "731f993bac9d85e13c962058d94b2af1113f175f066d1c2d5f7de4fdecbf7a35",
+            "ae152ca21bc0ef6233fc8c97c5fed68eb88abbafd718ac023978257a8715bf5e",
+            "d0a32db651b67f4c379835396159e04cc5de71684d1518f322cec270a6585803",
+            "5c5efff301e16219885a261304b65c9b5179f89c327f8432f969f694673b5f61"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "efa474656ced40d320b7b77d2181f5ee086061b8cb5a264feb3012d63bc7c242",
+          "failures": [
+            "assertion-marker-reference-position",
+            "assertion-marker-reference-position",
+            "assertion-marker-reference-position"
+          ],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 84.04872522455899,
+                "ssim": 0.980006355262405,
+                "inkF1": 0.84048725224559,
+                "precision": 0.9652173913043478,
+                "recall": 0.7443045563549161,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 84.04872522455899,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 0.0
+          },
+          "colour": [],
+          "htmlSha256": "2bb0d16f5db0594b3559412bb4e43d122db62b6fdde3f0f9f1e66cb898c5c515",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -8.995,
+              0.253
+            ],
+            "3": [
+              -10.741,
+              0.253
+            ],
+            "4": [
+              -8.256,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9c2477c37a99171f757eda6eb1c37de13ef23f055375a21388be85ee728597de",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "6e036572a36a3b4e3d2075ea2d1fdd5f296851ad82a20b507e5c7b30e2a426ec",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 87.22284513835167,
+                "ssim": 0.9806762253876486,
+                "inkF1": 0.8722284513835168,
+                "precision": 0.9990453460620525,
+                "recall": 0.7739808153477218,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 87.22284513835167,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 87.22284513835167
+          },
+          "colour": [],
+          "htmlSha256": "256c71c23044c83a030d91b4a4f7d5892ce6af26a5786043b71b48a153240bb9",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -0.1,
+              0.253
+            ],
+            "3": [
+              -0.1,
+              0.253
+            ],
+            "4": [
+              -0.1,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9ecc7ef54c7ca1ba99321a9a281540c5df706bf60c0c691488aa4cb861f33e9d",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-link-toc-page-number-element-control",
+      "inputSha256": "94f82e7e15c7848e282e2b13b7d9b8c170057c99b329ae70fc801c8c97987249",
+      "screenshot": "field-link-toc-page-number-element-control.png",
+      "screenshotSha256": "719f72b9e86e51d5fe43a6ef16b6388f048f73a4daa1c472d4ef5449f572ad14",
+      "cropPx": [
+        72,
+        75,
+        743,
+        189
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "149de6f3d4b53d98413802dd05b33a14a661e3e63938626e6996249fffe4d34c",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "...............................................................................................................................................",
+            "2",
+            "CampionTerrace",
+            "...........................................................................................................................................",
+            "3",
+            "CampionCourt",
+            "..............................................................................................................................................",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "field-link-toc-page-number-element-control",
+            "input": "fixtures/field-link-toc-page-number-element-control.docx",
+            "inputSha256": "94f82e7e15c7848e282e2b13b7d9b8c170057c99b329ae70fc801c8c97987249",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "731f993bac9d85e13c962058d94b2af1113f175f066d1c2d5f7de4fdecbf7a35",
+            "ae152ca21bc0ef6233fc8c97c5fed68eb88abbafd718ac023978257a8715bf5e",
+            "d0a32db651b67f4c379835396159e04cc5de71684d1518f322cec270a6585803",
+            "5c5efff301e16219885a261304b65c9b5179f89c327f8432f969f694673b5f61"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "c366c2142434e0b90c72705a39f54f9afbca67b6132b63a2047e354436aa6e9b",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 87.22284513835167,
+                "ssim": 0.9806762253876486,
+                "inkF1": 0.8722284513835168,
+                "precision": 0.9990453460620525,
+                "recall": 0.7739808153477218,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 87.22284513835167,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 87.22284513835167
+          },
+          "colour": [],
+          "htmlSha256": "31b62a503e7e268a212e23983861be4e2c828ed675eefa463af0387d65d095d1",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -0.1,
+              0.253
+            ],
+            "3": [
+              -0.1,
+              0.253
+            ],
+            "4": [
+              -0.1,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9ecc7ef54c7ca1ba99321a9a281540c5df706bf60c0c691488aa4cb861f33e9d",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "baf3645c7ecf01566c29b79e71f307de39b16feb706bd432a8c895591d9c85a9",
+          "failures": [],
+          "words": [
+            "CampionGate",
+            "2",
+            "CampionTerrace",
+            "3",
+            "CampionCourt",
+            "4",
+            "Campion",
+            "north",
+            "Campion",
+            "middle",
+            "Campion",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 87.22284513835167,
+                "ssim": 0.9806762253876486,
+                "inkF1": 0.8722284513835168,
+                "precision": 0.9990453460620525,
+                "recall": 0.7739808153477218,
+                "close": false
+              },
+              {
+                "score": 99.78453823141491,
+                "ssim": 0.9978453823141491,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.77750225243976,
+                "ssim": 0.9977750225243975,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              },
+              {
+                "score": 99.79565630778087,
+                "ssim": 0.9979565630778088,
+                "inkF1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "close": true
+              }
+            ],
+            "rasterScore": 87.22284513835167,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 87.22284513835167
+          },
+          "colour": [],
+          "htmlSha256": "31b62a503e7e268a212e23983861be4e2c828ed675eefa463af0387d65d095d1",
+          "htmlChecks": [],
+          "positions": {
+            "2": [
+              -0.1,
+              0.253
+            ],
+            "3": [
+              -0.1,
+              0.253
+            ],
+            "4": [
+              -0.1,
+              0.253
+            ]
+          },
+          "pageRasterSha256": [
+            "9ecc7ef54c7ca1ba99321a9a281540c5df706bf60c0c691488aa4cb861f33e9d",
+            "6599410c6fb18df2d6904ab4ce59831c056fe141b96c120133f58e7d6f93df57",
+            "1a13aa99f9bd537b5a01c08a1ec7fdcb7b1692438c02b81f8d32e77913782e98",
+            "130b532f6420cf26b55372fab5625eabfd108c909a07f50954414198057261c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toc-entry-own-format",
+      "inputSha256": "3e2f2a58f973729bd1e09eb2be1f0199982937b6e0306bb2f84b47b929ca544c",
+      "screenshot": "toc-entry-own-format.png",
+      "screenshotSha256": "69549e88ae4fab2fa966432c5d0bed1bd1b9bed25e75ddc6f0801e51698e1ef7",
+      "cropPx": [
+        72,
+        74,
+        743,
+        310
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "321c0e14cda667903a137edf79d8d37156c63667f48815fae0cdfa4580059369",
+          "failures": [],
+          "words": [
+            "BryonyRed",
+            "...................................................................................................................................................",
+            "1",
+            "BryonyDouble",
+            "..............................................................................................................................................",
+            "1",
+            "BryonyPlain",
+            ".................................................................................................................................................",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [
+            {
+              "page": 1,
+              "rgb": [
+                192,
+                0,
+                0
+              ],
+              "boundsPt": [
+                72.0,
+                73.5,
+                123.0,
+                84.75
+              ],
+              "coverage": 190.07438530967949
+            }
+          ],
+          "referenceSource": {
+            "caseId": "toc-entry-own-format",
+            "input": "fixtures/toc-entry-own-format.docx",
+            "inputSha256": "3e2f2a58f973729bd1e09eb2be1f0199982937b6e0306bb2f84b47b929ca544c",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "93eb3cfd13a01ec5e76057ed8068cb37f5e31ed7dd5483ef2cd5f8f0ce0961fa"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "1fbaf9c2159b488a3072e7ccd4065cdd9753cd1064585fffd6a34998da0cb7ef",
+          "failures": [
+            "assertion-color-reference-geometry"
+          ],
+          "words": [
+            "BryonyRed",
+            "1",
+            "BryonyDouble",
+            "1",
+            "BryonyPlain",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 91.43650853485195,
+                "ssim": 0.9784243400737481,
+                "inkF1": 0.9143650853485196,
+                "precision": 0.9995266272189349,
+                "recall": 0.8425760286225402,
+                "close": false
+              }
+            ],
+            "rasterScore": 91.43650853485195,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 0.0
+          },
+          "colour": [
+            {
+              "page": 1,
+              "rgb": [
+                192,
+                0,
+                0
+              ],
+              "boundsPt": null,
+              "coverage": 0.0
+            }
+          ],
+          "htmlSha256": "c90ad4f893ee91d7be2e4be1d368ee6d1d3e531aa167cfe2b293d9ca3ba04b2d",
+          "htmlChecks": [
+            {
+              "name": "html-style-1",
+              "marker": "BryonyRed",
+              "property": "color",
+              "expected": "rgb(192, 0, 0)",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": false
+            },
+            {
+              "name": "html-style-2",
+              "marker": "BryonyRed",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-3",
+              "marker": "BryonyDouble",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 2,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-4",
+              "marker": "BryonyDouble",
+              "property": "text-decoration-line",
+              "expected": "underline",
+              "observation": {
+                "index": 3,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": false
+            },
+            {
+              "name": "html-style-5",
+              "marker": "BryonyPlain",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 4,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-6",
+              "marker": "BryonyPlain",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 5,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ec4278de84498d6eb3a206f186c9e62ae00ec0853716849e71d8aff87d06de71"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "5c5ef7c867c1f6ec6a260d97710314ec07c075be5b5ce255792ebe6fec8aa456",
+          "failures": [],
+          "words": [
+            "BryonyRed",
+            "1",
+            "BryonyDouble",
+            "1",
+            "BryonyPlain",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.07643361287569,
+                "ssim": 0.9787055469055665,
+                "inkF1": 0.9307643361287569,
+                "precision": 0.9995441075906086,
+                "recall": 0.8708407871198569,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.07643361287569,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 93.07643361287569
+          },
+          "colour": [
+            {
+              "page": 1,
+              "rgb": [
+                192,
+                0,
+                0
+              ],
+              "boundsPt": [
+                72.0,
+                73.5,
+                122.25,
+                84.75
+              ],
+              "coverage": 180.7093059446002
+            }
+          ],
+          "htmlSha256": "cdae0c281c331bb9ba76ca1d9bffdb24b6daa005b95100f06ec86eb4ddfad16d",
+          "htmlChecks": [
+            {
+              "name": "html-style-1",
+              "marker": "BryonyRed",
+              "property": "color",
+              "expected": "rgb(192, 0, 0)",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(192, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-2",
+              "marker": "BryonyRed",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-3",
+              "marker": "BryonyDouble",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 2,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-4",
+              "marker": "BryonyDouble",
+              "property": "text-decoration-line",
+              "expected": "underline",
+              "observation": {
+                "index": 3,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "underline"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-5",
+              "marker": "BryonyPlain",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 4,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-6",
+              "marker": "BryonyPlain",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 5,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "00c3849fbbc27b0c57923d9514fa20632d9685f8a5fc061cb4e95a0a9f449abd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toc-entry-own-format-control",
+      "inputSha256": "82e2d222cfa349587451be72a281e0d19865e1500fca263f1a12b137a47c9f7c",
+      "screenshot": "toc-entry-own-format-control.png",
+      "screenshotSha256": "c9d990222317e21f19a686e403cf33acca7ccd44e5fd14ad1dc18e2fa7e4ffae",
+      "cropPx": [
+        72,
+        74,
+        743,
+        310
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "f7507e7b5921b07af11e4d7382c4ec730ecf30181aa1976b30c7a2c43d7bed64",
+          "failures": [],
+          "words": [
+            "BryonyRed",
+            "...................................................................................................................................................",
+            "1",
+            "BryonyDouble",
+            "..............................................................................................................................................",
+            "1",
+            "BryonyPlain",
+            ".................................................................................................................................................",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "toc-entry-own-format-control",
+            "input": "fixtures/toc-entry-own-format-control.docx",
+            "inputSha256": "82e2d222cfa349587451be72a281e0d19865e1500fca263f1a12b137a47c9f7c",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "8a90563e512cbf31601fde51dc0cdd263ee6d79b522055cc8f1a68f204a9f1c1"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "c2b0e90a428dcf5c418a3e3ba3da14340472b3354da8775892d445064b339322",
+          "failures": [],
+          "words": [
+            "BryonyRed",
+            "1",
+            "BryonyDouble",
+            "1",
+            "BryonyPlain",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.83531655124595,
+                "ssim": 0.9792642516338966,
+                "inkF1": 0.9283531655124595,
+                "precision": 0.9995266272189349,
+                "recall": 0.8666420391577392,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.83531655124595,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.83531655124595
+          },
+          "colour": [],
+          "htmlSha256": "16f3a423ddbb5fb560df426c0670eeb668b6e6c96343b59f0dc1a2f7268d34cf",
+          "htmlChecks": [
+            {
+              "name": "html-style-1",
+              "marker": "BryonyRed",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-2",
+              "marker": "BryonyRed",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-3",
+              "marker": "BryonyDouble",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 2,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-4",
+              "marker": "BryonyDouble",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 3,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-5",
+              "marker": "BryonyPlain",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 4,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-6",
+              "marker": "BryonyPlain",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 5,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ec4278de84498d6eb3a206f186c9e62ae00ec0853716849e71d8aff87d06de71"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "0b82d0e085c9ecf04bbaaf9431068077d26a2c39baa0e298a183761bb394a0cd",
+          "failures": [],
+          "words": [
+            "BryonyRed",
+            "1",
+            "BryonyDouble",
+            "1",
+            "BryonyPlain",
+            "1",
+            "Bryony",
+            "north",
+            "Bryony",
+            "middle",
+            "Bryony",
+            "south"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 92.83531655124595,
+                "ssim": 0.9792642516338966,
+                "inkF1": 0.9283531655124595,
+                "precision": 0.9995266272189349,
+                "recall": 0.8666420391577392,
+                "close": false
+              }
+            ],
+            "rasterScore": 92.83531655124595,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 92.83531655124595
+          },
+          "colour": [],
+          "htmlSha256": "16f3a423ddbb5fb560df426c0670eeb668b6e6c96343b59f0dc1a2f7268d34cf",
+          "htmlChecks": [
+            {
+              "name": "html-style-1",
+              "marker": "BryonyRed",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-2",
+              "marker": "BryonyRed",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyRed",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      395.578125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyRed",
+                "before": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  395.578125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-3",
+              "marker": "BryonyDouble",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 2,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-4",
+              "marker": "BryonyDouble",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 3,
+                "marker": "BryonyDouble",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      142.734375,
+                      415.125,
+                      158.734375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyDouble",
+                "before": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "after": [
+                  328,
+                  142.734375,
+                  415.125,
+                  158.734375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-5",
+              "marker": "BryonyPlain",
+              "property": "color",
+              "expected": "rgb(0, 0, 0)",
+              "observation": {
+                "index": 4,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "color": [
+                    "rgb(0, 0, 0)"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-style-6",
+              "marker": "BryonyPlain",
+              "property": "text-decoration-line",
+              "expected": "none",
+              "observation": {
+                "index": 5,
+                "marker": "BryonyPlain",
+                "matches": 1,
+                "text": "BryonyRed 1 BryonyDouble 1 BryonyPlain 1 Bryony north Bryony middle Bryony south",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ],
+                    "scrollHeight": 864,
+                    "clientHeight": 864,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      980
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      168.78125,
+                      402.109375,
+                      184.78125
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "computedStyle": {
+                  "text-decoration-line": [
+                    "none"
+                  ]
+                },
+                "blockText": "BryonyPlain",
+                "before": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "after": [
+                  328,
+                  168.78125,
+                  402.109375,
+                  184.78125
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "ec4278de84498d6eb3a206f186c9e62ae00ec0853716849e71d8aff87d06de71"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-note-reference-inside",
+      "inputSha256": "eb964dd7764deb1fbf34093298e488d3f4b10be22a1bb048b15abbb2df9baf72",
+      "screenshot": "link-note-reference-inside.png",
+      "screenshotSha256": "0fb9bee09d51e9fc00cede16e6b01c98b3b8f1a5835640fb1337d55c930dd5c1",
+      "cropPx": [
+        72,
+        73,
+        313,
+        983
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "c6f5a1dfd4acf7d7da6e74d80e626854e75a93f53f5f34751995f34325545705",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "1",
+            "BryonyAfter",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "link-note-reference-inside",
+            "input": "fixtures/link-note-reference-inside.docx",
+            "inputSha256": "eb964dd7764deb1fbf34093298e488d3f4b10be22a1bb048b15abbb2df9baf72",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "0a9cd3fd05351b30f507c0ed8a29fbe9bdcacf2fb9f767f09cd80e53436ec9a8"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "45db9f7b7fc7dfba0f7816f5df8fb257d8ce091c1ad951d04745d9bfb7ce735a",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "1",
+            "BryonyAfter",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.167684554191,
+                "ssim": 0.9960698467445175,
+                "inkF1": 0.93167684554191,
+                "precision": 0.9231927710843374,
+                "recall": 0.9403183023872679,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.167684554191,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 93.167684554191
+          },
+          "colour": [],
+          "htmlSha256": "42dc054cc1083b2c74828840cf8bd39c98bb0c6880d6c740a540cc5790a3f388",
+          "htmlChecks": [
+            {
+              "name": "html-dom-attribute-1",
+              "marker": "BryonyBefore",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyBefore",
+                "matches": 1,
+                "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore 1 BryonyAfter",
+                "before": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-dom-attribute-2",
+              "marker": "BryonyAfter",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyAfter",
+                "matches": 1,
+                "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      423.9375,
+                      117.9375,
+                      498.84375,
+                      133.9375
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      423.9375,
+                      117.9375,
+                      498.84375,
+                      133.9375
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  null
+                ],
+                "blockText": "BryonyBefore 1 BryonyAfter",
+                "before": [
+                  423.9375,
+                  117.9375,
+                  498.84375,
+                  133.9375
+                ],
+                "after": [
+                  423.9375,
+                  117.9375,
+                  498.84375,
+                  133.9375
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": false
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "9ac76c5175f277bd46f2abd86ed1f471b715daaa6f18d100fc9ba85d2685ea1e"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "8de880e0d5d5765b4b9e3849c858782ec42976ceeed4b901e02135eef948b334",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "1",
+            "BryonyAfter",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.42990170719091,
+                "ssim": 0.9968412835832858,
+                "inkF1": 0.9342990170719091,
+                "precision": 0.927710843373494,
+                "recall": 0.9409814323607427,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.42990170719091,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 93.42990170719091
+          },
+          "colour": [],
+          "htmlSha256": "8320841c12d42f50f23fba7abb39a4a53408c4c1b254fe9b8081aa691b50a855",
+          "htmlChecks": [
+            {
+              "name": "html-dom-attribute-1",
+              "marker": "BryonyBefore",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyBefore",
+                "matches": 1,
+                "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore 1 BryonyAfter",
+                "before": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-dom-attribute-2",
+              "marker": "BryonyAfter",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyAfter",
+                "matches": 1,
+                "text": "BryonyBefore 1 BryonyAfter 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      423.9375,
+                      116.6875,
+                      498.84375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      423.9375,
+                      116.6875,
+                      498.84375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore 1 BryonyAfter",
+                "before": [
+                  423.9375,
+                  116.6875,
+                  498.84375,
+                  132.6875
+                ],
+                "after": [
+                  423.9375,
+                  116.6875,
+                  498.84375,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "c6e493a2f40f7bfac8b8282a7881056081b868a90e30dbce85f3a18486a34984"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-note-reference-inside-control",
+      "inputSha256": "0d01a16a8b4f1b90f7a5c03d898bac3b113b7f92ea22ae4e4ee002fc0af45a95",
+      "screenshot": "link-note-reference-inside-control.png",
+      "screenshotSha256": "e4a079f88dac8e83ad20b63cde45846f169e816d30018fd8c85e9a7624e8772f",
+      "cropPx": [
+        72,
+        73,
+        313,
+        983
+      ],
+      "panels": [
+        {
+          "renderer": "LibreOffice 25.8.7.3 reference",
+          "pdfSha256": "6765001c42aa08d9f8ecb0bdd0cf7b64d7abeb811040d4909f88ec4899566258",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "BryonyAfter",
+            "1",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "calibrationScore": 100.0,
+            "close": true
+          },
+          "colour": [],
+          "referenceSource": {
+            "caseId": "link-note-reference-inside-control",
+            "input": "fixtures/link-note-reference-inside-control.docx",
+            "inputSha256": "0d01a16a8b4f1b90f7a5c03d898bac3b113b7f92ea22ae4e4ee002fc0af45a95",
+            "kind": "direct"
+          },
+          "pageRasterSha256": [
+            "ef77e1bc89d8249f72b3451302a238943204c3a513fb47e2404c41680527c31a"
+          ]
+        },
+        {
+          "renderer": "Docxodus main 547fc77b",
+          "pdfSha256": "f9158fb1d424eb5ba3ff9e3b171b4c089214ec3914be8f80baeb4b2b211eabc8",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "BryonyAfter",
+            "1",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.40014952251435,
+                "ssim": 0.9969974594711688,
+                "inkF1": 0.9340014952251435,
+                "precision": 0.9271623672230652,
+                "recall": 0.9409422694094227,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.40014952251435,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 93.40014952251435
+          },
+          "colour": [],
+          "htmlSha256": "fb73f3c45117d024022cb8f04fdb33d252abf37ef9ab38d1e8a23a8f07d26ba3",
+          "htmlChecks": [
+            {
+              "name": "html-dom-attribute-1",
+              "marker": "BryonyBefore",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyBefore",
+                "matches": 1,
+                "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore BryonyAfter 1",
+                "before": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-dom-attribute-2",
+              "marker": "BryonyAfter",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyAfter",
+                "matches": 1,
+                "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      419.171875,
+                      116.6875,
+                      494.078125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      419.171875,
+                      116.6875,
+                      494.078125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore BryonyAfter 1",
+                "before": [
+                  419.171875,
+                  116.6875,
+                  494.078125,
+                  132.6875
+                ],
+                "after": [
+                  419.171875,
+                  116.6875,
+                  494.078125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "1856348140cbaad6d4d3a13bb104a7587247508341cf408e537e4f2ce6af4343"
+          ]
+        },
+        {
+          "renderer": "Docxodus fix 6b28aaaa",
+          "pdfSha256": "ca9b1d4fbb80afef1027be6d42e216abb4538b372f87c5858730a1e7c10d4f45",
+          "failures": [],
+          "words": [
+            "BryonyBefore",
+            "BryonyAfter",
+            "1",
+            "1",
+            "BryonyNote"
+          ],
+          "measurement": {
+            "pages": [
+              {
+                "score": 93.40014952251435,
+                "ssim": 0.9969974594711688,
+                "inkF1": 0.9340014952251435,
+                "precision": 0.9271623672230652,
+                "recall": 0.9409422694094227,
+                "close": false
+              }
+            ],
+            "rasterScore": 93.40014952251435,
+            "worstPage": 1,
+            "close": false,
+            "caseScore": 93.40014952251435
+          },
+          "colour": [],
+          "htmlSha256": "fb73f3c45117d024022cb8f04fdb33d252abf37ef9ab38d1e8a23a8f07d26ba3",
+          "htmlChecks": [
+            {
+              "name": "html-dom-attribute-1",
+              "marker": "BryonyBefore",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 0,
+                "marker": "BryonyBefore",
+                "matches": 1,
+                "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      328,
+                      116.6875,
+                      411.859375,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore BryonyAfter 1",
+                "before": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "after": [
+                  328,
+                  116.6875,
+                  411.859375,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "html-dom-attribute-2",
+              "marker": "BryonyAfter",
+              "attribute": "href",
+              "expected": "https://example.com/bryony-link",
+              "observation": {
+                "index": 1,
+                "marker": "BryonyAfter",
+                "matches": 1,
+                "text": "BryonyBefore BryonyAfter 1 1 BryonyNote",
+                "ports": [
+                  {
+                    "overflowY": "clip",
+                    "overflowX": "visible",
+                    "before": [
+                      419.171875,
+                      116.6875,
+                      494.078125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ],
+                    "scrollHeight": 828,
+                    "clientHeight": 828,
+                    "clipAfter": [
+                      328,
+                      116,
+                      952,
+                      943.734375
+                    ]
+                  },
+                  {
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "before": [
+                      419.171875,
+                      116.6875,
+                      494.078125,
+                      132.6875
+                    ],
+                    "clipBefore": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ],
+                    "scrollHeight": 1056,
+                    "clientHeight": 1056,
+                    "clipAfter": [
+                      232,
+                      20,
+                      1048,
+                      1076
+                    ]
+                  }
+                ],
+                "attribute": [
+                  "https://example.com/bryony-link"
+                ],
+                "blockText": "BryonyBefore BryonyAfter 1",
+                "before": [
+                  419.171875,
+                  116.6875,
+                  494.078125,
+                  132.6875
+                ],
+                "after": [
+                  419.171875,
+                  116.6875,
+                  494.078125,
+                  132.6875
+                ],
+                "viewport": [
+                  0,
+                  0,
+                  1280,
+                  1024
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "positions": {},
+          "pageRasterSha256": [
+            "1856348140cbaad6d4d3a13bb104a7587247508341cf408e537e4f2ce6af4343"
+          ]
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "docs/results/export-reliability/Capture.mjs": "242ffcbd8716ba6238990621aee97482209e846c70ffbc4171c16b204f7e1631",
+    "docs/results/export-reliability/Inspect.py": "f52f51d657d3d0d06f85c2ab42664e1bd120c82c461849e5eef435545d3f22bc",
+    "docs/results/link-field-gaps/Compose.py": "2b698063de19e8f758941998bc707fed2cdb20132c49859884f552646dfc3607"
+  }
+}
