@@ -123,7 +123,10 @@ public export API in a system Chrome 158.0.8127.36, with its sandbox on and stri
 with `bench build-docxodus` from clean detached worktrees: `main` at `547fc77b2c19c65e53e1a5ff7cfa347fa859d7f1` and the
 fixes at `62e18dd015417d679af363dff081e9ad1e771d31`, the head of the fix stack (JSv4/Docxodus#1885's branch), which
 holds the fixes for #1876 (JSv4/Docxodus#1882), #1875 (JSv4/Docxodus#1883), #1877 (JSv4/Docxodus#1884) and #1878.
-An earlier measurement of the first thirteen cases on the stack's `6b28aaaa` gave the same results. `Compose.py`
+An earlier measurement of the first thirteen cases on the stack's `6b28aaaa` gave the same results. The stack's final
+head, `c4d0db606fa3c12768b4a9acee8e81ca2312eae8`, was captured again with `547fc77b`: for all twenty-one cases both
+builds delivered HTML byte-identical to the captures above and the same page rasters, so every result here holds for
+it; `evidence.json` stays bound to the `62e18dd0` captures. `Compose.py`
 decides the HTML checks from the capture's files rather than through `bench.html_artifacts.inspect`, which expects a
 response from the benchmark's own adapter (its browser's executable digest), and records how often a static link
 check's label is a whole word. `evidence.json` binds the twenty-one-case diagnostic manifest, the reference bundle,
