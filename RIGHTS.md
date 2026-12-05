@@ -1,3 +1,12 @@
+The twelve redline cases for Docxodus #1892 and #1886 contain original orchard schedule and harbour text and literal
+OOXML authored in `bench/redline_fixtures.py`; the eight editor cases for #1886 contain original harbour text, field
+instructions and literal OOXML authored in `bench/editor_fixtures.py`, and the merge-built link's address is the
+reserved `https://example.com/tides`. No product fixture, test, helper, document, image or font program is imported,
+and no text, document, script or patch from the issues was used. The twenty screenshot sheets in
+`docs/results/labelled-entries-and-field-atoms/` show LibreOffice 25.8.7.3 PDFs of these packages and of Docxodus
+outputs made from them, and Chromium screenshots of the shipped Docxodus editor, composed by that folder's
+`Compose.py`; no Word output is included.
+
 The twenty-one link and field cases for Docxodus #1875, #1876, #1877 and #1878 contain original Vetch, Burdock,
 Campion, Bryony and Fennel labels and literal OOXML authored in `bench/fixtures.py`. Their links, fields and relationships
 point at reserved `https://example.com/` addresses or at bookmarks in the same document. No product fixture, helper, document, image or font program is

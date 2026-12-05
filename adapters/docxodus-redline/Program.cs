@@ -150,7 +150,7 @@ internal static class Program
                 case "replace-span" when documents.Count == 1:
                 {
                     var spec = settings["spanEdit"] as JsonObject ?? throw new InvalidDataException("Missing span edit");
-                    if ((int?)spec["version"] is not (1 or 2)) throw new InvalidDataException("Unknown span edit version");
+                    if ((int?)spec["version"] is not (1 or 2 or 3)) throw new InvalidDataException("Unknown span edit version");
                     using var session = new DocxSession(documents[0].Document.DocumentByteArray, new DocxSessionSettings
                     {
                         RevisionAuthor = author,

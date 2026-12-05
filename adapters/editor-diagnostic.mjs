@@ -70,6 +70,56 @@ try {
         await page.keyboard.press('ArrowRight');
         await page.keyboard.insertText('X');
         await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'atom-edits' || item.action === 'atom-delete') {
+        // Collapse the caret just before a field atom (at the end of the text that precedes it) or just after one
+        // (at the start of the text that follows it), as a click there would.
+        const caret = ([side, text]) => page.evaluate(({ side, text }) => {
+          const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+          p.focus();
+          const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const value = node.textContent;
+            if (side === 'before' && value.endsWith(text)) { window.getSelection().collapse(node, value.length); return; }
+            if (side === 'after' && value.startsWith(text)) { window.getSelection().collapse(node, 0); return; }
+          }
+          throw new Error('Fixture text beside the atom was not rendered');
+        }, { side, text });
+        if (item.action === 'atom-edits') {
+          for (const [side, text, typed] of item.typing) { await caret([side, text]); await page.keyboard.type(typed); }
+        } else {
+          await caret(item.caret);
+          await page.keyboard.press('ArrowRight');
+          await page.keyboard.press('Delete');
+        }
+        await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'tab-after-typing') {
+        // Type at the paragraph's end, step back one character and press Tab before the caret leaves the paragraph.
+        await page.evaluate(() => {
+          const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+          p.focus();
+          window.getSelection().selectAllChildren(p);
+          window.getSelection().collapseToEnd();
+        });
+        await page.keyboard.type(item.typed);
+        await page.keyboard.press('ArrowLeft');
+        await page.keyboard.press('Tab');
+        await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'clipboard-html') {
+        // Read the clipboard's own text/html as written, rather than what a paste target would keep of it.
+        await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url });
+        await page.evaluate(() => {
+          const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+          p.focus();
+          const selection = window.getSelection(), range = document.createRange();
+          range.selectNodeContents(p);
+          selection.removeAllRanges(); selection.addRange(range);
+        });
+        await page.keyboard.press('Control+c');
+        Object.assign(record, await page.evaluate(async () => {
+          const [entry] = await navigator.clipboard.read();
+          const html = entry && entry.types.includes('text/html') ? await (await entry.getType('text/html')).text() : null;
+          return { clipboardHtml: html, clipboardPlain: await navigator.clipboard.readText() };
+        }));
       } else if (item.action.startsWith('copy')) {
         await page.evaluate(() => {
           const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
