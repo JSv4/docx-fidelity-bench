@@ -191,11 +191,218 @@
         "origin": "Original literal OOXML and Cedar text authored for this diagnostic"
       },
       "sha256": "80ba8a559e9cc2074dd4cf4d8966bd992fa068e8ad8e5114561862de02b52258"
+    },
+    {
+      "action": "atom-edits",
+      "control": false,
+      "expected": {
+        "code": " HYPERLINK \" MERGEFIELD Chart \" ",
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the harbour tide table, tonight",
+        "tabs": 0,
+        "text": "Check the harbour https://example.com/tidestide table, tonight"
+      },
+      "id": "atom-edits",
+      "input": "fixtures/editor/atom-edits.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "360644aece98782f18734192f099f730aea876f8136645aaf49aef8d47151eab",
+      "typing": [
+        [
+          "before",
+          "Check the ",
+          "harbour "
+        ],
+        [
+          "after",
+          " tonight",
+          ","
+        ]
+      ]
+    },
+    {
+      "action": "atom-edits",
+      "control": true,
+      "expected": {
+        "code": " HYPERLINK \" MERGEFIELD Chart \" ",
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the tide table, tonight",
+        "tabs": 0,
+        "text": "Check the https://example.com/tidestide table, tonight"
+      },
+      "id": "atom-edits-control",
+      "input": "fixtures/editor/atom-edits-control.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "360644aece98782f18734192f099f730aea876f8136645aaf49aef8d47151eab",
+      "typing": [
+        [
+          "after",
+          " tonight",
+          ","
+        ]
+      ]
+    },
+    {
+      "action": "atom-delete",
+      "caret": [
+        "before",
+        "Signal "
+      ],
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Signal mooredtide table ends",
+        "tabs": 0,
+        "text": "Signal Kestrelmooredhttps://example.com/tidestide table ends"
+      },
+      "id": "atom-delete",
+      "input": "fixtures/editor/atom-delete.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "1b353f18abe87adab5a6f4ba79c29c01a329a8c8872a10e5fd1ecff4ee73cf57"
+    },
+    {
+      "action": "atom-delete",
+      "caret": [
+        "before",
+        "Signal "
+      ],
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Signal mooredmoored ends",
+        "tabs": 0,
+        "text": "Signal KestrelmooredKestrelmoored ends"
+      },
+      "id": "atom-delete-control",
+      "input": "fixtures/editor/atom-delete-control.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "94af8dc94a4329e36b603b444fa75e5b95375309ee5945a671fc830b581c9fd4"
+    },
+    {
+      "action": "tab-after-typing",
+      "control": false,
+      "expected": {
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Ay\te",
+        "tabs": 1,
+        "text": "blueAy\te"
+      },
+      "id": "tab-after-typing",
+      "input": "fixtures/editor/tab-after-typing.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "7412a0081a4154003ae75757152a513f3ed5594036699616bd1de9d8ddb32206",
+      "typed": "Aye"
+    },
+    {
+      "action": "tab-after-typing",
+      "control": true,
+      "expected": {
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "flagAy\te",
+        "tabs": 1,
+        "text": "blueflagAy\te"
+      },
+      "id": "tab-after-typing-control",
+      "input": "fixtures/editor/tab-after-typing-control.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "8c6a284c36cc09133ac15c4ca06adfdce8fe159f0fd18ba788ccef8cd67edb8a",
+      "typed": "Aye"
+    },
+    {
+      "action": "clipboard-html",
+      "control": false,
+      "expected": {
+        "copied": "Vessel moored at dusk",
+        "hidden": "Kestrel",
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Vessel moored at dusk",
+        "tabs": 0,
+        "text": "Vessel Kestrelmoored at dusk"
+      },
+      "id": "clipboard-html",
+      "input": "fixtures/editor/clipboard-html.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "c96e493fb1a51eb494167b0108caffa67df21ee3c4ac18ee7aeb404a166a5456"
+    },
+    {
+      "action": "clipboard-html",
+      "control": true,
+      "expected": {
+        "copied": "Vessel moored at dusk",
+        "hidden": "Kestrel",
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Vessel moored at dusk",
+        "tabs": 0,
+        "text": "Vessel moored at dusk"
+      },
+      "id": "clipboard-html-control",
+      "input": "fixtures/editor/clipboard-html-control.docx",
+      "issue": "JSv4/Docxodus#1886",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "e4476d3e7178856c0209e8ef2bcb0dc711e647590088e3ff19b8b1b93b6e7d17"
     }
   ],
-  "generatorSha256": "314979561743803f1ba8fe177425727f39facba6c572f177471b1d227bf15d23",
+  "generatorSha256": "676dc5c730da414ecf9fcec71c7a3899052f27ed499e78acad732f4afbe5f074",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v1",
-  "version": 1
+  "suite": "editor-ui-v2",
+  "version": 2
 }

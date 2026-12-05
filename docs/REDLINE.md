@@ -2,7 +2,7 @@
 
 The redline track measures document comparison, not rendering. A candidate receives authored inputs and returns one package: a redline for a two-way comparison (`compare`) or an N-way consolidation (`consolidate`), or a resolved document for a revision operation (`reject`, `accept`). The benchmark then asks one question of that package: do its tracked changes reproduce the declared documents exactly, and is the package sound?
 
-The suite is `redline-v58`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
+The suite is `redline-v59`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
 
 ## Cases
 
@@ -234,10 +234,11 @@ unchanged; the PDF suite stays `core-v58`.
 
 The `replace-span` operation calls public `DocxSession.ReplaceTextAtSpan` on one input, with
 its `spanEdit` v1 declaration specifying tracking, physical body-paragraph index, start,
-positive length and replacement. It returns the saved package. Like comparison and table-width
-operations, the harness resolves that output independently through its markup engine and
-LibreOffice, comparing both accepted and rejected views with authored expectations. A public
-API refusal is a failed conversion. Metric contract version 6 records the new operation.
+positive length and replacement (`spanEdit` v3 also allows a zero length, an insertion; see
+the #1886 section). It returns the saved package. Like comparison and table-width operations,
+the harness resolves that output independently through its markup engine and LibreOffice,
+comparing both accepted and rejected views with authored expectations. A public API refusal is
+a failed conversion. Metric contract version 6 records the new operation.
 
 Sixteen original cases pair each mixed-run reproducer with a nearby control whose marker
 follows all edited text. Tabs and line breaks cover both direct and tracked editing, with
@@ -1123,3 +1124,55 @@ Each cell lists the failed checks. The fix commits are the heads of
 [JSv4/Docxodus#1811](https://github.com/JSv4/Docxodus/pull/1811) (#1804). `70ee2e03` is a merge of the two,
 made only for scoring. The authored redlines pass every check. See
 [the evidence and labelled review sheets](results/content-control-rows-and-removed-breaks/README.md).
+
+## An edited entry beside renumbered labels (Docxodus #1892)
+
+`redline-v59` adds three reproducers and a control to the numbered-entry family (fix JSv4/Docxodus#1900, unmerged
+when measured at its head `75beac45`; re-measure if its head moves). An orchard schedule holds six entries, each a
+label paragraph followed by its sentence; the labels number the entries by position. Every case compares with
+`minimumAnchorWordCount` 2 and edits the fourth entry's sentence (`clean straw` becomes `chipped bark`).
+
+| Case | Kind | The revision |
+| --- | --- | --- |
+| `redline-labelled-entry-removed-edit` | reproducer | removes the second entry (`K` labels) |
+| `redline-labelled-entry-added-edit` | reproducer | adds an entry after the second (`K` labels) |
+| `redline-labelled-entry-pair-removed-edit` | reproducer | removes the second and third entries (`1.` labels) |
+| `redline-labelled-entry-edit-control` | control | adds and removes nothing (`K` labels) |
+
+A redline that shows a renumbered label as moved, or the edited sentence as a deleted and an inserted paragraph,
+still accepts to the revision and rejects to the original, so both round trips pass it. The cases declare the
+existing `renumbered-labels` v1 with every pair in body order, the edited sentence among them, which requires each
+later label renumbered in place and the sentence edited inside its own paragraph, with no move markup;
+`untracked-text` requires the sentence's unchanged words and every unchanged entry outside any revision.
+
+`redline-labelled-entry-pair-removed-edit` changes two things from its control: it removes two entries, and its
+labels are `1.` rather than `K1`. A review isolated them with the baseline's adapter (`a0e37584`) and the same
+assertions: the `1.`-label comparison with only the edit passes both, and the `K`-label comparison that removes the
+same two entries fails both, with moves. The two-entry removal is what fails, not the label style. That comparison
+is recorded here rather than added as a case.
+
+## Edits at a field's edges and over its whole text (Docxodus #1886)
+
+`redline-v59` adds four reproducers and four controls (fix JSv4/Docxodus#1901, stacked on #1900; unmerged when
+measured at `6b85c6da`, the stack's head through #1904, which holds an earlier #1900 head and predates `75beac45`;
+re-measure if a head moves) that call public `DocxSession.ReplaceTextAtSpan` on one paragraph,
+`Moor at {REF Berth} before dusk.`, whose field shows `Pier Nine`.
+
+| Case | Kind | The edit |
+| --- | --- | --- |
+| `redline-field-edge-insert-before-shared` | reproducer | inserts `berth ` where the field begins; its begin character shares a run with `Moor at ` |
+| `redline-field-edge-insert-before-control` | control | the same, with every field character in a run of its own |
+| `redline-field-edge-insert-after-shared` | reproducer | inserts a tracked `,` where the field ends; its end character shares a run with ` before dusk.` |
+| `redline-field-edge-insert-after-control` | control | the same, with every field character in a run of its own |
+| `redline-field-whole-delete` | reproducer | deletes all of the field's text, which takes the whole field |
+| `redline-field-part-delete-control` | control | deletes the last word of the field's text, which keeps the field |
+| `redline-field-whole-delete-tracked` | reproducer | the same deletion, tracked: the field's characters and instruction are deleted too |
+| `redline-field-part-delete-tracked-control` | control | the partial deletion, tracked |
+
+The semantic view records field characters and instructions, so text on the wrong side of the field, or an empty
+field left behind (its result shows again at the next field update), is a different accepted document. An insertion
+has no length, so `spanEdit` v3 is v1 with a zero length allowed: the edit inserts its replacement at `start`. Metric
+contract 37 records the version; v1 and v2 are unchanged. LibreOffice 25.8.7.3 shows no revision for the tracked
+deletion inside the field's result in `redline-field-part-delete-tracked-control`, so both of its LibreOffice
+comparisons are declared ineligible; its markup round trips and SDK check stay mandatory.
+[Measured outcomes](results/labelled-entries-and-field-atoms/README.md).

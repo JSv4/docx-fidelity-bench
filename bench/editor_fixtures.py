@@ -8,6 +8,58 @@ STAMP = 'w:author="Cedar" w:date="2026-01-01T00:00:00Z"'
 EMPTY = (f'<w:moveFromRangeStart w:id="8" w:name="CedarLeftover" {STAMP}/><w:moveFromRangeEnd w:id="8"/>'
          f'<w:customXmlInsRangeStart w:id="9" {STAMP}/><w:customXmlInsRangeEnd w:id="9"/>')
 INSERT = f'<w:ins w:id="11" {STAMP}>' + run('New ') + '</w:ins>'
+# Docxodus #1886: fields whose code holds another field's result are shown as one non-editable unit (an "atom").
+# Harbour text and field instructions authored for this diagnostic.
+def _mark(kind):
+    return f'<w:r><w:fldChar w:fldCharType="{kind}"/></w:r>'
+
+
+def _code(text):
+    return f'<w:r><w:instrText xml:space="preserve">{text}</w:instrText></w:r>'
+
+
+def _field(code_runs, result_runs):
+    return _mark('begin') + code_runs + _mark('separate') + result_runs + _mark('end')
+
+
+CHART_URL = 'https://example.com/tides'
+TIDE_LINK = _field(_code(' HYPERLINK "') + _field(_code(' MERGEFIELD Chart '), run(CHART_URL)) + _code('" '), run('tide table'))
+BERTH_IF = _field(_code(' IF ') + _field(_code(' MERGEFIELD Vessel '), run('Kestrel')) + _code(' &lt;&gt; "" "moored" "adrift" '),
+                  run('moored'))
+LAMP_IF = _field(_code(' IF ') + _field(_code(' MERGEFIELD Lamp '), run('amber')) + _code(' = "" "dark" "lit" '), run('lit'))
+LITERAL_IF = _field(_code(' IF "Kestrel" &lt;&gt; "" "moored" "adrift" '), run('moored'))
+QUIET_IF = _field(_code(' IF ') + _field(_code(' MERGEFIELD Pennant '), run('blue')) + _code(' = "blue" "" "flag" '), '')
+SHOWN_IF = _field(_code(' IF ') + _field(_code(' MERGEFIELD Pennant '), run('blue')) + _code(' = "none" "" "flag" '), run('flag'))
+CODE = {'link': ' HYPERLINK " MERGEFIELD Chart " ', 'berth': ' IF  MERGEFIELD Vessel  <> "" "moored" "adrift" ',
+        'lamp': ' IF  MERGEFIELD Lamp  = "" "dark" "lit" '}
+ATOM_CASES = [
+    # Text typed on both sides of a merge-built link before the caret leaves the paragraph keeps the field; the
+    # control types on one side only.
+    ('atom-edits', False, run('Check the ') + TIDE_LINK + run(' tonight'), {'typing': [['before', 'Check the ', 'harbour '], ['after', ' tonight', ',']]},
+     {'text': 'Check the harbour ' + CHART_URL + 'tide table, tonight', 'shown': 'Check the harbour tide table, tonight',
+      'fields': 2, 'code': CODE['link']}),
+    ('atom-edits', True, run('Check the ') + TIDE_LINK + run(' tonight'), {'typing': [['after', ' tonight', ',']]},
+     {'text': 'Check the ' + CHART_URL + 'tide table, tonight', 'shown': 'Check the tide table, tonight',
+      'fields': 2, 'code': CODE['link']}),
+    # Delete after ArrowRight over the first of three adjacent atoms, the last a merge-built link, takes only the
+    # second; the control's run of atoms holds no link.
+    ('atom-delete', False, run('Signal ') + BERTH_IF + LAMP_IF + TIDE_LINK + run(' ends'), {'caret': ['before', 'Signal ']},
+     {'text': 'Signal Kestrelmoored' + CHART_URL + 'tide table ends', 'shown': 'Signal mooredtide table ends'}),
+    ('atom-delete', True, run('Signal ') + BERTH_IF + LAMP_IF + BERTH_IF + run(' ends'), {'caret': ['before', 'Signal ']},
+     {'text': 'Signal KestrelmooredKestrelmoored ends', 'shown': 'Signal mooredmoored ends'}),
+    # Tab right after typing in a paragraph that shows nothing but a field goes at the caret; the control's field
+    # shows a word, so the paragraph is not empty to the eye.
+    ('tab-after-typing', False, QUIET_IF, {'typed': 'Aye'},
+     {'text': 'blueAy\te', 'tabs': 1, 'shown': 'Ay\te', 'fields': 2}),
+    ('tab-after-typing', True, SHOWN_IF, {'typed': 'Aye'},
+     {'text': 'blueflagAy\te', 'tabs': 1, 'shown': 'flagAy\te', 'fields': 2}),
+    # Copying a paragraph whose atom holds a merged value writes no hidden text into the clipboard HTML; the
+    # control's field writes the same word as literal code, which is never counted as text.
+    ('clipboard-html', False, run('Vessel ') + BERTH_IF + run(' at dusk'), {},
+     {'text': 'Vessel Kestrelmoored at dusk', 'shown': 'Vessel moored at dusk', 'copied': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
+    ('clipboard-html', True, run('Vessel ') + LITERAL_IF + run(' at dusk'), {},
+     {'text': 'Vessel moored at dusk', 'shown': 'Vessel moored at dusk', 'copied': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
+]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -44,7 +96,17 @@ def generate(root=ROOT):
                           'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
                                      'origin': 'Original literal OOXML and Cedar text authored for this diagnostic',
                                      'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v1', 'version': 1,
+    for action, control, content, gesture, facts in ATOM_CASES:
+        cid = action + ('-control' if control else '')
+        path = folder / (cid + '.docx')
+        package(path, para(runs=content), styles_xml=STYLES)
+        expected = {'tabs': 0, 'insertions': 0, 'rangeMarkers': 0, **facts}
+        cases.append({'id': cid, 'input': path.relative_to(root).as_posix(), 'sha256': digest(path),
+                      'action': action, 'control': control, **gesture, 'expected': expected, 'issue': 'JSv4/Docxodus#1886',
+                      'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
+                                 'origin': 'Original literal OOXML, field instructions and harbour text authored for this diagnostic',
+                                 'assets': 'No imported document, font program, image, or external resource'}})
+    registry = {'schema': 1, 'suite': 'editor-ui-v2', 'version': 2,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -54,14 +116,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v1' or registry.get('version') != 1:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v2' or registry.get('version') != 2:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 10 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all five reproducer/control pairs')
+    if len(ids) != 18 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all nine reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

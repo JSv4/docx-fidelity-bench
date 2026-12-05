@@ -1,3 +1,30 @@
+`redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
+defects. Each reproducer has a control; every control differs from its reproducer only in the defect's trigger,
+except as noted for `-pair-removed-edit`:
+- **An edited entry beside renumbered labels** ([#1892](https://github.com/JSv4/Docxodus/issues/1892), fix
+  JSv4/Docxodus#1900): an orchard
+  schedule whose entries are a short label paragraph (`K1`, or `1.`) and a sentence, compared with
+  `minimumAnchorWordCount` 2. `redline-labelled-entry-removed-edit`, `-added-edit` and `-pair-removed-edit` remove or
+  add entries and edit a later entry's sentence; `-edit-control` makes only the edit. `-pair-removed-edit` also uses
+  `1.` labels where its control uses `K1`; a `1.`-label edit-only comparison was checked to pass on the baseline (see
+  `docs/REDLINE.md`). `renumbered-labels` requires each later label renumbered in place, the edited sentence a word
+  edit in its own paragraph and no move markup.
+- **Session edits at a field's edges and over its whole text** ([#1886](https://github.com/JSv4/Docxodus/issues/1886),
+  fix JSv4/Docxodus#1901):
+  `redline-field-edge-insert-before-shared` and `-after-shared` insert text where a REF field begins or ends while
+  its begin or end character shares a run with the neighbouring text (controls: the characters in runs of their own);
+  `redline-field-whole-delete` and `-whole-delete-tracked` delete all of the field's text, which must take the whole
+  field (controls: delete its last word). Zero-length insertions need the new `spanEdit` v3; metric contract 37.
+- **Editing beside field atoms in the browser editor** (#1886, fix JSv4/Docxodus#1902, #1903 and #1904): typing on both sides of a merge-built link before
+  leaving the paragraph, Delete after ArrowRight over the first of three adjacent atoms, Tab right after typing in a
+  paragraph that shows only a field, and the HTML a copy writes to the clipboard. `editor-ui-v2` adds a reader's
+  `shown` text, field count and field code to the saved-document facts, and reads the clipboard's own `text/html`.
+
+Baseline Docxodus `a0e37584` fails all eleven reproducers and passes all nine controls. The #1892 cases were measured
+on `75beac45`, the head of #1900, and pass; the #1886 cases on `6b85c6da`, the head of the stacked #1901→#1904, which
+holds an earlier #1900 head and predates `75beac45`, and pass. The fixes were unmerged when measured; re-measure if a
+head moves. See [the measured outcomes and labelled screenshots](docs/results/labelled-entries-and-field-atoms/README.md).
+
 `core-v180` adds twenty-one cases for four more link and field defects in Docxodus's HTML converter, each reproducer
 with a control that differs only in the defect's trigger:
 - **Field links in notes and a header** ([#1876](https://github.com/JSv4/Docxodus/issues/1876), fix JSv4/Docxodus#1882):
@@ -507,7 +534,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
-reproducer/control inputs. [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
+reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, above).
+[Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.
 

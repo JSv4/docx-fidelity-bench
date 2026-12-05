@@ -47,10 +47,10 @@ def case(case_id):
 class RedlineRegistry(unittest.TestCase):
     def test_registry_is_valid_and_versioned(self):
         registry = redline.validate_registry()
-        self.assertEqual(registry['suite']['id'], 'redline-v58')
-        self.assertEqual(len(registry['cases']), 382)
+        self.assertEqual(registry['suite']['id'], 'redline-v59')
+        self.assertEqual(len(registry['cases']), 394)
         issues = {c['issue'] for c in registry['cases'] if c['issue']}
-        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1702, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1817, 1844)})
+        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1702, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1817, 1844, 1886, 1892)})
 
     def test_every_issue_has_a_reproducer_and_a_control(self):
         by_issue = {}
@@ -161,6 +161,61 @@ class AuthoredCalibration(unittest.TestCase):
             ET.SubElement(changed_label(root), W + 'moveToRangeStart', {W + 'id': '12'})
         for mutate in (wrong, marked, moved):
             self.assertFalse(scorer(rewrite(record['authored'], mutate)), mutate.__name__)
+
+    def test_an_edited_entry_beside_renumbered_labels_must_stay_a_word_edit(self):
+        # The regressed shape (Docxodus #1892): the edited sentence deleted and inserted whole. Accept-all and
+        # reject-all still hold, so only the declared assertions can tell.
+        record = case('redline-labelled-entry-removed-edit')
+        def scorer(package):
+            return {a['type']: redline._assertion(a, package, {})['passed'] for a in record['assertions']}
+        self.assertEqual(scorer(load(record['authored'])), {'untracked-text': True, 'renumbered-labels': True})
+        def whole(root):
+            body = root.find(W + 'body')
+            edited = next(p for p in body.findall(W + 'p') if 'Mulch' in ''.join(t.text or '' for t in p.iter(W + 't')))
+            index = list(body).index(edited)
+            body.remove(edited)
+            for kind, tag, text in (('ins', 't', 'Mulch the plum beds with chipped bark each autumn.'),
+                                    ('del', 'delText', 'Mulch the plum beds with clean straw each autumn.')):
+                p = ET.Element(W + 'p')
+                ET.SubElement(ET.SubElement(ET.SubElement(p, W + 'pPr'), W + 'rPr'), W + kind, {W + 'id': '900' + kind})
+                ET.SubElement(ET.SubElement(ET.SubElement(p, W + kind, {W + 'id': '901' + kind}), W + 'r'), W + tag).text = text
+                body.insert(index, p)
+        regressed = rewrite(record['authored'], whole)
+        self.assertEqual(views(regressed), views(load(record['authored'])))
+        self.assertEqual(scorer(regressed), {'untracked-text': False, 'renumbered-labels': False})
+
+    def test_field_edge_expectations_pin_the_side_and_the_whole_field(self):
+        # Text inserted where a field begins must stay before the field, and deleting all of a field's text must
+        # leave no empty field: either regressed shape is a different view of the expected document.
+        def body(record):
+            return revisions.view(load(record['expected']['accepted']))['stories']['body']
+        before = case('redline-field-edge-insert-before-shared')
+        def after_field(root):
+            paragraph = root.find(W + 'body').findall(W + 'p')[1]
+            next(paragraph.iter(W + 't')).text = 'Moor at '
+            runs = list(paragraph)
+            end = next(r for r in runs if any(c.get(W + 'fldCharType') == 'end' for c in r.iter(W + 'fldChar')))
+            run = ET.Element(W + 'r')
+            ET.SubElement(run, W + 't').text = 'berth '
+            paragraph.insert(runs.index(end) + 1, run)
+        self.assertNotEqual(body(before), revisions.view(rewrite(before['expected']['accepted'], after_field))['stories']['body'])
+        # Text inserted where the field ends must stay right after it, not at the end of the run that follows.
+        after = case('redline-field-edge-insert-after-shared')
+        def end_of_run(root):
+            text = next(t for t in root.find(W + 'body').findall(W + 'p')[1].iter(W + 't') if t.text == ', before dusk.')
+            text.text = ' before dusk.,'
+        self.assertNotEqual(body(after), revisions.view(rewrite(after['expected']['accepted'], end_of_run))['stories']['body'])
+        whole = case('redline-field-whole-delete')
+        emptied = case('redline-field-part-delete-control')
+        def empty_field(root):
+            for result in root.find(W + 'body').findall(W + 'p')[1].iter(W + 't'):
+                if result.text == 'Pier ':
+                    result.text = ''
+        regressed = revisions.view(rewrite(emptied['expected']['accepted'], empty_field))['stories']['body']
+        def text(view):
+            return [''.join(token[1] for token in block['content'] if token[0] == 't') for block in view]
+        self.assertEqual(text(regressed), text(body(whole)))
+        self.assertNotEqual(body(whole), regressed)
 
     def test_authored_redlines_round_trip(self):
         for record in cases():
@@ -1576,6 +1631,20 @@ class ScoringContract(unittest.TestCase):
                 common.ROOT / record['authored']['path'], expected)
         self.assertEqual([False, False], [check['passed'] for check in checks])
         self.assertTrue(all('candidate output' in check['reason'] for check in checks))
+
+    def test_zero_length_span_edits_require_version_3(self):
+        insertions = [c for c in redline.validate_registry()['cases'] if c.get('spanEdit', {}).get('version') == 3]
+        self.assertEqual(4, len(insertions))
+        self.assertTrue(all(c['spanEdit']['length'] == 0 for c in insertions))
+        registry = common.read_json(redline.MANIFEST)
+        next(c for c in registry['cases'] if c['id'] == insertions[0]['id'])['spanEdit']['length'] = 3
+        redline.validate_registry(registry)  # v3 keeps v1's positive lengths
+        for key, value in [('version', 1), ('length', -1), ('length', True), ('pattern', 'Moor')]:
+            registry = common.read_json(redline.MANIFEST)
+            target = next(c for c in registry['cases'] if c['id'] == insertions[0]['id'])
+            target['spanEdit'][key] = value
+            with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, 'span edit'):
+                redline.validate_registry(registry)
 
     def test_span_edit_declarations_require_typed_nonempty_ranges(self):
         for key, value in [('tracked', 1), ('start', True), ('paragraphIndex', -1), ('length', 0), ('replacement', None)]:

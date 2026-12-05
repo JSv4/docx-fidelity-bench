@@ -24,7 +24,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v58', 'version': 58}
+SUITE = {'id': 'redline-v59', 'version': 59}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -272,6 +272,9 @@ LIBREOFFICE_INELIGIBLE['redline-textbox-marker-gap'] = (('accepted', 'rejected')
     'LibreOffice 25.8.7.3 retains an extra empty paragraph after resolving the independently authored whole textbox-carrier replacement')
 LIBREOFFICE_INELIGIBLE['redline-shared-drawing-source'] = (('accepted', 'rejected'),
     'LibreOffice 25.8.7.3 retains an extra empty paragraph after resolving the authored whole drawing-carrier replacement')
+LIBREOFFICE_INELIGIBLE['redline-field-part-delete-tracked-control'] = (('accepted', 'rejected'),
+    'LibreOffice 25.8.7.3 ignores revisions inside a field result, so it exposes zero revisions in the authored deletion of the '
+    'REF result\'s last word; independent markup endpoints and SDK checks remain mandatory')
 
 
 
@@ -391,6 +394,8 @@ def generate():
     removed_section_breaks(corpus)
     numbered_entries(corpus)
     cached_reference_results(corpus)
+    labelled_entries_with_edit(corpus)
+    field_edge_edits(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -3923,3 +3928,156 @@ def cached_reference_results(corpus):
         else:
             corpus.compare(case_id, 'fields', kind, 'JSv4/Docxodus#1844', description,
                            {'body': body(left)}, {'body': body(right)}, {'body': body(redline)}, assertions)
+
+
+def labelled_entries_with_edit(corpus):
+    """An entry is edited after a labelled entry is added or removed (Docxodus #1892).
+
+    Each entry is a short label paragraph followed by its sentence, and the labels number the entries by position.
+    With the anchor minimum at two words, adding or removing an entry and also editing a later entry's sentence put
+    the edited sentence out as a deleted and an inserted paragraph (or a moved one), and showed renumbered labels as
+    moved. A correct redline renumbers each later label in place and tracks only the changed words; accept-all and
+    reject-all hold either way, so `renumbered-labels` and `untracked-text` carry the requirement. The control makes
+    the same edit with no entry added or removed."""
+    entries = ['Prune the apple rows before the buds swell.', 'Stake the young pear trees against the wind.',
+               'Net the cherry branches when the fruit colours.', 'Mulch the plum beds with clean straw each autumn.',
+               'Graft the quince scions onto hardy stock.', 'Rake the fallen leaves from the cider press yard.']
+    added = 'Lime the soil under the walnut trees in spring.'
+    head, old_words, new_words, tail = 'Mulch the plum beds with ', 'clean straw', 'chipped bark', ' each autumn.'
+    edited = head + new_words + tail
+
+    def label(style, number):
+        return f'K{number}' if style == 'k' else f'{number}.'
+
+    def document(items, style):
+        return ''.join(p(t(label(style, i))) + p(t(entry)) for i, entry in enumerate(items, 1))
+
+    for name, kind, style, description in (
+            ('removed-edit', 'reproducer', 'k', 'the second of six entries is removed and the fourth entry\'s sentence is edited'),
+            ('added-edit', 'reproducer', 'k', 'an entry is added after the second of six and the fourth entry\'s sentence is edited'),
+            ('pair-removed-edit', 'reproducer', 'dot', 'the second and third of six entries are removed and the fourth entry\'s sentence is edited'),
+            ('edit-control', 'control', 'k', 'only the fourth entry\'s sentence is edited; no entry is added or removed')):
+        rev = Revisions()
+        revised = entries[:3] + [edited] + entries[4:]
+        removed = {'removed-edit': [1], 'pair-removed-edit': [1, 2]}.get(name, [])
+        inserted_at = 2 if name == 'added-edit' else None
+        if removed:
+            revised = [entry for i, entry in enumerate(revised) if i not in removed]
+        elif inserted_at is not None:
+            revised = revised[:inserted_at] + [added] + revised[inserted_at:]
+
+        def whole(text, mode):
+            return p((rev.dele if mode == 'del' else rev.ins)(t(text)), mark=rev.mark(mode))
+
+        def renumbered(old, new):
+            if style == 'dot':
+                return p(rev.dele(t(str(old))) + rev.ins(t(str(new))) + t('.'))
+            return p(rev.dele(t(label(style, old))) + rev.ins(t(label(style, new))))
+
+        # The label of the first entry removed, or of the entry the new one follows, stays. A removed entry takes
+        # its sentence and the next label with it; an added entry brings its sentence and the label after it.
+        # Every later label changes its number in place.
+        markup, pairs = '', []
+        shift = 1 if inserted_at is not None else -len(removed)
+        for i, entry in enumerate(entries):
+            number = i + 1
+            if i - 1 not in removed:
+                if (inserted_at is not None and i > inserted_at) or (removed and i > max(removed)):
+                    markup += renumbered(number, number + shift)
+                    pairs.append([label(style, number), label(style, number + shift)])
+                else:
+                    markup += p(t(label(style, number)))
+            if i == inserted_at:
+                markup += whole(added, 'ins') + whole(label(style, number + 1), 'ins')
+            if i in removed:
+                markup += whole(entry, 'del') + whole(label(style, number + 1), 'del')
+            elif i == 3:
+                markup += p(t(head) + rev.dele(t(old_words)) + rev.ins(t(new_words)) + t(tail))
+                pairs.append([entry, edited])
+            else:
+                markup += p(t(entry))
+        unchanged = [entry for i, entry in enumerate(entries) if i != 3 and i not in removed]
+        corpus.compare('redline-labelled-entry-' + name, 'revisions', kind, 'JSv4/Docxodus#1892',
+                       'An orchard schedule of labelled entries: ' + description,
+                       dict(body=document(entries, style)), dict(body=document(revised, style)), dict(body=markup),
+                       [untracked(*unchanged, head, tail),
+                        {'type': 'renumbered-labels', 'version': 1, 'scope': 'redline', 'pairs': pairs}])
+        corpus.cases[-1]['minimumAnchorWordCount'] = 2
+
+
+def field_edge_edits(corpus):
+    """Public span edits at a complex field's edges and over its whole text (Docxodus #1886).
+
+    Text inserted where a field begins went after the field when its begin character shared a run with the text
+    before it, and text inserted where a field ends went to the end of the next run when its end character shared a
+    run with the text after it; `spanEdit` v3 makes these zero-length insertions. Deleting all of a field's text left
+    an empty field (its characters and instruction), which shows its result again at the next update; the whole field
+    should go. Each reproducer has a control: the same insertion beside a field whose characters have runs of their
+    own, or a deletion of part of the field's text, which keeps the field."""
+    issue = 'JSv4/Docxodus#1886'
+    target = p(bookmark(True, 1, 'Berth') + t('Pier Nine') + bookmark(False, 1))
+    lead, tail, shown = 'Moor at ', ' before dusk.', 'Pier Nine'
+    begin, end = '<w:r><w:fldChar w:fldCharType="begin"/></w:r>', '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+
+    def ref(result):
+        return field(' REF Berth ', result)
+
+    def body(content):
+        return target + p(content) + p(t(CLOSING))
+
+    apart = t(lead) + ref(t(shown)) + t(tail)
+    shared = {'before': f'<w:r><w:t xml:space="preserve">{lead}</w:t><w:fldChar w:fldCharType="begin"/></w:r>'
+                        + ref(t(shown))[len(begin):] + t(tail),
+              'after': t(lead) + ref(t(shown))[:-len(end)]
+                       + f'<w:r><w:fldChar w:fldCharType="end"/><w:t xml:space="preserve">{tail}</w:t></w:r>'}
+    for side, tracked, start, typed in (('before', False, len(lead), 'berth '), ('after', True, len(lead + shown), ',')):
+        for kind, source_content in (('reproducer', shared[side]), ('control', apart)):
+            rev = Revisions()
+            case_id = f'redline-field-edge-insert-{side}' + ('-shared' if kind == 'reproducer' else '-control')
+            if side == 'before':
+                accepted_content = t(lead + typed) + ref(t(shown)) + t(tail)
+                recorded = t(lead) + (rev.ins(t(typed)) if tracked else t(typed)) + ref(t(shown)) + t(tail)
+            else:
+                accepted_content = t(lead) + ref(t(shown)) + t(typed + tail)
+                recorded = t(lead) + ref(t(shown)) + (rev.ins(t(typed)) if tracked else t(typed)) + t(tail)
+            source = corpus.file(case_id, 'source', body=body(source_content))
+            accepted = corpus.file(case_id, 'accepted', body=body(accepted_content))
+            rejected = source if tracked else accepted
+            authored = corpus.file(case_id, 'authored-redline', body=body(recorded))
+            where = 'begins' if side == 'before' else 'ends'
+            corpus.add(case_id, 'fields', kind, issue,
+                       ('Tracked t' if tracked else 'T') + f'ext inserted where a REF field {where}, '
+                       + (f'whose {"begin" if side == "before" else "end"} character shares a run with the text '
+                          + ('before' if side == 'before' else 'after') + ' it' if kind == 'reproducer'
+                          else 'whose field characters have runs of their own'),
+                       'replace-span', [dict(source, role='source')], {'accepted': accepted, 'rejected': rejected}, authored,
+                       [untracked(CLOSING)])
+            corpus.cases[-1]['spanEdit'] = {'version': 3, 'tracked': tracked, 'paragraphIndex': 1,
+                                            'start': start, 'length': 0, 'replacement': typed}
+    for tracked in (False, True):
+        for kind, length in (('reproducer', len(shown)), ('control', len('Nine'))):
+            rev = Revisions()
+            whole = kind == 'reproducer'
+            case_id = 'redline-field-' + ('whole' if whole else 'part') + '-delete' + ('-tracked' if tracked else '') \
+                + ('' if whole else '-control')
+            start = len(lead) + (0 if whole else len(shown) - length)
+            kept = shown[:len(shown) - length]
+            accepted_content = t(lead) + t(tail) if whole else t(lead) + ref(t(kept)) + t(tail)
+            if not tracked:
+                recorded = accepted_content
+            elif whole:
+                recorded = t(lead) + rev.dele(ref(t(shown))) + t(tail)
+            else:
+                recorded = t(lead) + ref(t(kept) + rev.dele(t(shown[len(kept):]))) + t(tail)
+            source = corpus.file(case_id, 'source', body=body(apart))
+            accepted = corpus.file(case_id, 'accepted', body=body(accepted_content))
+            rejected = source if tracked else accepted
+            authored = corpus.file(case_id, 'authored-redline', body=body(recorded))
+            corpus.add(case_id, 'fields', kind, issue,
+                       ('A tracked' if tracked else 'An') + ' edit deletes '
+                       + ('all of a REF field\'s text, which takes the whole field' if whole
+                          else 'the last word of a REF field\'s text, which keeps the field'),
+                       'replace-span', [dict(source, role='source')], {'accepted': accepted, 'rejected': rejected}, authored,
+                       [untracked(CLOSING)])
+            corpus.cases[-1]['spanEdit'] = {'version': 1, 'tracked': tracked, 'paragraphIndex': 1,
+                                            'start': start, 'length': length, 'replacement': ''}
