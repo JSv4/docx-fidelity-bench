@@ -32,7 +32,7 @@ OUTPUT_OPERATIONS = {'reject', 'accept', 'column-edit', 'block-insert', 'revisio
 RUN_ATOMS = {'tab', 'ptab', 'br', 'cr', 'noBreakHyphen', 'softHyphen', 'sym'}
 CATEGORIES = {'fields', 'comments', 'bookmarks', 'styles', 'revisions', 'consolidate', 'identity', 'tables', 'packages'}
 SCOPES = {'compare': {'redline', 'accepted', 'rejected'}, 'consolidate': {'redline', 'accepted', 'rejected'}, 'reject': {'output'}, 'table-widths': {'redline', 'accepted', 'rejected'}, 'column-edit': {'output'}, 'block-insert': {'output'}, 'replace-span': {'redline', 'accepted', 'rejected'}, 'replace-text': {'redline', 'accepted', 'rejected'}, 'revision-ownership': {'redline', 'accepted', 'rejected'}, 'revision-resolve': {'output'}, 'accept': {'output'}}
-CONTRACT = {'version': 36, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
+CONTRACT = {'version': 37, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
             'renumberedLabels': 'ordered before and after labels in retained body paragraphs, including shared text, without move markup',
             'caseScore': '100 when every applicable mandatory check passes, otherwise 0',
             'suiteScore': 'mean of category means over every required case',
@@ -41,7 +41,7 @@ CONTRACT = {'version': 36, 'view': revisions.VIEW_VERSION, 'engines': ['bench-ma
             'semanticPreflight': 'declared identity cases must report zero changes at raw limits with and without the package supplement',
             'revisionRegistry': 'declared table operations must report the public registry count and match independent resolved table assertions',
             'blockInsertion': 'declared insertion outcomes require typed success, error, version change and undo availability',
-            'spanEditing': 'public span editing must preserve text and inline-marker order through both independent revision resolvers; v2 requires exactly one visible regex match before ReplaceMatch',
+            'spanEditing': 'public span editing must preserve text and inline-marker order through both independent revision resolvers; v2 requires exactly one visible regex match before ReplaceMatch; v3 is v1 with a zero length allowed, an insertion at the start offset',
             'paragraphRewrite': 'public untracked whole-paragraph rewrites must preserve exact declared native content-control subtrees as well as independent semantic views',
             'columnReview': 'v2 column edits require the declared typed registry count/status before resolution, successful public resolution and an empty final registry',
             'acceptOperation': 'accept cases compare the whole-document acceptance of one tracked input by the candidate with an authored output, as reject cases do for rejection',
@@ -246,11 +246,11 @@ def validate_registry(registry=None):
             spec = case.get('spanEdit', {})
             version = spec.get('version')
             keys = {'version', 'tracked', 'replacement'}
-            keys |= {'paragraphIndex', 'start', 'length'} if version == 1 else {'pattern'}
-            if (set(spec) != keys or type(version) is not int or version not in {1, 2}
+            keys |= {'paragraphIndex', 'start', 'length'} if version in (1, 3) else {'pattern'}
+            if (set(spec) != keys or type(version) is not int or version not in {1, 2, 3}
                     or type(spec['tracked']) is not bool or not isinstance(spec['replacement'], str)
-                    or (version == 1 and (any(type(spec[key]) is not int or spec[key] < 0 for key in ('paragraphIndex', 'start'))
-                        or type(spec['length']) is not int or spec['length'] <= 0))
+                    or (version in (1, 3) and (any(type(spec[key]) is not int or spec[key] < 0 for key in ('paragraphIndex', 'start'))
+                        or type(spec['length']) is not int or spec['length'] < (1 if version == 1 else 0)))
                     or (version == 2 and (not isinstance(spec['pattern'], str) or not spec['pattern']))):
                 raise ValueError('Invalid span edit declaration: ' + case['id'])
         elif operation == 'revision-ownership':
