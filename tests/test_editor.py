@@ -12,7 +12,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(9, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(16, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -127,6 +127,67 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         self.assertTrue(passed('Vessel moored at dusk'))
         self.assertFalse(passed('Vessel Kestrelmoored at dusk'))
         self.assertFalse(passed(None))
+
+
+    def test_sequence_places_pictures_and_fields_that_add_no_text(self):
+        # Text saved after a picture or an empty page field reads the same as text saved before it; only the sequence
+        # tells them apart. A picture in a field's code, in a run with direct w:vanish or in a deletion is not shown; a VML
+        # picture is; and a field nested in another, complex or simple, is bracketed with its outer one.
+        e = editor_fixtures
+        shapes = {
+            'after-picture': (e.run('Lamp ') + e.PICTURE + e.run('X post'), 'Lamp \ufffcX post'),
+            'before-picture': (e.run('Lamp X') + e.PICTURE + e.run(' post'), 'Lamp X\ufffc post'),
+            'after-field': (e.run('Page ') + e.PAGE_EMPTY + e.run('X'), 'Page \u27e6\u27e7X'),
+            'nested': (e.run('Signal ') + e.BERTH_IF, 'Signal \u27e6moored\u27e7'),
+            'simple': (e.run('Page ') + '<w:fldSimple w:instr=" PAGE "><w:r><w:t>4</w:t></w:r></w:fldSimple>', 'Page \u27e64\u27e7'),
+            'in-simple': (e.run('Page ') + '<w:fldSimple w:instr=" QUOTE ">' + e._field(e._code(' PAGE '), e.run('4'))
+                          + '</w:fldSimple>', 'Page \u27e64\u27e7'),
+            'in-code': (e.run('Lamp ') + e._field(e._code(' INCLUDEPICTURE "lamp.png" ') + e.PICTURE, '') + e.run(' post'),
+                        'Lamp \u27e6\u27e7 post'),
+            'hidden': (e.run('Lamp ') + e.PICTURE.replace('<w:r>', '<w:r><w:rPr><w:vanish/></w:rPr>', 1) + e.run(' post'),
+                       'Lamp  post'),
+            'deleted': (e.run('Lamp ') + f'<w:del w:id="1" {e.STAMP}>' + e.PICTURE + '</w:del>' + e.run(' post'), 'Lamp  post'),
+            'vml': (e.run('Lamp ') + '<w:r><w:pict/></w:r>' + e.run(' post'), 'Lamp \ufffc post'),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            facts = {}
+            for name, (runs, _) in shapes.items():
+                path = Path(folder) / (name + '.docx')
+                package(path, para(runs=runs), styles_xml=e.STYLES, **(e.PICTURE_PARTS if e.PICTURE in runs else {}))
+                facts[name] = editor.package_facts(path)
+        for name, (_, sequence) in shapes.items():
+            self.assertEqual(facts[name]['sequence'], sequence, name)
+        self.assertEqual(facts['after-picture']['text'], facts['before-picture']['text'])
+        case = next(c for c in editor_fixtures.validate()['cases'] if c['id'] == 'picture-typing')
+        def sequence_passed(name):
+            return next(c for c in editor.checks(case, {'pageErrors': []}, facts[name], []) if c['name'] == 'sequence')['passed']
+        self.assertTrue(sequence_passed('after-picture'))
+        self.assertFalse(sequence_passed('before-picture'))
+
+    def test_a_copy_from_the_host_page_must_write_html_without_hidden_text(self):
+        case = next(c for c in editor_fixtures.validate()['cases'] if c['id'] == 'host-copy')
+        facts = dict(case['expected'], sequence='', code='', fields=2)
+        def passed(html):
+            observed = {'clipboardPlain': 'anything', 'clipboardHtml': html, 'pageErrors': []}
+            checks = {c['name']: c['passed'] for c in editor.checks(case, observed, facts, [])}
+            self.assertNotIn('clipboard-plain', checks)
+            return checks['clipboard-html-hidden-text']
+        self.assertTrue(passed('<h1>Editor</h1><p><span>Vessel moored at dusk</span></p>'))
+        self.assertFalse(passed('<p data-committed-text="Vessel Kestrelmoored at dusk">Vessel moored at dusk</p>'))
+        self.assertFalse(passed(None))
+
+    def test_v3_gestures_are_declared_steps_for_every_new_pair(self):
+        cases = [c for c in editor_fixtures.validate()['cases'] if c['action'] == 'gesture']
+        self.assertEqual(14, len(cases))
+        kinds = {'caret', 'press', 'type', 'copy-from-label'}
+        for case in cases:
+            self.assertTrue(case['steps'] and all(step[0] in kinds for step in case['steps']), case['id'])
+            self.assertIn(case['view'], {'flow', 'page'})
+            self.assertRegex(case['issue'], r'^JSv4/Docxodus#(1898|1899|1906|1907)$')
+        pairs = {c['pair'] for c in cases}
+        self.assertEqual(7, len(pairs))
+        for pair in pairs:
+            self.assertEqual(sorted(c['control'] for c in cases if c['pair'] == pair), [False, True])
 
 
 if __name__ == '__main__':

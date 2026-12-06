@@ -1,18 +1,21 @@
-# Editor browser diagnostic v2
+# Editor browser diagnostic v3
 
 This unweighted diagnostic exercises the shipped `mountRibbon` and `DocxEditor` surface.
 It is separate from the PDF and redline metrics. It does not claim Word layout parity or
 satisfy the standalone PDF export's browser-sandbox eligibility contract.
 
-Eighteen original inputs form nine reproducer/control pairs: empty move/custom-XML review counts,
+Thirty-two original inputs form sixteen reproducer/control pairs: empty move/custom-XML review counts,
 unanchored revision lookup, ArrowRight across a tab, actual plain/rich clipboard copy
-with inline or class-based formatting, and (v2, Docxodus #1886) four edits beside field atoms.
-`bench/editor_fixtures.py` authors the complete OOXML, Cedar and harbour text, field instructions,
-identities, expected text and native carrier counts. No product fixtures, test
+with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, and (v3) seven
+gestures beside pictures, fields and links. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp
+and harbour text, field instructions, an 8 by 8 solid-colour PNG, identities, expected text and native carrier
+counts. No product fixtures, test
 harness, private editor state, imported document, or generation helper is copied in.
 
-A field whose code holds another field's result (an IF that tests a merge field, a link whose
-address is a merge field) is one non-editable atom in the editor. The v2 pairs act beside one:
+A field whose code holds another field's result (an IF that tests a merge field, and, until Docxodus #1899, a
+link whose address is a merge field) is one non-editable atom in the editor. The v2 pairs act beside one; their
+expectations hold whether the merge-built link is an atom or, as v3's `link-display-text` requires, a link whose
+display text is edited in place:
 
 | Pair | Gesture | Control |
 | --- | --- | --- |
@@ -32,6 +35,29 @@ shown. The `clipboard-html` action grants the page clipboard access, reads the c
 merged value anywhere in the HTML, attributes included. The ten v1 inputs, gestures and checks are
 unchanged.
 
+Version 3 adds seven pairs, each a declared `gesture`: its steps (a caret placed in the rendered text, real
+key presses and typing, or a copy) run in order, then the caret leaves the paragraph and the document is saved.
+
+| Pair | Issue | Gesture | Control |
+| --- | --- | --- | --- |
+| `picture-backspace` | #1906 | Backspace just after an inline picture | Backspace one character later |
+| `picture-typing` | #1907 | type just after an inline picture | type just before it |
+| `break-before-field` | #1898 | Shift+Enter just before a field that shows nothing and ends the paragraph | Shift+Enter inside the text before it |
+| `space-after-field` | #1898 | type ` up` after a field that ends the paragraph | the paragraph ends in a word |
+| `empty-field-typing` | #1898 | in the page view, type just after a page field with an empty result | type just before it |
+| `host-copy` | #1898 | select from the page's own heading into the paragraph and copy | the field's word is literal code |
+| `link-display-text` | #1899 | type inside a merge-built link's display text | the link's address is literal |
+
+Version 3 adds one saved-document fact, `sequence`: `shown`, with U+FFFC for each picture shown (a `w:drawing` or
+`w:pict` outside every field's code and outside runs with direct `w:vanish`), and each outermost complex or simple
+field outside deletions bracketed by U+27E6 where it begins and U+27E7 where it ends. Text typed beside a picture or
+a field that adds no text saves the same `text` on either side of it; only the sequence tells them apart. `host-copy`
+starts its selection outside the editor, so the browser, not the editor, writes the clipboard; it requires no hidden
+merged value anywhere in the clipboard's `text/html`, attributes included. The host page takes `?paginated=1` for
+the page view. The eighteen v1 and v2 inputs, gestures and checks are unchanged. Shift+Enter just before a field atom
+whose new line still shows something (its text, or text after it) also saves two breaks, measured on Docxodus
+`85c0209c`; that is Docxodus #1914, not pinned here.
+
 The lookup case calls the public `revisionAt` on a detached copy of the actual rendered mark,
 then accepts that entry through the public API. The saved OOXML must have accepted the real
 insertion while preserving the unrelated empty markers. This deliberately tests the API's
@@ -48,7 +74,7 @@ Every run binds exact clean renderer source, the production build receipt and ru
 hashes, the additional ribbon build command/bundle hash, browser version/executable hash,
 input manifest, action scripts, saved DOCX and labeled screenshot hashes. All declarations
 and input hashes are checked before and after the run. Unsupported browser/runtime actions
-remain unmeasured; the summary is complete only when all eighteen actions are observed and every
+remain unmeasured; the summary is complete only when all thirty-two actions are observed and every
 control passes. Individual failures remain visible. There is no weighted score.
 
 Provision .NET 10, the WASM workload, Node and Chromium as described in the main README.

@@ -398,11 +398,488 @@
         "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
       },
       "sha256": "e4476d3e7178856c0209e8ef2bcb0dc711e647590088e3ff19b8b1b93b6e7d17"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Lamp  post",
+        "tabs": 0,
+        "text": "Lamp  post"
+      },
+      "id": "picture-backspace",
+      "input": "fixtures/editor/picture-backspace.docx",
+      "issue": "JSv4/Docxodus#1906",
+      "pair": "picture-backspace",
+      "rights": {
+        "assets": "An 8 by 8 solid-colour PNG generated here; no imported document, font program or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "6663b4496b372fab1e33ffb91a5000861dfe2f82383af1be50ad1e280c259b5d",
+      "steps": [
+        [
+          "caret",
+          "after",
+          " post"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Lamp \ufffc post",
+        "tabs": 0,
+        "text": "Lamp  post"
+      },
+      "id": "picture-backspace-control",
+      "input": "fixtures/editor/picture-backspace-control.docx",
+      "issue": "JSv4/Docxodus#1906",
+      "pair": "picture-backspace",
+      "rights": {
+        "assets": "An 8 by 8 solid-colour PNG generated here; no imported document, font program or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "9239ea1a9217ea2b4047ed21c6c61b9b209c8aa9daffc9933d09e2ab4631e042",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "s post",
+          1
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Lamp \ufffcX post",
+        "tabs": 0,
+        "text": "Lamp X post"
+      },
+      "id": "picture-typing",
+      "input": "fixtures/editor/picture-typing.docx",
+      "issue": "JSv4/Docxodus#1907",
+      "pair": "picture-typing",
+      "rights": {
+        "assets": "An 8 by 8 solid-colour PNG generated here; no imported document, font program or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "6663b4496b372fab1e33ffb91a5000861dfe2f82383af1be50ad1e280c259b5d",
+      "steps": [
+        [
+          "caret",
+          "after",
+          " post"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Lamp X\ufffc post",
+        "tabs": 0,
+        "text": "Lamp X post"
+      },
+      "id": "picture-typing-control",
+      "input": "fixtures/editor/picture-typing-control.docx",
+      "issue": "JSv4/Docxodus#1907",
+      "pair": "picture-typing",
+      "rights": {
+        "assets": "An 8 by 8 solid-colour PNG generated here; no imported document, font program or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "6663b4496b372fab1e33ffb91a5000861dfe2f82383af1be50ad1e280c259b5d",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Lamp "
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Pennant \nblue"
+      },
+      "id": "break-before-field",
+      "input": "fixtures/editor/break-before-field.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "break-before-field",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "f0528a15610fe83ae406ca1abc90ddc7f27381be3118465e1ca33f5c295efcbe",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Pennant "
+        ],
+        [
+          "press",
+          "Shift+Enter"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Pen\nnant blue"
+      },
+      "id": "break-before-field-control",
+      "input": "fixtures/editor/break-before-field-control.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "break-before-field",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "f0528a15610fe83ae406ca1abc90ddc7f27381be3118465e1ca33f5c295efcbe",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "Pennant ",
+          3
+        ],
+        [
+          "press",
+          "Shift+Enter"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Flag \u27e6flag\u27e7 up",
+        "shown": "Flag flag up",
+        "tabs": 0,
+        "text": "Flag blueflag up"
+      },
+      "id": "space-after-field",
+      "input": "fixtures/editor/space-after-field.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "space-after-field",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "ca4941e2335d47c0eb35a51d890d1ea18b9b2e17f1557ae46002a537f2b2dc9a",
+      "steps": [
+        [
+          "caret",
+          "end"
+        ],
+        [
+          "type",
+          " up"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "fields": 0,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Flag flag up",
+        "shown": "Flag flag up",
+        "tabs": 0,
+        "text": "Flag flag up"
+      },
+      "id": "space-after-field-control",
+      "input": "fixtures/editor/space-after-field-control.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "space-after-field",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "b19c49f35ea554f2ec48ec95aa5f883575992240d56dee4eb09358cd5f231333",
+      "steps": [
+        [
+          "caret",
+          "end"
+        ],
+        [
+          "type",
+          " up"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "fields": 1,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Page \u27e6\u27e7X",
+        "tabs": 0,
+        "text": "Page X"
+      },
+      "id": "empty-field-typing",
+      "input": "fixtures/editor/empty-field-typing.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "empty-field-typing",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "24c0338f293249c8edd529a18af5f5c736568adbc4d85538ceb35a1b64f763db",
+      "steps": [
+        [
+          "caret",
+          "end"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "view": "page"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "fields": 1,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "sequence": "Page X\u27e6\u27e7",
+        "tabs": 0,
+        "text": "Page X"
+      },
+      "id": "empty-field-typing-control",
+      "input": "fixtures/editor/empty-field-typing-control.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "empty-field-typing",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "24c0338f293249c8edd529a18af5f5c736568adbc4d85538ceb35a1b64f763db",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Page "
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "view": "page"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "hidden": "Kestrel",
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Vessel moored at dusk",
+        "tabs": 0,
+        "text": "Vessel Kestrelmoored at dusk"
+      },
+      "id": "host-copy",
+      "input": "fixtures/editor/host-copy.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "host-copy",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "c96e493fb1a51eb494167b0108caffa67df21ee3c4ac18ee7aeb404a166a5456",
+      "steps": [
+        [
+          "copy-from-label"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "hidden": "Kestrel",
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Vessel moored at dusk",
+        "tabs": 0,
+        "text": "Vessel moored at dusk"
+      },
+      "id": "host-copy-control",
+      "input": "fixtures/editor/host-copy-control.docx",
+      "issue": "JSv4/Docxodus#1898",
+      "pair": "host-copy",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "e4476d3e7178856c0209e8ef2bcb0dc711e647590088e3ff19b8b1b93b6e7d17",
+      "steps": [
+        [
+          "copy-from-label"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "code": " HYPERLINK \" MERGEFIELD Chart \" ",
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the tides table tonight",
+        "tabs": 0,
+        "text": "Check the https://example.com/tidestides table tonight"
+      },
+      "id": "link-display-text",
+      "input": "fixtures/editor/link-display-text.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "link-display-text",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "360644aece98782f18734192f099f730aea876f8136645aaf49aef8d47151eab",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "tide table",
+          4
+        ],
+        [
+          "type",
+          "s"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "code": " HYPERLINK \"https://example.com/tides\" ",
+        "fields": 1,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the tides table tonight",
+        "tabs": 0,
+        "text": "Check the tides table tonight"
+      },
+      "id": "link-display-text-control",
+      "input": "fixtures/editor/link-display-text-control.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "link-display-text",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "8b1639544fb4d3cd3e13699e1a9441ac010656f891e3a04dcc10b5fd86a99402",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "tide table",
+          4
+        ],
+        [
+          "type",
+          "s"
+        ]
+      ],
+      "view": "flow"
     }
   ],
-  "generatorSha256": "676dc5c730da414ecf9fcec71c7a3899052f27ed499e78acad732f4afbe5f074",
+  "generatorSha256": "0cf5ec3336c3ca5a4c0f7ced15f1fcd5e7870ddd16bb735bb8df5bfb1c25fe50",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v2",
-  "version": 2
+  "suite": "editor-ui-v3",
+  "version": 3
 }

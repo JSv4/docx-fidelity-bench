@@ -40,7 +40,7 @@ try {
     const record = { id: item.id, action: item.action, inputSha256: item.sha256, status: 'unmeasured', pageErrors: [] };
     page.on('pageerror', error => record.pageErrors.push(String(error)));
     try {
-      await page.goto(url + (item.action === 'copy-classes' ? '/?classes=1' : '/'));
+      await page.goto(url + (item.action === 'copy-classes' ? '/?classes=1' : item.view === 'page' ? '/?paginated=1' : '/'));
       await page.waitForFunction(() => !!window.editorDiagnostic, { timeout: 60000 });
       const bytes = await readFile(resolve(root, item.input));
       await page.evaluate(({ bytes, name, commit }) => {
@@ -92,6 +92,46 @@ try {
           await page.keyboard.press('Delete');
         }
         await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'gesture') {
+        // v3: the declared steps, in order; then the caret leaves the paragraph.
+        for (const [kind, ...args] of item.steps) {
+          if (kind === 'caret') {
+            await page.evaluate(([side, text, offset]) => {
+              const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+              p.focus();
+              const selection = window.getSelection();
+              if (side === 'end') { selection.selectAllChildren(p); selection.collapseToEnd(); return; }
+              const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const value = node.textContent;
+                if (side === 'before' && value.endsWith(text)) { selection.collapse(node, value.length); return; }
+                if (side === 'after' && value.startsWith(text)) { selection.collapse(node, 0); return; }
+                if (side === 'in' && value.includes(text)) { selection.collapse(node, value.indexOf(text) + offset); return; }
+              }
+              throw new Error('Fixture text for the caret was not rendered');
+            }, args);
+          } else if (kind === 'press') await page.keyboard.press(args[0]);
+          else if (kind === 'type') await page.keyboard.type(args[0]);
+          else if (kind === 'copy-from-label') {
+            // A selection that starts in the host page's own heading: the browser, not the editor, writes the copy.
+            await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url });
+            await page.evaluate(() => {
+              const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+              const range = document.createRange();
+              range.setStart(document.getElementById('label').firstChild, 0);
+              range.setEnd(p, p.childNodes.length);
+              window.getSelection().removeAllRanges();
+              window.getSelection().addRange(range);
+            });
+            await page.keyboard.press('Control+c');
+            Object.assign(record, await page.evaluate(async () => {
+              const [entry] = await navigator.clipboard.read();
+              const html = entry && entry.types.includes('text/html') ? await (await entry.getType('text/html')).text() : null;
+              return { clipboardHtml: html, clipboardPlain: await navigator.clipboard.readText() };
+            }));
+          } else throw new Error('Unknown gesture step: ' + kind);
+        }
+        await page.evaluate(() => document.activeElement?.blur());
       } else if (item.action === 'tab-after-typing') {
         // Type at the paragraph's end, step back one character and press Tab before the caret leaves the paragraph.
         await page.evaluate(() => {

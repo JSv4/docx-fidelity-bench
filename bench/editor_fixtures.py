@@ -2,7 +2,7 @@
 from pathlib import Path
 import tempfile
 from .common import ROOT, digest, read_json, write_json
-from .fixtures import W, FONT, package, para, run
+from .fixtures import W, FONT, package, para, png, run
 
 STAMP = 'w:author="Cedar" w:date="2026-01-01T00:00:00Z"'
 EMPTY = (f'<w:moveFromRangeStart w:id="8" w:name="CedarLeftover" {STAMP}/><w:moveFromRangeEnd w:id="8"/>'
@@ -60,6 +60,78 @@ ATOM_CASES = [
     ('clipboard-html', True, run('Vessel ') + LITERAL_IF + run(' at dusk'), {},
      {'text': 'Vessel moored at dusk', 'shown': 'Vessel moored at dusk', 'copied': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
 ]
+# Version 3: editor defects found beside Docxodus #1894 (#1906, #1907, #1898 and #1899). Lamp, flag and harbour text,
+# field instructions and an 8 by 8 solid-colour PNG are authored here.
+LAMP_PNG = png(8, 8, lambda x, y: (0xd0, 0x80, 0x20))
+# The shared package's content types already give png its Default.
+PICTURE_PARTS = {'relations_extra': [('rLamp', 'image', 'media/lamp.png')], 'extra_parts': {'word/media/lamp.png': LAMP_PNG}}
+PICTURE = ('<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="228600" cy="228600"/>'
+           '<wp:docPr id="1" name="Lamp" descr="Harbour lamp"/><a:graphic>'
+           '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr>'
+           '<pic:cNvPr id="1" name="lamp.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rLamp"/>'
+           '<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/>'
+           '<a:ext cx="228600" cy="228600"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+           '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
+PAGE_EMPTY = _field(_code(' PAGE '), '')
+LITERAL_LINK = _field(_code(f' HYPERLINK "{CHART_URL}" '), run('tide table'))
+# Each v3 case is a gesture: its steps run in order, then the caret leaves the paragraph and the document is saved.
+#   ['caret', 'before', text]   collapse at the end of the text node that ends with `text`
+#   ['caret', 'after', text]    collapse at the start of the text node that starts with `text`
+#   ['caret', 'in', text, n]    collapse n characters into `text`, in the text node that holds it
+#   ['caret', 'end']            collapse at the end of the paragraph
+#   ['press', key], ['type', text]   real keyboard input
+#   ['copy-from-label']         select from the page's own heading to the end of the paragraph and press Ctrl+C,
+#                               recording the clipboard's own text/plain and text/html
+GESTURE_CASES = [
+    # #1906: Backspace just after an inline picture removes it from the saved document; the control's Backspace
+    # comes one character later and takes only that character.
+    ('picture-backspace', False, 'JSv4/Docxodus#1906', run('Lamp ') + PICTURE + run(' post'), 'flow',
+     [['caret', 'after', ' post'], ['press', 'Backspace']], {'text': 'Lamp  post', 'sequence': 'Lamp  post'}),
+    ('picture-backspace', True, 'JSv4/Docxodus#1906', run('Lamp ') + PICTURE + run('s post'), 'flow',
+     [['caret', 'in', 's post', 1], ['press', 'Backspace']], {'text': 'Lamp  post', 'sequence': 'Lamp ￼ post'}),
+    # #1907: text typed just after an inline picture is saved after it; the control types just before it.
+    ('picture-typing', False, 'JSv4/Docxodus#1907', run('Lamp ') + PICTURE + run(' post'), 'flow',
+     [['caret', 'after', ' post'], ['type', 'X']], {'text': 'Lamp X post', 'sequence': 'Lamp ￼X post'}),
+    ('picture-typing', True, 'JSv4/Docxodus#1907', run('Lamp ') + PICTURE + run(' post'), 'flow',
+     [['caret', 'before', 'Lamp '], ['type', 'X']], {'text': 'Lamp X post', 'sequence': 'Lamp X￼ post'}),
+    # #1898: Shift+Enter just before a field that ends the paragraph and shows nothing is one line break; the
+    # control's break comes inside the text, so the new line shows a word. (Shift+Enter just before a field atom that
+    # shows text, or that has text after it, is Docxodus #1914, not pinned here.)
+    ('break-before-field', False, 'JSv4/Docxodus#1898', run('Pennant ') + QUIET_IF, 'flow',
+     [['caret', 'before', 'Pennant '], ['press', 'Shift+Enter']], {'text': 'Pennant \nblue', 'fields': 2}),
+    ('break-before-field', True, 'JSv4/Docxodus#1898', run('Pennant ') + QUIET_IF, 'flow',
+     [['caret', 'in', 'Pennant ', 3], ['press', 'Shift+Enter']], {'text': 'Pen\nnant blue', 'fields': 2}),
+    # #1898: a space typed after a field at the end of a paragraph, with more text after it, is saved as a space, not
+    # U+00A0; the control's paragraph ends in a word instead of a field.
+    ('space-after-field', False, 'JSv4/Docxodus#1898', run('Flag ') + SHOWN_IF, 'flow',
+     [['caret', 'end'], ['type', ' up']], {'text': 'Flag blueflag up', 'shown': 'Flag flag up', 'sequence': 'Flag ⟦flag⟧ up',
+                                             'fields': 2}),
+    ('space-after-field', True, 'JSv4/Docxodus#1898', run('Flag flag'), 'flow',
+     [['caret', 'end'], ['type', ' up']], {'text': 'Flag flag up', 'shown': 'Flag flag up', 'sequence': 'Flag flag up',
+                                             'fields': 0}),
+    # #1898: in the page view, text typed just after a page field with an empty result is saved after it; the
+    # control types just before it.
+    ('empty-field-typing', False, 'JSv4/Docxodus#1898', run('Page ') + PAGE_EMPTY, 'page',
+     [['caret', 'end'], ['type', 'X']], {'text': 'Page X', 'sequence': 'Page ⟦⟧X', 'fields': 1}),
+    ('empty-field-typing', True, 'JSv4/Docxodus#1898', run('Page ') + PAGE_EMPTY, 'page',
+     [['caret', 'before', 'Page '], ['type', 'X']], {'text': 'Page X', 'sequence': 'Page X⟦⟧', 'fields': 1}),
+    # #1898: a copy the browser makes itself, of a selection from the page's heading into the paragraph, carries no
+    # field's hidden text in its HTML; the control's field holds the word as literal code, which is never text.
+    ('host-copy', False, 'JSv4/Docxodus#1898', run('Vessel ') + BERTH_IF + run(' at dusk'), 'flow', [['copy-from-label']],
+     {'text': 'Vessel Kestrelmoored at dusk', 'shown': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
+    ('host-copy', True, 'JSv4/Docxodus#1898', run('Vessel ') + LITERAL_IF + run(' at dusk'), 'flow', [['copy-from-label']],
+     {'text': 'Vessel moored at dusk', 'shown': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
+    # #1899: text typed inside a merge-built link's display text goes into it, the merged address kept in the code;
+    # the control's link has a literal address.
+    ('link-display-text', False, 'JSv4/Docxodus#1899', run('Check the ') + TIDE_LINK + run(' tonight'), 'flow',
+     [['caret', 'in', 'tide table', 4], ['type', 's']],
+     {'text': 'Check the ' + CHART_URL + 'tides table tonight', 'shown': 'Check the tides table tonight',
+      'fields': 2, 'code': CODE['link']}),
+    ('link-display-text', True, 'JSv4/Docxodus#1899', run('Check the ') + LITERAL_LINK + run(' tonight'), 'flow',
+     [['caret', 'in', 'tide table', 4], ['type', 's']],
+     {'text': 'Check the tides table tonight', 'shown': 'Check the tides table tonight',
+      'fields': 1, 'code': f' HYPERLINK "{CHART_URL}" '}),
+]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -106,7 +178,20 @@ def generate(root=ROOT):
                       'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
                                  'origin': 'Original literal OOXML, field instructions and harbour text authored for this diagnostic',
                                  'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v2', 'version': 2,
+    for action, control, issue, content, view, steps, facts in GESTURE_CASES:
+        cid = action + ('-control' if control else '')
+        path = folder / (cid + '.docx')
+        picture = PICTURE in content
+        package(path, para(runs=content), styles_xml=STYLES, **(PICTURE_PARTS if picture else {}))
+        cases.append({'id': cid, 'input': path.relative_to(root).as_posix(), 'sha256': digest(path),
+                      'action': 'gesture', 'pair': action, 'control': control, 'view': view, 'steps': steps,
+                      'expected': {'tabs': 0, 'insertions': 0, 'rangeMarkers': 0, **facts}, 'issue': issue,
+                      'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
+                                 'origin': 'Original literal OOXML, field instructions and harbour text authored for this diagnostic',
+                                 'assets': ('An 8 by 8 solid-colour PNG generated here; no imported document, font program or '
+                                            'external resource') if picture else
+                                           'No imported document, font program, image, or external resource'}})
+    registry = {'schema': 1, 'suite': 'editor-ui-v3', 'version': 3,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -116,14 +201,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v2' or registry.get('version') != 2:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v3' or registry.get('version') != 3:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 18 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all nine reproducer/control pairs')
+    if len(ids) != 32 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all sixteen reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

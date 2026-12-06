@@ -63,15 +63,20 @@ def package_facts(path):
 
 
 def field_facts(document):
-    """What a reader sees, and the fields that remain: v2 facts for the field-atom cases.
+    """What a reader sees, and the fields and pictures that remain: v2 and v3 facts.
 
     `shown` is the text a reader sees: each run's own `w:t`, `w:tab`, `w:br` and `w:cr` children, outside deletions
     (`w:del`, `w:moveFrom`), outside runs whose direct properties set `w:vanish`, and outside every complex field's
     code (between its begin and separate characters, at any depth), so a nested field's result in another field's code
     is hidden, as is an empty field's code. Paragraph and run properties are never text, so a tab stop is not a tab.
     Hidden text set by a style is not resolved. `fields` counts the complex fields (begin characters) and simple
-    fields outside deletions; `code` joins every field instruction outside deletions in document order."""
-    shown, code, stack, fields = [], [], [], [0]
+    fields outside deletions; `code` joins every field instruction outside deletions in document order.
+
+    v3 adds `sequence`: `shown`, with U+FFFC for each picture shown (a `w:drawing` or `w:pict` outside every field's
+    code and outside runs with direct `w:vanish`), and each outermost complex or simple field outside deletions
+    bracketed by U+27E6 where it begins and U+27E7 where it ends, so the order of text, pictures and fields shows
+    even for a field or picture that adds no text."""
+    shown, sequence, code, stack, fields = [], [], [], [], [0]
 
     def hidden(run):
         vanish = run.find(W + 'rPr/' + W + 'vanish')
@@ -84,6 +89,14 @@ def field_facts(document):
         if tag == 'fldSimple':
             fields[0] += 1
             code.append(node.get(W + 'instr') or '')
+            if not stack:
+                sequence.append('\u27e6')
+                stack.append('simple')
+                for child in node:
+                    walk(child)
+                stack.pop()
+                sequence.append('\u27e7')
+                return
         if tag == 'r':
             invisible = hidden(node)
             for child in node:
@@ -92,26 +105,34 @@ def field_facts(document):
                     state = child.get(W + 'fldCharType')
                     if state == 'begin':
                         fields[0] += 1
+                        if not stack:
+                            sequence.append('\u27e6')
                         stack.append('code')
-                    elif state == 'separate' and stack:
+                    elif state == 'separate' and stack and stack[-1] != 'simple':
                         stack[-1] = 'result'
-                    elif state == 'end' and stack:
+                    elif state == 'end' and stack and stack[-1] != 'simple':
                         stack.pop()
+                        if not stack:
+                            sequence.append('\u27e7')
                 elif kind == 'instrText':
                     code.append(child.text or '')
                 elif kind in {'t', 'tab', 'br', 'cr'} and 'code' not in stack and not invisible:
-                    shown.append((child.text or '') if kind == 't' else '\t' if kind == 'tab' else '\n')
+                    text = (child.text or '') if kind == 't' else '\t' if kind == 'tab' else '\n'
+                    shown.append(text)
+                    sequence.append(text)
+                elif kind in {'drawing', 'pict'} and 'code' not in stack and not invisible:
+                    sequence.append('\ufffc')
             return
         for child in node:
             walk(child)
     walk(document)
-    return {'shown': ''.join(shown), 'fields': fields[0], 'code': ''.join(code)}
+    return {'shown': ''.join(shown), 'sequence': ''.join(sequence), 'fields': fields[0], 'code': ''.join(code)}
 
 
 def checks(case, observation, facts, schema_findings):
     expected = case['expected']
     out = [{'name': key, 'passed': facts[key] == expected[key], 'actual': facts[key], 'expected': expected[key]}
-           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'fields', 'code') if key in expected]
+           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'sequence', 'fields', 'code') if key in expected]
     out.append({'name': 'schema', 'passed': not schema_findings, 'findings': schema_findings})
     if case['action'] == 'review-count':
         out.append({'name': 'ribbon-badge', 'passed': observation.get('badge') == expected['badge'],
@@ -123,10 +144,11 @@ def checks(case, observation, facts, schema_findings):
                     'actual': observation.get('richText'), 'expected': expected['text']})
     if case['action'] == 'copy-classes':
         out.append({'name': 'native-rich-paste', 'passed': observation.get('richFormatted') is True})
-    if case['action'] == 'clipboard-html':
-        html = observation.get('clipboardHtml')
+    if 'copied' in expected:
         out.append({'name': 'clipboard-plain', 'passed': observation.get('clipboardPlain') == expected['copied'],
                     'actual': observation.get('clipboardPlain'), 'expected': expected['copied']})
+    if 'hidden' in expected:
+        html = observation.get('clipboardHtml')
         out.append({'name': 'clipboard-html-hidden-text', 'passed': isinstance(html, str) and bool(html)
                     and expected['hidden'] not in html, 'hidden': expected['hidden'], 'html': html})
     out.append({'name': 'browser-errors', 'passed': observation.get('pageErrors') == []})

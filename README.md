@@ -1,3 +1,27 @@
+`redline-v60` adds two comparison cases, and `editor-ui-v3` fourteen browser cases, for five Docxodus issues. Each
+reproducer has a control that differs from it only in the defect's trigger:
+- **Byte-identical inputs that carry pending changes** ([#1894](https://github.com/JSv4/Docxodus/issues/1894), fix
+  JSv4/Docxodus#1908): `redline-identity-pending` compares a package with itself; another author's insertion and
+  deletion in the body and insertion in the header must be resolved as accepted, leaving no revision. The control's
+  right input changes one unrelated word.
+- **A picture removed with Backspace** ([#1906](https://github.com/JSv4/Docxodus/issues/1906), fix
+  JSv4/Docxodus#1910) and **text typed just after a picture** ([#1907](https://github.com/JSv4/Docxodus/issues/1907),
+  fix JSv4/Docxodus#1913): `picture-backspace` and `picture-typing` act just after an inline picture; the controls one
+  character later, or just before it.
+- **Editor field follow-ups** ([#1898](https://github.com/JSv4/Docxodus/issues/1898), fix JSv4/Docxodus#1913):
+  Shift+Enter before a field that shows nothing and ends the paragraph (`break-before-field`), a space typed after a
+  field (`space-after-field`), text typed after a page field with an empty result (`empty-field-typing`, page view),
+  and a copy that starts in the host page (`host-copy`).
+- **A merge-built link's display text** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
+  JSv4/Docxodus#1915): `link-display-text` types inside the display text of `{ HYPERLINK "{ MERGEFIELD Chart }" }`;
+  the control's address is literal. `editor-ui-v3` adds a `sequence` fact that places pictures and fields within the
+  saved text.
+
+Baseline Docxodus `85c0209c` fails all eight reproducers and passes all eight controls. The #1894 cases were measured
+on `c50c6938`, the head of #1908, and the editor cases on `f85a6133`, the head of the stacked #1910→#1913→#1915; every
+case passes. The fixes were unmerged when measured; re-measure if a head moves. See
+[the measured outcomes and labelled screenshots](docs/results/identity-pictures-and-links/README.md).
+
 `redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
 defects. Each reproducer has a control; every control differs from its reproducer only in the defect's trigger,
 except as noted for `-pair-removed-edit`:
@@ -534,7 +558,7 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
-reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, above).
+reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs and `editor-ui-v3` fourteen picture, field and link inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.
