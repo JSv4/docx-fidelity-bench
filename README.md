@@ -18,8 +18,8 @@ reproducer has a control that differs from it only in the defect's trigger:
   saved text.
 
 Baseline Docxodus `85c0209c` fails all eight reproducers and passes all eight controls. The #1894 cases were measured
-on `c50c6938`, the head of #1908 (since merged), and the editor cases on `4a34d596`, the head of the stacked
-#1910→#1913→#1915 (#1910 since merged); every case passes. Re-measure if a head moves. See
+on `c50c6938`, the head of #1908 (since merged), and the editor cases on `74262f7b`, the head of #1915, which
+holds #1910 and #1913 (both since merged); every case passes. Re-measure if a head moves. See
 [the measured outcomes and labelled screenshots](docs/results/identity-pictures-and-links/README.md).
 
 `redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
