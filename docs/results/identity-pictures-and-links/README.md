@@ -11,7 +11,7 @@ address is a merge field could not have its display text edited in place.
 
 The fixes are pull requests: JSv4/Docxodus#1908 (#1894), and the stacked editor fixes JSv4/Docxodus#1910 (#1906),
 #1913 (#1898 and #1907) and #1915 (#1899), each on the one before. The #1894 cases were measured at `c50c6938`, the
-head of #1908, before it merged as `b06f1855`. The editor cases were measured at `9262aec9`, the head of #1915, which
+head of #1908, before it merged as `b06f1855`. The editor cases were measured at `b70e6b12`, the head of #1915, which
 holds `main` through `4fbc15b9`, the merge of #1913, and so #1910 too, and #1922, a follow-up to #1913 that #1915 is
 stacked on; neither was merged when measured. Re-measure
 if a head moves.
@@ -31,7 +31,7 @@ changes one unrelated word, already resolves the inputs first and passes on both
 
 ## Editor diagnostic (`editor-ui-v3`)
 
-| Case | Issue | Baseline `85c0209c` | Fix stack `9262aec9` |
+| Case | Issue | Baseline `85c0209c` | Fix stack `b70e6b12` |
 | --- | --- | --- | --- |
 | `picture-backspace` | #1906 | `sequence`: `Lamp ￼ post` (the picture is still saved) | pass |
 | `picture-backspace-control` | #1906 | pass | pass |
@@ -59,7 +59,7 @@ atom whose new line still shows something saves two breaks on the baseline; that
 
 Every build is a clean checkout at a full commit: `85c0209cdf1d5bbd2d9081dec608b0581ac3dc56` (baseline, `main` when the
 fixes were written), `c50c69380bf9cd20e29fe28443ad762d06a789cd` (the head of #1908, for the #1894 cases) and
-`9262aec9241248224800706a13f15e8820f54220` (the head of #1915, for the editor diagnostic), built with
+`b70e6b1270538b63873bccd2f2f2615459539b5d` (the head of #1915, for the editor diagnostic), built with
 `bench redline build-docxodus` and, for the editor, `bench build-docxodus`. The fix stack's head also holds Docxodus
 #1908 and #1909, merged to `main` after the baseline, which change comparison only, and #1893, which changes undo and
 redo: they commit the paragraph's pending typing first, repaint a table cell or note, and keep the caret and ribbon on
