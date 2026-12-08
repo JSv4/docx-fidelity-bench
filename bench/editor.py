@@ -42,24 +42,41 @@ def verify_source(source, commit):
 def package_facts(path):
     with ZipFile(path) as archive:
         document = ET.fromstring(archive.read('word/document.xml'))
-    text = []
-    def walk(node):
+        footnotes = (ET.fromstring(archive.read('word/footnotes.xml'))
+                     if 'word/footnotes.xml' in archive.namelist() else None)
+    text, notes = [], [0]
+    def walk(node, out):
         if node.tag in {W + 'del', W + 'moveFrom'}:
             return
-        if node.tag == W + 't':
-            text.append(node.text or '')
+        if node.tag in {W + 'footnoteReference', W + 'endnoteReference'}:
+            notes[0] += 1
+        elif node.tag == W + 't':
+            out.append(node.text or '')
         elif node.tag == W + 'tab':
-            text.append('\t')
+            out.append('\t')
         elif node.tag in {W + 'br', W + 'cr'}:
-            text.append('\n')
+            out.append('\n')
         else:
             for child in node:
-                walk(child)
-    walk(document)
+                walk(child, out)
+    walk(document, text)
+    # The footnotes a reader sees: their separators left out (a note with no type is a normal one).
+    note_paragraphs = [] if footnotes is None else [
+        paragraph for note in footnotes.findall(W + 'footnote') if note.get(W + 'type', 'normal') == 'normal'
+        for paragraph in note.findall(W + 'p')]
+    def shown(paragraph):
+        out = []
+        walk(paragraph, out)
+        return ''.join(out)
     markers = {'moveFromRangeStart', 'moveFromRangeEnd', 'customXmlInsRangeStart', 'customXmlInsRangeEnd'}
     return {'text': ''.join(text), 'tabs': len(document.findall('.//' + W + 'tab')),
             'insertions': len(document.findall('.//' + W + 'ins')),
-            'rangeMarkers': sum(node.tag.removeprefix(W) in markers for node in document.iter()), **field_facts(document)}
+            'rangeMarkers': sum(node.tag.removeprefix(W) in markers for node in document.iter()),
+            # v3: note citations outside deletions, and the paragraphs directly in the body.
+            'notes': notes[0], 'paragraphs': len(document.findall(W + 'body/' + W + 'p')),
+            # v3: the footnotes' paragraphs, and their text, a line each.
+            'noteParagraphs': len(note_paragraphs), 'noteText': '\n'.join(shown(paragraph) for paragraph in note_paragraphs),
+            **field_facts(document)}
 
 
 def field_facts(document):
@@ -132,7 +149,9 @@ def field_facts(document):
 def checks(case, observation, facts, schema_findings):
     expected = case['expected']
     out = [{'name': key, 'passed': facts[key] == expected[key], 'actual': facts[key], 'expected': expected[key]}
-           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'sequence', 'fields', 'code') if key in expected]
+           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'shown',
+                       'sequence', 'fields', 'code')
+           if key in expected]
     out.append({'name': 'schema', 'passed': not schema_findings, 'findings': schema_findings})
     if case['action'] == 'review-count':
         out.append({'name': 'ribbon-badge', 'passed': observation.get('badge') == expected['badge'],

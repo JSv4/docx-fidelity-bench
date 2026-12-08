@@ -97,10 +97,22 @@ try {
         for (const [kind, ...args] of item.steps) {
           if (kind === 'caret') {
             await page.evaluate(([side, text, offset]) => {
-              const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
+              // 'note-end': the first paragraph of the page view's note areas, not the body's.
+              const surface = window.editorDiagnostic.ribbon.surface;
+              const p = surface.querySelector((side === 'note-end' ? '.page-footnotes ' : '') + '[data-anchor][contenteditable="true"]');
+              if (!p) throw new Error('Fixture paragraph for the caret was not rendered');
+              if (side === 'note-end') {
+                // The layout the case declares (`text`): 'split', the paragraph continued in a later page's note area,
+                // where the page view shows the rest of it as a copy without the paragraph's anchor, or 'whole'.
+                const areas = [...surface.querySelectorAll('.page-footnotes')];
+                const next = areas.slice(areas.findIndex(area => area.contains(p)) + 1)
+                  .map(area => area.querySelector(p.localName)).find(Boolean);
+                const split = !!next && !next.hasAttribute('data-anchor');
+                if (split !== (text === 'split')) throw new Error(`The note paragraph is ${split ? '' : 'not '}split across pages`);
+              }
               p.focus();
               const selection = window.getSelection();
-              if (side === 'end') { selection.selectAllChildren(p); selection.collapseToEnd(); return; }
+              if (side === 'end' || side === 'note-end') { selection.selectAllChildren(p); selection.collapseToEnd(); return; }
               const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
               for (let node = walker.nextNode(); node; node = walker.nextNode()) {
                 const value = node.textContent;

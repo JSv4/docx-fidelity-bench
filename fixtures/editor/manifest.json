@@ -1026,6 +1026,7 @@
       "expected": {
         "fields": 4,
         "insertions": 0,
+        "notes": 1,
         "rangeMarkers": 0,
         "shown": "Moor at the tide table tonight",
         "tabs": 0,
@@ -1041,7 +1042,7 @@
         "license": "MIT",
         "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
       },
-      "sha256": "074407791e949ebbb88b10e5b15b85ad28e24518ece7976f322b64f85957ef1c",
+      "sha256": "b0789309c5971ca086f1fd37dcaf32efc36c85dec1a3c3b6f6346f984d07c5a2",
       "steps": [
         [
           "caret",
@@ -1061,6 +1062,7 @@
       "expected": {
         "fields": 4,
         "insertions": 0,
+        "notes": 1,
         "rangeMarkers": 0,
         "shown": "Moor at the tide table tonight",
         "tabs": 0,
@@ -1076,7 +1078,7 @@
         "license": "MIT",
         "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
       },
-      "sha256": "8022dd409962a8f4798bc14ffbb66efe0b1055ec441d7f5162c8c5c8e850276f",
+      "sha256": "3bb5d853f3ed714fa541bd876c2882fc34c440dd0fddde8f359e61ce3016f743",
       "steps": [
         [
           "caret",
@@ -1089,9 +1091,285 @@
         ]
       ],
       "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 1,
+        "text": "Berth 4\thigh water 06:40"
+      },
+      "id": "delete-before-citation-tab",
+      "input": "fixtures/editor/delete-before-citation-tab.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-before-citation-tab",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "a1ed7246af21aaeaf519e4ebf69845deedd8e844b852c1fadc188f7698d96276",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Berth 4"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "notes": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Berth 4high water 06:40"
+      },
+      "id": "delete-before-citation-tab-control",
+      "input": "fixtures/editor/delete-before-citation-tab-control.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-before-citation-tab",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "0883118e95ffb4909484aecd45cb26de13615e1409e7b39c2453e4871c41ef6e",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Berth 4"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "notes": 1,
+        "paragraphs": 2,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Berth 4High water 06:40"
+      },
+      "id": "delete-before-citation-join",
+      "input": "fixtures/editor/delete-before-citation-join.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-before-citation-join",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "bddec2a702f7823734cc1b952b3f86444c9aff99a20d013fe63fcd8792852cfa",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Berth 4"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "notes": 0,
+        "paragraphs": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "delete-before-citation-join-control",
+      "input": "fixtures/editor/delete-before-citation-join-control.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-before-citation-join",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "e78384f5e93504fc8d82136e5368a4e2bc6121b127f6bf0c623e0334dd491d2e",
+      "steps": [
+        [
+          "caret",
+          "before",
+          "Berth 4"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Berth 4 high water 06:40"
+      },
+      "id": "backspace-over-deletion-to-citation",
+      "input": "fixtures/editor/backspace-over-deletion-to-citation.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "backspace-over-deletion-to-citation",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "bdd21b60cfcd4697c5ad466776ad18cafea5dc69ce85dba4df25a75fa7af90e5",
+      "steps": [
+        [
+          "caret",
+          "after",
+          " high water 06:40"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "notes": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Berth  high water 06:40"
+      },
+      "id": "backspace-over-deletion-to-citation-control",
+      "input": "fixtures/editor/backspace-over-deletion-to-citation-control.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "backspace-over-deletion-to-citation",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "1371011cfd9c6e4ab5377909c22490807dd3bf8babec70d7c5eddcb225700253",
+      "steps": [
+        [
+          "caret",
+          "after",
+          " high water 06:40"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "noteParagraphs": 2,
+        "noteText": " Mooring line 1 checked. Mooring line 2 checked. Mooring line 3 checked. Mooring line 4 checked. Mooring line 5 checked. Mooring line 6 checked. Mooring line 7 checked. Mooring line 8 checked. Mooring line 9 checked. Mooring line 10 checked. Mooring line 11 checked. Mooring line 12 checked. Mooring line 13 checked. Mooring line 14 checked. Mooring line 15 checked. Mooring line 16 checked. Mooring line 17 checked. Mooring line 18 checked. Mooring line 19 checked. Mooring line 20 checked. Mooring line 21 checked. Mooring line 22 checked. Mooring line 23 checked. Mooring line 24 checked. Mooring line 25 checked. Mooring line 26 checked. Mooring line 27 checked. Mooring line 28 checked. Mooring line 29 checked. Mooring line 30 checked. Mooring line 31 checked. Mooring line 32 checked. Mooring line 33 checked. Mooring line 34 checked. Mooring line 35 checked. Mooring line 36 checked. Mooring line 37 checked. Mooring line 38 checked. Mooring line 39 checked. Mooring line 40 checked. Mooring line 41 checked. Mooring line 42 checked. Mooring line 43 checked. Mooring line 44 checked. Mooring line 45 checked. Mooring line 46 checked. Mooring line 47 checked. Mooring line 48 checked. Mooring line 49 checked. Mooring line 50 checked. Mooring line 51 checked. Mooring line 52 checked. Mooring line 53 checked. Mooring line 54 checked. Mooring line 55 checked. Mooring line 56 checked. Mooring line 57 checked. Mooring line 58 checked. Mooring line 59 checked. Mooring line 60 checked. Mooring line 61 checked. Mooring line 62 checked. Mooring line 63 checked. Mooring line 64 checked. Mooring line 65 checked. Mooring line 66 checked. Mooring line 67 checked. Mooring line 68 checked. Mooring line 69 checked. Mooring line 70 checked. Mooring line 71 checked. Mooring line 72 checked. Mooring line 73 checked. Mooring line 74 checked. Mooring line 75 checked. Mooring line 76 checked. Mooring line 77 checked. Mooring line 78 checked. Mooring line 79 checked. Mooring line 80 checked. Mooring line 81 checked. Mooring line 82 checked. Mooring line 83 checked. Mooring line 84 checked. Mooring line 85 checked. Mooring line 86 checked. Mooring line 87 checked. Mooring line 88 checked. Mooring line 89 checked. Mooring line 90 checked. Mooring line 91 checked. Mooring line 92 checked. Mooring line 93 checked. Mooring line 94 checked. Mooring line 95 checked. Mooring line 96 checked. Mooring line 97 checked. Mooring line 98 checked. Mooring line 99 checked. Mooring line 100 checked. Mooring line 101 checked. Mooring line 102 checked. Mooring line 103 checked. Mooring line 104 checked. Mooring line 105 checked. Mooring line 106 checked. Mooring line 107 checked. Mooring line 108 checked. Mooring line 109 checked. Mooring line 110 checked. Mooring line 111 checked. Mooring line 112 checked. Mooring line 113 checked. Mooring line 114 checked. Mooring line 115 checked. Mooring line 116 checked. Mooring line 117 checked. Mooring line 118 checked. Mooring line 119 checked. Mooring line 120 checked. Mooring line 121 checked. Mooring line 122 checked. Mooring line 123 checked. Mooring line 124 checked. Mooring line 125 checked. Mooring line 126 checked. Mooring line 127 checked. Mooring line 128 checked. Mooring line 129 checked. Mooring line 130 checked. Mooring line 131 checked. Mooring line 132 checked. Mooring line 133 checked. Mooring line 134 checked. Mooring line 135 checked. Mooring line 136 checked. Mooring line 137 checked. Mooring line 138 checked. Mooring line 139 checked. Mooring line 140 checked. Mooring line 141 checked. Mooring line 142 checked. Mooring line 143 checked. Mooring line 144 checked. Mooring line 145 checked. Mooring line 146 checked. Mooring line 147 checked. Mooring line 148 checked. Mooring line 149 checked. Mooring line 150 checked. Mooring line 151 checked. Mooring line 152 checked. Mooring line 153 checked. Mooring line 154 checked. Mooring line 155 checked. Mooring line 156 checked. Mooring line 157 checked. Mooring line 158 checked. Mooring line 159 checked. Mooring line 160 checked. Mooring line 161 checked. Mooring line 162 checked. Mooring line 163 checked. Mooring line 164 checked. Mooring line 165 checked. Mooring line 166 checked. Mooring line 167 checked. Mooring line 168 checked. Mooring line 169 checked. Mooring line 170 checked. Mooring line 171 checked. Mooring line 172 checked. Mooring line 173 checked. Mooring line 174 checked. Mooring line 175 checked. Mooring line 176 checked. Mooring line 177 checked. Mooring line 178 checked. Mooring line 179 checked. Mooring line 180 checked. Mooring line 181 checked. Mooring line 182 checked. Mooring line 183 checked. Mooring line 184 checked. Mooring line 185 checked. Mooring line 186 checked. Mooring line 187 checked. Mooring line 188 checked. Mooring line 189 checked. Mooring line 190 checked. Mooring line 191 checked. Mooring line 192 checked. Mooring line 193 checked. Mooring line 194 checked. Mooring line 195 checked. Mooring line 196 checked. Mooring line 197 checked. Mooring line 198 checked. Mooring line 199 checked. Mooring line 200 checked. Mooring line 201 checked. Mooring line 202 checked. Mooring line 203 checked. Mooring line 204 checked. Mooring line 205 checked. Mooring line 206 checked. Mooring line 207 checked. Mooring line 208 checked. Mooring line 209 checked. Mooring line 210 checked. Mooring line 211 checked. Mooring line 212 checked. Mooring line 213 checked. Mooring line 214 checked. Mooring line 215 checked. Mooring line 216 checked. Mooring line 217 checked. Mooring line 218 checked. Mooring line 219 checked. Mooring line 220 checked. Mooring line 221 checked. Mooring line 222 checked. Mooring line 223 checked. Mooring line 224 checked. Mooring line 225 checked. Mooring line 226 checked. Mooring line 227 checked. Mooring line 228 checked. Mooring line 229 checked. Mooring line 230 checked. Mooring line 231 checked. Mooring line 232 checked. Mooring line 233 checked. Mooring line 234 checked. Mooring line 235 checked. Mooring line 236 checked. Mooring line 237 checked. Mooring line 238 checked. Mooring line 239 checked. Mooring line 240 checked. Mooring line 241 checked. Mooring line 242 checked. Mooring line 243 checked. Mooring line 244 checked. Mooring line 245 checked. Mooring line 246 checked. Mooring line 247 checked. Mooring line 248 checked. Mooring line 249 checked. Mooring line 250 checked. Mooring line 251 checked. Mooring line 252 checked. Mooring line 253 checked. Mooring line 254 checked. Mooring line 255 checked. Mooring line 256 checked. Mooring line 257 checked. Mooring line 258 checked. Mooring line 259 checked. Mooring line 260 checked. Mooring line 261 checked. Mooring line 262 checked. Mooring line 263 checked. Mooring line 264 checked. Mooring line 265 checked. Mooring line 266 checked. Mooring line 267 checked. Mooring line 268 checked. Mooring line 269 checked. Mooring line 270 checked. Mooring line 271 checked. Mooring line 272 checked. Mooring line 273 checked. Mooring line 274 checked. Mooring line 275 checked. Mooring line 276 checked. Mooring line 277 checked. Mooring line 278 checked. Mooring line 279 checked. Mooring line 280 checked. Mooring line 281 checked. Mooring line 282 checked. Mooring line 283 checked. Mooring line 284 checked. Mooring line 285 checked. Mooring line 286 checked. Mooring line 287 checked. Mooring line 288 checked. Mooring line 289 checked. Mooring line 290 checked. Mooring line 291 checked. Mooring line 292 checked. Mooring line 293 checked. Mooring line 294 checked. Mooring line 295 checked. Mooring line 296 checked. Mooring line 297 checked. Mooring line 298 checked. Mooring line 299 checked. Mooring line 300 checked.\nTides as posted.",
+        "notes": 1,
+        "paragraphs": 35,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "delete-end-of-split-note-part",
+      "input": "fixtures/editor/delete-end-of-split-note-part.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-end-of-split-note-part",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "7297d3548cfdfeb4e6da1f81390ce9ebef5b92ed992cff10770f57a05ce2394e",
+      "steps": [
+        [
+          "caret",
+          "note-end",
+          "split"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "page"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "noteParagraphs": 1,
+        "notes": 1,
+        "paragraphs": 35,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "delete-end-of-split-note-part-control",
+      "input": "fixtures/editor/delete-end-of-split-note-part-control.docx",
+      "issue": "JSv4/Docxodus#1923",
+      "pair": "delete-end-of-split-note-part",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "f22c79348d4f0a12be4debb0faf376da5b0ec44341b38615f63e0570031c6209",
+      "steps": [
+        [
+          "caret",
+          "note-end",
+          "whole"
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "view": "page"
     }
   ],
-  "generatorSha256": "fa4b82a9ead554b68b809e9ebfa47fef822f75cf49802914abe60ce66d31dfb6",
+  "generatorSha256": "743815bd0692e22db368f95228d976df17f6990512395ddcef8be56e193624d3",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
   "suite": "editor-ui-v3",

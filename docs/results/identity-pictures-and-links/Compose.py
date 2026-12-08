@@ -1,4 +1,5 @@
-"""Compose labelled screenshot sheets and evidence.json for the #1894, #1906, #1907, #1898 and #1899 cases from focused runs.
+"""Compose labelled screenshot sheets and evidence.json for the #1894, #1906, #1907, #1898 and #1899 cases, and those found in
+review of #1923, from focused runs.
 
 Usage: Compose.py AUTHORED BASELINE FIXED EDITOR_BASELINE EDITOR_MAIN EDITOR_FOLLOW_UP
 The first three are `bench redline run --case ...` outputs: the authored calibration, the baseline and the #1894 fix's
@@ -24,7 +25,10 @@ authored_run, baseline_run, fixed_run, editor_baseline, editor_main, editor_foll
 ISSUE = 'JSv4/Docxodus#1894'
 EDITOR_PAIRS = ('picture-backspace', 'picture-typing', 'break-before-field', 'space-after-field', 'empty-field-typing',
                 'host-copy', 'link-display-text')
-FOLLOW_UP_PAIRS = ('script-link-display-text', 'backspace-beside-citation')
+FOLLOW_UP_PAIRS = ('script-link-display-text', 'backspace-beside-citation', 'delete-before-citation-tab',
+                   'delete-before-citation-join', 'backspace-over-deletion-to-citation', 'delete-end-of-split-note-part')
+# The baseline predates the editable merge-built link (#1899): of every control, it fails only these.
+BASELINE_FAILING_CONTROLS = {'script-link-display-text-control', 'backspace-beside-citation-control'}
 EDITOR_CASES = [p + s for p in EDITOR_PAIRS + FOLLOW_UP_PAIRS for s in ('', '-control')]
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14)
 mono = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', 13)
@@ -143,31 +147,61 @@ evidence['editor'].update(suite=registry['suite'], builds={label: r[0]['commit']
                           browser=editor_reports['Follow-up'][1]['browser'])
 assert len({r[1]['browser'] for r in editor_reports.values()}) == 1
 for label, (result, observations, build) in editor_reports.items():
-    # Every case is observed on each build. The baseline predates the editable merge-built link (#1899), so it fails the
-    # follow-up pairs' controls too; those pairs are shown on main and the follow-up head, where every control passes.
+    # Every case is observed on each build, and every control passes on main and the follow-up head. The baseline
+    # predates the editable merge-built link (#1899), so it fails the controls named above and no other; the follow-up
+    # pairs are shown on main and the follow-up head.
     assert result['suite'] == registry['suite'] and result['summary']['observed'] == result['summary']['required']
+    failing_controls = {c['id'] for c in result['cases'] if c['control'] and not c['passed']}
+    assert failing_controls == (BASELINE_FAILING_CONTROLS if label == 'Baseline' else set()), (label, failing_controls)
     assert label == 'Baseline' or result['summary']['complete']
     assert build['manifestSha256'] == digest(root / 'fixtures/editor/manifest.json')
 evidence['editor']['earlierCases'] = {case['id']: {label: next(c['passed'] for c in r[0]['cases'] if c['id'] == case['id'])
                                                    for label, r in editor_reports.items()}
                                       for case in registry['cases'] if case['id'] not in EDITOR_CASES}
-FACTS = ('shown', 'fields', 'code', 'text', 'sequence', 'clipboard-plain')
+FACTS = ('shown', 'fields', 'code', 'text', 'sequence', 'tabs', 'notes', 'paragraphs', 'noteParagraphs', 'noteText',
+         'clipboard-plain')
+
+
+def shortened(value):
+    """A fact as JSON, a long one shown by its two ends and its length."""
+    text = json.dumps(value, ensure_ascii=False)
+    return text if len(text) <= 90 else f'{text[:40]} … {text[-40:]} ({len(value)} characters)'
+
+
+def steps_text(steps):
+    """The steps in order, a run of the same step written once with its count."""
+    out = []
+    for step in steps:
+        if out and out[-1][0] == step:
+            out[-1][1] += 1
+        else:
+            out.append([step, 1])
+    return ', '.join(json.dumps(step, ensure_ascii=False) + (f' x{n}' if n > 1 else '') for step, n in out)
 for cid in EDITOR_CASES:
     case = next(c for c in registry['cases'] if c['id'] == cid)
     columns, record = [], {'control': case['control'], 'issue': case['issue'], 'renderers': {}}
     # Each pair is shown before and after its own fix.
     shown = ('Main', 'Follow-up') if case['pair'] in FOLLOW_UP_PAIRS else ('Baseline', 'Main')
-    for label, folder in ((label, editor_runs[label]) for label in shown):
+    if case['pair'] in FOLLOW_UP_PAIRS:
+        # Not shown on a sheet, but recorded: how the baseline did on this case.
+        outcome = next(c for c in editor_reports['Baseline'][0]['cases'] if c['id'] == cid)
+        record['baseline'] = {'commit': editor_reports['Baseline'][0]['commit'], 'passed': outcome['passed'],
+                              'failedChecks': failed(outcome['checks'])}
+        # Apart from the controls it predates, the baseline fails each reproducer and passes each control, as main does.
+        if case['pair'] + '-control' not in BASELINE_FAILING_CONTROLS:
+            assert outcome['passed'] == case['control'], (cid, 'Baseline')
+    for index, (label, folder) in enumerate((label, editor_runs[label]) for label in shown):
         result, observations, _ = editor_reports[label]
         outcome = next(c for c in result['cases'] if c['id'] == cid)
         observed = next(c for c in observations['cases'] if c['id'] == cid)
-        assert outcome['passed'] or not case['control'], (cid, label)
+        # A control passes in both columns; a reproducer fails before its fix and passes with it.
+        assert outcome['passed'] if case['control'] else outcome['passed'] == (index == 1), (cid, label)
         png = folder / (cid + '.png')
         assert digest(png) == observed['pngSha256'] and digest(folder / (cid + '.docx')) == observed['outputSha256']
         lines = []
         for check in outcome['checks']:
             if check['name'] in FACTS:
-                lines.append(f"{'PASS' if check['passed'] else 'FAIL'} {check['name']}: {json.dumps(check['actual'], ensure_ascii=False)}")
+                lines.append(f"{'PASS' if check['passed'] else 'FAIL'} {check['name']}: {shortened(check['actual'])}")
             elif check['name'] == 'clipboard-html-hidden-text':
                 html = check.get('html') or ''
                 at = html.find(check['hidden'])
@@ -183,9 +217,9 @@ for cid in EDITOR_CASES:
     draw = ImageDraw.Draw(sheet)
     draw.text((12, 10), f'{cid}  ({"control" if case["control"] else "reproducer"}, {case["issue"]})', font=bold, fill=INK)
     draw.text((12, 36), f'Editor diagnostic {registry["suite"]}: shipped ribbon in Chromium {editor_reports["Follow-up"][1]["browser"]}, '
-              f'{case["view"]} view, end-of-action screenshot. Steps: {json.dumps(case["steps"], ensure_ascii=False)}'[:230], font=font, fill=MUTED)
-    draw.text((12, 58), 'Expected: ' + json.dumps({k: v for k, v in case['expected'].items()
-                                                  if k in ('shown', 'fields', 'code', 'text', 'sequence', 'copied', 'hidden')}, ensure_ascii=False)[:200], font=mono, fill=MUTED)
+              f'{case["view"]} view, end-of-action screenshot. Steps: {steps_text(case["steps"])}'[:300], font=font, fill=MUTED)
+    draw.text((12, 58), 'Expected: ' + ', '.join(f'{k}: {shortened(v)}' for k, v in case['expected'].items()
+                                                 if k in FACTS + ('copied', 'hidden'))[:240], font=mono, fill=MUTED)
     for index, (label, commit, passed, lines, image) in enumerate(columns):
         x = 12 + index * (width + 16)
         role = 'Before the fix' if index == 0 else 'With the fix'

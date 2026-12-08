@@ -1,55 +1,122 @@
 {
-  "composeSha256": "43b5f80615dcf4017a9bce24480a55b02a4e5a45837cafb4f1d72d6ff920410f",
+  "composeSha256": "8b58939c2bf41b4f0f1c870c96bb7057d9881bd9b7c56549baa4c5ca826b4f34",
   "editor": {
     "browser": "158.0.8127.88",
     "builds": {
       "Baseline": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
-      "Follow-up": "03fb1b2302d89419cd95bbcd208678a59be5bbfc",
+      "Follow-up": "acac4e9abf4baba3013b1ad3bd32a32a92d17428",
       "Main": "206c73bf4ec3081a0837f407e1cf046f1953afeb"
     },
     "cases": {
       "backspace-beside-citation": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [],
+          "passed": true
+        },
         "control": false,
         "issue": "JSv4/Docxodus#1899",
         "renderers": {
           "Follow-up": {
             "failedChecks": [],
-            "outputSha256": "e6c186e8f10c76ffca09da3e8cb00cd1a1477c04b9db4eb2746a38dbfefb13d5",
+            "outputSha256": "bb01640a6baeb2ec19c1aece2eea7f9b6a66e5fd60ccb292dae1c767f03952a7",
             "passed": true,
-            "pngSha256": "232936abfd0c607973f284ae5349482d7b96201cda9ad6f9a1904cd3eafc0d9b"
+            "pngSha256": "eaa02b6a4b4ff147e56441c1995e6336c4520c1db0faf3200ff1eb9fcd5f3dc9"
           },
           "Main": {
             "failedChecks": [
               "text",
               "shown"
             ],
-            "outputSha256": "b6e4fd672767b6c019f3e708df97a8a1c00e8bcf0de35f376b3263e82d58f8d4",
+            "outputSha256": "058d864ff430c7d7d1a992262300d4798af4416a3ee4bc00349cc3878099f3ba",
             "passed": false,
-            "pngSha256": "f82f37e95e76afc969f9b23f580df0be85ac36da677e4089fc162354509da76f"
+            "pngSha256": "161d5f1a49d8fd819909802d4baa178deea2ba23be3892853491330767da35a2"
           }
         },
         "screenshot": "backspace-beside-citation.png",
-        "screenshotSha256": "9beb659d063a6f533034af86b27bd472de18a2bbbe745315a9114efd375772ca"
+        "screenshotSha256": "2f13dea4048a4b49aa62ce0d6ec10d1602c7ad95c1c3105060d17e906a544126"
       },
       "backspace-beside-citation-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text",
+            "shown"
+          ],
+          "passed": false
+        },
         "control": true,
         "issue": "JSv4/Docxodus#1899",
         "renderers": {
           "Follow-up": {
             "failedChecks": [],
-            "outputSha256": "d35ffaea5a08d411f181cd12fb4ab40ec55cf7ca3e4671228e1ecfeaf1876529",
+            "outputSha256": "78461f4654147f53bfb36a5b26bac249d18467f28c87459b991ced83e73d2e60",
             "passed": true,
-            "pngSha256": "94d515048e2d1ab3218422b51f225631a2152ea2201c9b47d5a0577f43f196fc"
+            "pngSha256": "11d49544169fa3c96ba7b36b7d5afffafcc9d2d54536730cc5418e4acb5f7bb9"
           },
           "Main": {
             "failedChecks": [],
-            "outputSha256": "d35ffaea5a08d411f181cd12fb4ab40ec55cf7ca3e4671228e1ecfeaf1876529",
+            "outputSha256": "78461f4654147f53bfb36a5b26bac249d18467f28c87459b991ced83e73d2e60",
             "passed": true,
-            "pngSha256": "e73fd20a918624f9179489ba7abd4046b361fc147e6f9d72fb83917cac109dfd"
+            "pngSha256": "5dfc42b09451ca12a592cc97591370cc74705d5e93a15045b8b39660a0c1165f"
           }
         },
         "screenshot": "backspace-beside-citation-control.png",
-        "screenshotSha256": "1a1013be47f2d79e79a0696c866687b3d016df4128ded90a11f433ce2b031ac9"
+        "screenshotSha256": "29241545a09edd1b03d327fd544497874a92f06e0e1f8fcdc94067b5eb27b5f2"
+      },
+      "backspace-over-deletion-to-citation": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text"
+          ],
+          "passed": false
+        },
+        "control": false,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "fbb1812fb835fec13312a5894c8b85f3ca7c62cd7ab9164509669bcdf347a781",
+            "passed": true,
+            "pngSha256": "e9da5168fb79875ec72e3c27713cdd65d952e2c1e76b3fe5079f07bad0f8f70c"
+          },
+          "Main": {
+            "failedChecks": [
+              "text"
+            ],
+            "outputSha256": "bf374b0e970aa2d937ad550e6c894c4a117a9db4bedba211b021965c8fed57f4",
+            "passed": false,
+            "pngSha256": "c3949281094544a12559b94c77120fe13768992cfaab6a6e6452a122aba7530a"
+          }
+        },
+        "screenshot": "backspace-over-deletion-to-citation.png",
+        "screenshotSha256": "71c0998b30811bb55a347d4c9c957ff262adc0ce0865a777fcf65d9d299e9c5b"
+      },
+      "backspace-over-deletion-to-citation-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [],
+          "passed": true
+        },
+        "control": true,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "6848a057ada5dd79f4b1d69a99cf9faf3dd55777fb266b927a608de431873e8e",
+            "passed": true,
+            "pngSha256": "7a34e832bb85921f012aa68e55240a3cab45fc3ffe28d4870599ab7ec96803fe"
+          },
+          "Main": {
+            "failedChecks": [],
+            "outputSha256": "6848a057ada5dd79f4b1d69a99cf9faf3dd55777fb266b927a608de431873e8e",
+            "passed": true,
+            "pngSha256": "771863b2aca06a24b6c7d660f21ee09cfefb2bdfe4c75d6dfd82b078e82f8f69"
+          }
+        },
+        "screenshot": "backspace-over-deletion-to-citation-control.png",
+        "screenshotSha256": "05f55f23d8d684efa1d2ac8e0e01daadcc8f88874bf699f6b6ef31fb75b15fa9"
       },
       "break-before-field": {
         "control": false,
@@ -61,17 +128,17 @@
             ],
             "outputSha256": "3a5fdad55da33bab8e3982f8dd4c6e2f49fe3f739cace4b7bb8f88aeea318a7d",
             "passed": false,
-            "pngSha256": "cd3a7c73a7b074c9d9d853b7fbfeefaf0452a71fffb2a9813467fd609a94c341"
+            "pngSha256": "f89ad2bcefa53bd4edaca3c48b466ec5b78941ac749b7dee3b89250ff7ba46d3"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "d7ec1c9b1595bcac62ff2a5f739f5d2f940c105ead96f97a5e2969e77b7215eb",
             "passed": true,
-            "pngSha256": "060d291a75e93500f1d92cab983054d10fdee23ffde71768cfb0a500b46f7c62"
+            "pngSha256": "9277d6b512855e9040826badd752b875cf3f07109481e96ae8f71d9a3f9d2945"
           }
         },
         "screenshot": "break-before-field.png",
-        "screenshotSha256": "8c4ad5c6b92deee5763a550356e1755569e33829ccf222768573a71268529856"
+        "screenshotSha256": "f87029dbbce080dc0c05ce8a05c8cb2bedffcc2ee03c74502276167fe39ef6e6"
       },
       "break-before-field-control": {
         "control": true,
@@ -81,17 +148,185 @@
             "failedChecks": [],
             "outputSha256": "3cb8549d2d676b3aa6be63338e62d32bd9a03569356f3901d85cf4d5bd41996f",
             "passed": true,
-            "pngSha256": "6c05d785864c0908aaaa8ecd7b0d43a279d78d77235bb521ef7cb723c69bf522"
+            "pngSha256": "1850849c8e5fbd27e87a2a72aba0f81ce9aac92f5082745af04c8df79f636d2f"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "3cb8549d2d676b3aa6be63338e62d32bd9a03569356f3901d85cf4d5bd41996f",
             "passed": true,
-            "pngSha256": "5386a7f52cece4a4f009368544cb2e73f77108abc146d5446f69437dd319513e"
+            "pngSha256": "1c7abcfb21bdfd61a65e7c21ab4296c6bd4615755508072052723c8c433241ce"
           }
         },
         "screenshot": "break-before-field-control.png",
-        "screenshotSha256": "44f73214b8f636e81173d02d3c80169cb65ec647ffa4530279698ede39ce9ff4"
+        "screenshotSha256": "c6de970cd5e0dc3202992bd74fc8605ec28e330d06b2f765d3756cf0f8dc9a95"
+      },
+      "delete-before-citation-join": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text",
+            "paragraphs"
+          ],
+          "passed": false
+        },
+        "control": false,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "4a428ef8676dd95cb7d28b809794d019d0e795ae35558978b0334a093a97d324",
+            "passed": true,
+            "pngSha256": "eed18a272a90422fd680684d218c8bc3877abc5166d6c1b68149277cd54d2077"
+          },
+          "Main": {
+            "failedChecks": [
+              "text",
+              "paragraphs"
+            ],
+            "outputSha256": "838678b4ed0f8e09841658c2c21a2f5719ae04440dd9cd18459b62761f2bf45f",
+            "passed": false,
+            "pngSha256": "016a9513a5cee9cfb3394cf70a79fc3321c2f9e54ffde625a0ad66acd20e615f"
+          }
+        },
+        "screenshot": "delete-before-citation-join.png",
+        "screenshotSha256": "b693be63efca8d2ec9dd6a05c448b48affdc103c8db761f35d221e09f981c082"
+      },
+      "delete-before-citation-join-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [],
+          "passed": true
+        },
+        "control": true,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "c0402dd3b2650a6537ffb338c8d7c621b30692efe01a46ed6d3b66dbed9f3371",
+            "passed": true,
+            "pngSha256": "0549de6c20be32b915ce6d86c756c24c73d7f8d7636c097cbea5ad98af22ce93"
+          },
+          "Main": {
+            "failedChecks": [],
+            "outputSha256": "c0402dd3b2650a6537ffb338c8d7c621b30692efe01a46ed6d3b66dbed9f3371",
+            "passed": true,
+            "pngSha256": "b1373e212b2b52c7689fcf83c618c031fe91060e1faddeb0779df8f864ccbb6d"
+          }
+        },
+        "screenshot": "delete-before-citation-join-control.png",
+        "screenshotSha256": "3535cea4cf8b9a5664aa83aea9549fba7d30f79e4b0f3a5fe3f60325e9a677f9"
+      },
+      "delete-before-citation-tab": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text",
+            "tabs"
+          ],
+          "passed": false
+        },
+        "control": false,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "a3650133ea1efb3d5a463c2c436e10da6bbfa3d7f0a65fe663812b8b5237f378",
+            "passed": true,
+            "pngSha256": "f7439f897815a6a8cbc85fd630240a5873ca6bfec391df8ea654eecbe08cb6e0"
+          },
+          "Main": {
+            "failedChecks": [
+              "text",
+              "tabs"
+            ],
+            "outputSha256": "b75f4a9566061d90cf5137a26a6ad2ca48ee76faf41b7e98f027c44708dc6dac",
+            "passed": false,
+            "pngSha256": "bec2527c821900a856b4743a4fcaef71ebf65a3b51eccaa7744841c1ac98f133"
+          }
+        },
+        "screenshot": "delete-before-citation-tab.png",
+        "screenshotSha256": "c8b7eb100906931fceac1bd96d69b35cf40a7590cac2a1bc2e559b9eeaa3349f"
+      },
+      "delete-before-citation-tab-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [],
+          "passed": true
+        },
+        "control": true,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "5de57ca6eb1b52e494adb9ad7eb0c8f0a7eef18a1aba928ded440f3fff4058b3",
+            "passed": true,
+            "pngSha256": "c45c9836eaa034b0c16bc8f87f4cb0be6c21c5bdebd97e9f5a2c8144cc55d60d"
+          },
+          "Main": {
+            "failedChecks": [],
+            "outputSha256": "5de57ca6eb1b52e494adb9ad7eb0c8f0a7eef18a1aba928ded440f3fff4058b3",
+            "passed": true,
+            "pngSha256": "952321de5cfc11c464b09aed64b7d811b86859e0901b23467b8b04e40de509c6"
+          }
+        },
+        "screenshot": "delete-before-citation-tab-control.png",
+        "screenshotSha256": "7031361b4f9a425cfca04ba0cd870232c219c8b7fd349008b08f75ffdad286c3"
+      },
+      "delete-end-of-split-note-part": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "noteParagraphs",
+            "noteText"
+          ],
+          "passed": false
+        },
+        "control": false,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "f17887344fd76749fb3e739ff604f7cfe929239ee9a967462a48465a0436f631",
+            "passed": true,
+            "pngSha256": "60f1c4fec70715ffc27fde55083dab1b5547f89d26c32a4a3ad88b74d96c1fd9"
+          },
+          "Main": {
+            "failedChecks": [
+              "noteParagraphs",
+              "noteText"
+            ],
+            "outputSha256": "25c2b182635d4e600107c83e9e1a37f449a6046217554051cca06a83ec973cc6",
+            "passed": false,
+            "pngSha256": "0759f17b495638620cb531d9f170db169fef940d719833e6392aa2ec82e8b657"
+          }
+        },
+        "screenshot": "delete-end-of-split-note-part.png",
+        "screenshotSha256": "5ce1c2b9a9a305f3656c15d22c5b84a619f28473f686631c607bf6ab28520562"
+      },
+      "delete-end-of-split-note-part-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [],
+          "passed": true
+        },
+        "control": true,
+        "issue": "JSv4/Docxodus#1923",
+        "renderers": {
+          "Follow-up": {
+            "failedChecks": [],
+            "outputSha256": "1469978e2023ccac014154ecac634c9e8bb94e02d0039be069c560bb770ca2f8",
+            "passed": true,
+            "pngSha256": "ffe0b477c5d131b01ffc806676a3cff5a2188a0c1c9aa2217ec1ea9c7fba04f8"
+          },
+          "Main": {
+            "failedChecks": [],
+            "outputSha256": "1469978e2023ccac014154ecac634c9e8bb94e02d0039be069c560bb770ca2f8",
+            "passed": true,
+            "pngSha256": "697b7a1d44b8d6030469c481d182f5f72ca5ae8f4ab2bbd2e5108bb03b689b9e"
+          }
+        },
+        "screenshot": "delete-end-of-split-note-part-control.png",
+        "screenshotSha256": "bc403f92d9c5987ff02ccdb55ba85b6384f269985dd8860c451e7f2d1d86f933"
       },
       "empty-field-typing": {
         "control": false,
@@ -103,17 +338,17 @@
             ],
             "outputSha256": "934639b22560e086892efbd2846152a57756ac09efd7ea1ee47f1d9c8704ab46",
             "passed": false,
-            "pngSha256": "45ab256396eba5058611c8d1b47eff55bb8f3d705db5e37248f51c45a3cd37f5"
+            "pngSha256": "16d239bb1751d7ebf7265086e706d13d5919b42e09d5b8729f7315ef3a6b3c1f"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "d74d1ab0d3d4499d65d86306d7cd5cad1692d9b827ebdf0bd94f39648d9d6184",
             "passed": true,
-            "pngSha256": "371483e6a3fdd01f3ec229af45b5253cf976d1a7bf23500053b6d7526b34eadd"
+            "pngSha256": "72a2764306dbed085fd72e0a28e5e7e109baa64a119225f2c16a6792487906cd"
           }
         },
         "screenshot": "empty-field-typing.png",
-        "screenshotSha256": "061fce7078666b91fdea69e467cb34ed3296ee70fb9be395ef7feaab9e69a2aa"
+        "screenshotSha256": "2a3931afdcf6e0efc80905149a8badf977aa5a5d7411723211f6d6a75745c9d8"
       },
       "empty-field-typing-control": {
         "control": true,
@@ -123,17 +358,17 @@
             "failedChecks": [],
             "outputSha256": "934639b22560e086892efbd2846152a57756ac09efd7ea1ee47f1d9c8704ab46",
             "passed": true,
-            "pngSha256": "eee397f9b69609f4b6ec210111504e567c7102b51d8ed8268d025ff9008553b3"
+            "pngSha256": "dc970e00c6cbee5867289cf56e666d4ffce232bc0d5a4d5c970c84e00b68cc5a"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "934639b22560e086892efbd2846152a57756ac09efd7ea1ee47f1d9c8704ab46",
             "passed": true,
-            "pngSha256": "4a9c8879e278ce5f8fcdd6fbfb6df96a2944052c679eace210373a8b0d29fc3b"
+            "pngSha256": "4e5216e81c69951117c0361e97e4b1c6e1a8a9825368b7a8d0582dc1b0bcd610"
           }
         },
         "screenshot": "empty-field-typing-control.png",
-        "screenshotSha256": "89a559d216ea17c2e119db6f8819d8fd358523bed3f05c9fbe35a058031a3c62"
+        "screenshotSha256": "189f95d319760b21290a7b5c20e025dc8b92b191c3827ab6c8783af0a91eca3d"
       },
       "host-copy": {
         "control": false,
@@ -145,17 +380,17 @@
             ],
             "outputSha256": "8b55c83a0cf6312f4e9a3cbf7249b9d63f6d850858fb049d75881330f264e902",
             "passed": false,
-            "pngSha256": "9c873384e8150e032606bbccc26eafa5da3c88f685a6103e3276f5068493c902"
+            "pngSha256": "8c2d9ecedf7ec4dbddbb6810a7f5974bd669855349cdf06d436e0a0febc6bc9f"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "8b55c83a0cf6312f4e9a3cbf7249b9d63f6d850858fb049d75881330f264e902",
             "passed": true,
-            "pngSha256": "b188288f599f5c2fe601f43f762c666c54c84455d9e2159d135257baa7924d9a"
+            "pngSha256": "198aa1ad0d9ff482f5952138b6775dfbf3ec48deac08014a89b56133c0b33dc3"
           }
         },
         "screenshot": "host-copy.png",
-        "screenshotSha256": "e46ecbf4d34de6a972f2318060c13212d488b86843e6c6b33fb85c6d36128cfc"
+        "screenshotSha256": "c7fed9b244ef02b334a7bbdf661c3df42019290ab837e2c2f37e193aff810181"
       },
       "host-copy-control": {
         "control": true,
@@ -165,17 +400,17 @@
             "failedChecks": [],
             "outputSha256": "d78ed79c103e8c787dde016a960d4e29d48a2dfeacd196685a279aa46b2dcdee",
             "passed": true,
-            "pngSha256": "dd5ca9cf447b8a1aa9972f123cc464ecb353994267d3dc71116fa85746540f24"
+            "pngSha256": "29b404959b6b9ec0bcfd87d2f04ef211ca9ae23e88ecc522e7e6a00571c57299"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "d78ed79c103e8c787dde016a960d4e29d48a2dfeacd196685a279aa46b2dcdee",
             "passed": true,
-            "pngSha256": "8c240232d13a74682cc9b9ba9ed421dfa389ef5c7467bedfd077e1a80b076bdd"
+            "pngSha256": "c248aded00ad90d373efe346cae0bd28c2d570133d8187bd4f13443db0b2155e"
           }
         },
         "screenshot": "host-copy-control.png",
-        "screenshotSha256": "709530f7852b09d88c5d61b3fb5cb2fed56b0af151796f1eb435e10c957bb014"
+        "screenshotSha256": "fbd2d03515cfc1c3da730375169c9cf4fb14f5f0d4f3384654584343ec640e81"
       },
       "link-display-text": {
         "control": false,
@@ -188,17 +423,17 @@
             ],
             "outputSha256": "7be1d2698738b3f1bf8163d0970a4c503f84fc1d4fe7f2e2f0a6399a05228fe7",
             "passed": false,
-            "pngSha256": "08ba3f92cca85705adf86d08b943656e9397bffeb8eb60a6b386c95417d476bc"
+            "pngSha256": "33713dc296d0bbfb6521d10488dcf7f992cfc629bc29ae6b8bd9ae5635ca2ed4"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "cace62fa823608aca6c9574ed687ca0a92d4fab1676db74ab1f3078be61b30e4",
             "passed": true,
-            "pngSha256": "943ece8e83ba7d9c4a0d715e61c0f6c432bdfb735627ea64d6d1f915eb458098"
+            "pngSha256": "ee280f79b20db36f7a1f3e51b8a7edf1787bab16edf6709c8baeaeb44f5829be"
           }
         },
         "screenshot": "link-display-text.png",
-        "screenshotSha256": "7396e21866bcaacb2d9103aa7b0d9abfb666820078d781d684b22da0cee8d712"
+        "screenshotSha256": "1449efab7e24e6bc93461248de6977ea2c354db48f7a4f0aa11a17740b98c134"
       },
       "link-display-text-control": {
         "control": true,
@@ -208,17 +443,17 @@
             "failedChecks": [],
             "outputSha256": "d0e66e15b8551a525171a9363ed7151b2b2a8f97bd7b0e79654d00307144158f",
             "passed": true,
-            "pngSha256": "784522b62ed8eeb7ca8a4611706ac0d0269b4927baefef3c64c26239a9e4b84d"
+            "pngSha256": "e4f080c38208cf0043ac365022a4b6f612d313d0c3f54c1e74fd57692290f973"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "d0e66e15b8551a525171a9363ed7151b2b2a8f97bd7b0e79654d00307144158f",
             "passed": true,
-            "pngSha256": "6b6aede511dc3c42c9ae31fd789c92b741a382708f0fa778095588d380fa80ad"
+            "pngSha256": "d4702706420ef64633d022bdfc2c0f58f3633c10ac7c0476e437cdb4789953e8"
           }
         },
         "screenshot": "link-display-text-control.png",
-        "screenshotSha256": "0af1ca549dec481bf6f6d045e5fc0913d1a6d7d356c248b908f525c555daee1d"
+        "screenshotSha256": "5daff0bd668f33ff37618d1f8d5cedd91137b6091fb7239095da2fd5d031988e"
       },
       "picture-backspace": {
         "control": false,
@@ -230,17 +465,17 @@
             ],
             "outputSha256": "ce96751a62669476cb473870acb6b4e527cd69526fd9d726ce179807b32e80c7",
             "passed": false,
-            "pngSha256": "f7e1b93659ceb186c7b6c584ecc48449a27168b8e5b51a5c286eab29ee48da4f"
+            "pngSha256": "6b2c87e00ffeacdf72082c7f9d205df7eb319d5f3f7a88e1e6fb071979ec6f75"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "23badb5190df2bdb7d3d3d9481099cd976e7d490ea34f7e8c8ace9317f9eefa0",
             "passed": true,
-            "pngSha256": "ac717d5e7309f86c0779ad342966ee17983cb61b40636b837c7fe2633c555bcc"
+            "pngSha256": "1b67f187b859816030ff7354d4e82b703a3342280f474863055238d561df58f8"
           }
         },
         "screenshot": "picture-backspace.png",
-        "screenshotSha256": "d9bbd83b03ff996cd74cd4999b30af754695bd1da0bff6e40bc9686b3ca5dbea"
+        "screenshotSha256": "55b2f18382e7291a60981454fcadf777934b3014805866f2b8d2ab6bf898e70f"
       },
       "picture-backspace-control": {
         "control": true,
@@ -250,17 +485,17 @@
             "failedChecks": [],
             "outputSha256": "ce96751a62669476cb473870acb6b4e527cd69526fd9d726ce179807b32e80c7",
             "passed": true,
-            "pngSha256": "985466257ae0380b72b29487b2940b2a8843615dcd3a3c1daec80852f174c007"
+            "pngSha256": "f0a9350b48c3ef1742b1738c6c338635941ff4f4735d6bdc4a2c160ef6d20343"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "ce96751a62669476cb473870acb6b4e527cd69526fd9d726ce179807b32e80c7",
             "passed": true,
-            "pngSha256": "d946f5477812550f852fd01d4b6ab5db31099d36c30c1eedf7baa476cfd06675"
+            "pngSha256": "8b4ddb8940df62ac3e0a33cefda08b8c4036ddef490a39eb2bdda3f1e98abc95"
           }
         },
         "screenshot": "picture-backspace-control.png",
-        "screenshotSha256": "bab31995b647433789970986c8deb4cdee1efc177ba3759ec16c0b6e1488f004"
+        "screenshotSha256": "eba0588ecb698e8047b55e6b38872adc2b18195c587fbe45761666ab4a04654a"
       },
       "picture-typing": {
         "control": false,
@@ -272,17 +507,17 @@
             ],
             "outputSha256": "a5ee3e3e67beeed5683b8c7a178b7240e7f371279e2dfba4edc979c208c9d91a",
             "passed": false,
-            "pngSha256": "aeb982b6e07079a36fc7c98bdaf7b6808a807bb5c778f60738bf193b08b46824"
+            "pngSha256": "07020e8ece904ab59789666fd73e1a7cf1eaf41e9f1fe572af956b233947a253"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "132d362f92e950fd7dd28e52e4377fb398037cbf74cf78dc88ca1e2d3ad36591",
             "passed": true,
-            "pngSha256": "604d62c8bd288d8ca6ef8cdd7da41227c01ba4ff3804b051d162ad4963640aa1"
+            "pngSha256": "920ebba0634bd8b7647b079d208f0e997f03df60cb90f4b416c98b3008b9e00d"
           }
         },
         "screenshot": "picture-typing.png",
-        "screenshotSha256": "7fcfcca03490bd8463684ea4bfef6bfd49d2aa6d2d6c4ffcbe84bc6fdcd8ccbb"
+        "screenshotSha256": "bfcedca18d2265d6971025ecdd7808d99b258b2955de743bec3a0149d0ca8603"
       },
       "picture-typing-control": {
         "control": true,
@@ -292,19 +527,28 @@
             "failedChecks": [],
             "outputSha256": "a5ee3e3e67beeed5683b8c7a178b7240e7f371279e2dfba4edc979c208c9d91a",
             "passed": true,
-            "pngSha256": "ae4967faa6e793cf401b8e652ae1dd400433b16c3a756836b95c12758f6f47ac"
+            "pngSha256": "513bb84434079133b72a03d8c990837d2097edaaa43450936dce460ed7206915"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "a5ee3e3e67beeed5683b8c7a178b7240e7f371279e2dfba4edc979c208c9d91a",
             "passed": true,
-            "pngSha256": "fc2e5b2c1c3141b22c53c3a02c76b69634fee97ed4459b8e6ee82bc02a969303"
+            "pngSha256": "be08ff5fb2571639ba8d71d94893e61948b744ca9e04a92d7bb5d33f861115b9"
           }
         },
         "screenshot": "picture-typing-control.png",
-        "screenshotSha256": "f66bd0b7b2c6a6c611196c55be4a702d0a21a7c9017679001f6ca98f24743568"
+        "screenshotSha256": "cbfdf47f83979e9cda2e020d244c837c5f215ce7340496d1af24def4896abcd3"
       },
       "script-link-display-text": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text",
+            "shown",
+            "fields"
+          ],
+          "passed": false
+        },
         "control": false,
         "issue": "JSv4/Docxodus#1899",
         "renderers": {
@@ -312,7 +556,7 @@
             "failedChecks": [],
             "outputSha256": "a1cebe04ef37452a64f28ae7b82316a66c9518f48e461e8c512e27293ee004f4",
             "passed": true,
-            "pngSha256": "d4165f75f3d8e62f98e2afe82cd1f1193cb29822650ee23b6c23a5da904aa8d2"
+            "pngSha256": "fa77ba9f60f174ec050e2338b2d9fdb9d05b2760d5b249185065de8d85f126ef"
           },
           "Main": {
             "failedChecks": [
@@ -321,13 +565,22 @@
             ],
             "outputSha256": "3f04c13fee831a6f72255158eb383208f4d7e3f4a3b29f41a50f5788953a74f2",
             "passed": false,
-            "pngSha256": "62320f15db66f6354a11cef292218f011cc19e529bce296366571d4334a97236"
+            "pngSha256": "01b77ab6ff5b2d3a5dab759ec7a6e08b31c395f9cc664a331b4a670c9f1d16f6"
           }
         },
         "screenshot": "script-link-display-text.png",
-        "screenshotSha256": "210fb59670784e702a4d2fbe33fe87fff2ef79617c6025ffdcae4de2ecce3161"
+        "screenshotSha256": "c4570d0f7a466568ebf0b61fbae080bd10ddcf6522d44cf58b00ded403d30bac"
       },
       "script-link-display-text-control": {
+        "baseline": {
+          "commit": "85c0209cdf1d5bbd2d9081dec608b0581ac3dc56",
+          "failedChecks": [
+            "text",
+            "shown",
+            "fields"
+          ],
+          "passed": false
+        },
         "control": true,
         "issue": "JSv4/Docxodus#1899",
         "renderers": {
@@ -335,17 +588,17 @@
             "failedChecks": [],
             "outputSha256": "a1cebe04ef37452a64f28ae7b82316a66c9518f48e461e8c512e27293ee004f4",
             "passed": true,
-            "pngSha256": "7644132d9911660761ce5012bd796103f62d8149e7c0c2eb73045c8479af40a6"
+            "pngSha256": "189955e96c23e86ce941ed3d594b8836bc1871278bd9339cd2f87892bf3050de"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "a1cebe04ef37452a64f28ae7b82316a66c9518f48e461e8c512e27293ee004f4",
             "passed": true,
-            "pngSha256": "0951597eb5210b000be34dc358968d42ad8280cdf55e00bd9bc65b075a77c0de"
+            "pngSha256": "522afb4ea999dc84492576377c0becd9795a422e6ae40ff01e3b1169885e7369"
           }
         },
         "screenshot": "script-link-display-text-control.png",
-        "screenshotSha256": "77a7a92f9dc8a2c5612665483a4f562e5af503da90c63938ccb8dc5668856880"
+        "screenshotSha256": "d13e6ce98ef6444c76e50bbe4c77588c4e73c3ddad994cf054ab77c7ae8a63d5"
       },
       "space-after-field": {
         "control": false,
@@ -359,17 +612,17 @@
             ],
             "outputSha256": "71fdea2524850b8aeedd8438841b447edf53f66ec7b9d2ef73b5f349d12f345b",
             "passed": false,
-            "pngSha256": "df9f861b8a98d39d647b8de562d8a93ccc127b68edff88498045a230781ef797"
+            "pngSha256": "1fa998388efbf6b6fee1815f75883a25f39cc5627ae2c07244a9e7684e0cd021"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "08a2dbddae3c7f861e078b56ebe66b4daac084ef7cd93e0ae04b144346c5c984",
             "passed": true,
-            "pngSha256": "51a3de74c6e824f44d5c8c5fc42c397ed016c2401b8a21db07ca884be5912bac"
+            "pngSha256": "6505a38901bd05f6b8b99d1d3c00bfdcd6461d163ac3cae679d0deaa5a291a1d"
           }
         },
         "screenshot": "space-after-field.png",
-        "screenshotSha256": "38db41759c724cf57b84bdff6528dc877965dfe1292da44c327d57f951e5c956"
+        "screenshotSha256": "ca36fcdaaea6e9ecb5b7a6b54400de7e76393c7856dffa9924f50be0316be532"
       },
       "space-after-field-control": {
         "control": true,
@@ -379,17 +632,17 @@
             "failedChecks": [],
             "outputSha256": "596780e5637203a8968475227ddc396fefb80201314b8b46bf4d3c6bd4dea338",
             "passed": true,
-            "pngSha256": "9a89e72d280996afa7ce16f0ea2ee24b2d829bc85d406fcebf61f743318e4932"
+            "pngSha256": "a7a0240627608a7606fcf35ef071cb00837ed6e7904ddbcb97ff2f131de44cdc"
           },
           "Main": {
             "failedChecks": [],
             "outputSha256": "596780e5637203a8968475227ddc396fefb80201314b8b46bf4d3c6bd4dea338",
             "passed": true,
-            "pngSha256": "d167cbf34571d239853bd97b34d09f1c4e29bfe9b67b5d68697cbfed92d83516"
+            "pngSha256": "9616ed369c0ba6c693d3ae67caa55eca874391ba7f20ce0563a96eb91fa32acc"
           }
         },
         "screenshot": "space-after-field-control.png",
-        "screenshotSha256": "84d6de51d4b406cac667c3b806afe09292c3c8b93cf81c155a30a48004c41a59"
+        "screenshotSha256": "72c5791f7e850ca715440831f69cd3be9dcf2b025dca877fa125d82893eea843"
       }
     },
     "earlierCases": {
@@ -505,15 +758,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "effae4f1b23500ab080d9529969dae84f099c10a01e442808b78b54fd1adfb70",
-                "pdfSha256": "3b176f475c7081b21f6f594972c47b334295851ce39a183ceedeba8827a1a01f"
+                "pdfSha256": "84823ac58a5fbf0280d0005825667791bc6f6e351c3ae62186852181248d2c4b"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "effae4f1b23500ab080d9529969dae84f099c10a01e442808b78b54fd1adfb70",
-                "pdfSha256": "4bfb5a0b65c3f4585c693f674006958de059d30f1894d575d10186a638c83e96"
+                "pdfSha256": "91af9e04e3745d2ed9da57b6f73505e1a916457d7944f384fe1c81506c7eb951"
               },
               "Redline as opened": {
                 "docxSha256": "cc92cf42ad68309b1ba86166910a29a71effa545e7d6d797878f7de07fda386d",
-                "pdfSha256": "eb2cce69369fc30a02ed18d9a313b17e44ae4c2b582e3375932a1c10e577925f"
+                "pdfSha256": "4972e3b2ee317229899357d7703831ab34f8c85051c39b685dbc3698cd8a6b21"
               }
             }
           },
@@ -537,15 +790,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "39388be1c5afd6a36e53ee08d122638d5904fb8ee30a08e017c3d5f6bd267d84",
-                "pdfSha256": "efdce0b5ccca7475f6c8ec05dd42ab66a7dc8a93246b0833a0ce0abd12ce79be"
+                "pdfSha256": "427aabed07eed23bab78681cacc06e0aa544d9b4da56abd851e19a8ba5a308b2"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "c411c8511a7f25bc54b98ec82586f8b9da30805c51ab3fe89de92aefa4a599e4",
-                "pdfSha256": "bddfa2aaf22b3d67e4ab95940bf255c13a828378e6032924cae52a32b7868402"
+                "pdfSha256": "336ee570f75403a349b9d18621aefdcdd9a79082ed7e65aedfab55102145074a"
               },
               "Redline as opened": {
                 "docxSha256": "affdbc75646a842f03b29ac7ccb091bca0f396e2e5d5076cf106a34823b730aa",
-                "pdfSha256": "59359dc4b68acca2595c73f0de199f1cbf655d9eaca0c6cc02d2a1fbb8e84dcd"
+                "pdfSha256": "9efed81145ae48f834e1b5605895ad26af6b899805917f10d02a9b6041da45e9"
               }
             }
           },
@@ -557,15 +810,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "e9f75246af230356429417ce1f4f8d43eb11c374d37ecab8f6b2902d382eb4d7",
-                "pdfSha256": "d88b1465637d4dc7ade76870fd77a666c1a37948a30631e7ded65acf05176ada"
+                "pdfSha256": "942e695dde4d57555fd94097135c49d4ce137cb2bb5c6803ab58519c4149ae92"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "e9f75246af230356429417ce1f4f8d43eb11c374d37ecab8f6b2902d382eb4d7",
-                "pdfSha256": "8788a329ceeff429e6b04340610e12aa70126ffd63a826a357aa40be45a78f6b"
+                "pdfSha256": "d2f80647a6ceea1314a8d853161a060f71953ea959797be9a0cb3fd0bc0c4ff3"
               },
               "Redline as opened": {
                 "docxSha256": "ad9d6ca8f7944ca2f0f5ea65c08551d35b849a3e993745327e9e289a945dcab5",
-                "pdfSha256": "6add123759bc4c218accd136287a1d8dbb4e90b646c90248b28b32be7c71de22"
+                "pdfSha256": "cfa0396673f783a5cd24a881ef94b8877de41ff8b760a66558d19953cec28ac4"
               }
             }
           }
@@ -585,15 +838,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "3e9f2bc3898392ff88ae0c98c038f32a875f1f39f6cb1e4d7edc22bd76ac69bc",
-                "pdfSha256": "006a37ab5c27648ee08a134f623986a4d401073acf6a51bd6ca0c77ed02b686b"
+                "pdfSha256": "7b37e3aebffde1e0fb2f21078f4fd8737970d845d52aa54791cafe22f47da5ab"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "40bb5b2937171582d7b875673f5a0aae2c2f80fbffffa2b42f23363c5cd26fca",
-                "pdfSha256": "9815e7598e5c5c986c78046eec4cc053cb1aaf8528d7e9d61a7a05accb3df814"
+                "pdfSha256": "c2933403543b19ff107af16bd7d4fa3e5e06d9473f20784835590324619f524c"
               },
               "Redline as opened": {
                 "docxSha256": "6e07065e38bf4cde721a93d5936bcdebb0299c90cde828f1a4a7d2d3fc02ef70",
-                "pdfSha256": "c2dbf356d29b9b7d011a812178b3a08f5dce86b81e22d112c94590e4a58366da"
+                "pdfSha256": "77a9ea3144dd1691f1e1811c87df74d86607b0baf7dae07ca3559dcce1f8487c"
               }
             }
           },
@@ -605,15 +858,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "6ad68645dc71176de6900ff95df2b1f18fd2967c0b376a8d84523d53640784c3",
-                "pdfSha256": "4af862ccfb396c33f6dd4d283cfa24a2a7fab0bc7276cf82633e2fca9017611d"
+                "pdfSha256": "eda461e27a0aaebcf807ab4d380fd670b18b180e63fd65a353225a6a3aa934e4"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "168c4a889da77a84f4e45a2cba32e1d731fb59b1e82cfec62e0fb1c59d0884bd",
-                "pdfSha256": "570e67fe82a1cd647f4e50d52ae953be857a88921b0b8ea52e6b0bfd8e0ad989"
+                "pdfSha256": "3f2dbb948f34758d8b254e3bd3de24cb0534c751dc95bc80b83b26808ded6e84"
               },
               "Redline as opened": {
                 "docxSha256": "24944cf6c9562e06dd3b1f186b83a87c56c438843192e2ce31135b945407c598",
-                "pdfSha256": "910843511d62dc8dbb2f7577d57bf5c8582773a3b55a780c5fc5b64c14ff7c30"
+                "pdfSha256": "443d37156e9aa89490a0af1969f55e4c1bc238d6bb6d3e971fafe8ee015328f6"
               }
             }
           },
@@ -625,15 +878,15 @@
             "views": {
               "LibreOffice Accept All": {
                 "docxSha256": "4533b55de044401decb254aaaa7b9f87b89b85d9c5ac495057643fa039bb93a3",
-                "pdfSha256": "6977069946c730c632073c3fa78892924f33c724437e6230d011e6ab1bf4febb"
+                "pdfSha256": "94527260bf7764184bce398e300557cb0719e8fa64b0a94db961975889c579b2"
               },
               "LibreOffice Reject All": {
                 "docxSha256": "f4e06030bc4c17ba683529748118c47b4ee974879466344ea56112672fc7be58",
-                "pdfSha256": "5c6ed7bfaeaa65c534ce4fb38e9f0ac5c864a67f22c9ef2917d6419d7f065ccb"
+                "pdfSha256": "b26add4470f467f75c290adaddd4e5555f92046a889cd9b24d11741692458f25"
               },
               "Redline as opened": {
                 "docxSha256": "24944cf6c9562e06dd3b1f186b83a87c56c438843192e2ce31135b945407c598",
-                "pdfSha256": "b75f31a143a65a295da6957359b494f4917805465f1c4cd8bcb68c29aa30aab6"
+                "pdfSha256": "6e546c74302da7836bc0735150b1030863c6fe73cc1c601cca7777a13f73adfc"
               }
             }
           }
