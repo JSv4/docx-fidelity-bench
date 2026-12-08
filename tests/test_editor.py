@@ -12,7 +12,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(16, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(18, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -178,16 +178,32 @@ class EditorDiagnosticContractTests(unittest.TestCase):
 
     def test_v3_gestures_are_declared_steps_for_every_new_pair(self):
         cases = [c for c in editor_fixtures.validate()['cases'] if c['action'] == 'gesture']
-        self.assertEqual(14, len(cases))
+        self.assertEqual(18, len(cases))
         kinds = {'caret', 'press', 'type', 'copy-from-label'}
         for case in cases:
             self.assertTrue(case['steps'] and all(step[0] in kinds for step in case['steps']), case['id'])
             self.assertIn(case['view'], {'flow', 'page'})
             self.assertRegex(case['issue'], r'^JSv4/Docxodus#(1898|1899|1906|1907)$')
         pairs = {c['pair'] for c in cases}
-        self.assertEqual(7, len(pairs))
+        self.assertEqual(9, len(pairs))
         for pair in pairs:
             self.assertEqual(sorted(c['control'] for c in cases if c['pair'] == pair), [False, True])
+
+    def test_citation_pair_inputs_hold_the_cited_footnote(self):
+        from zipfile import ZipFile
+        for case in editor_fixtures.validate()['cases']:
+            if case.get('pair') != 'backspace-beside-citation':
+                continue
+            with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+                document = archive.read('word/document.xml').decode()
+                notes = archive.read('word/footnotes.xml').decode()
+            self.assertEqual(1, document.count('<w:footnoteReference w:id="1"/>'), case['id'])
+            self.assertIn('<w:footnote w:id="1">', notes)
+            # The reproducer's document must come back as it was; the control's loses the space between the links.
+            text = editor.package_facts(editor_fixtures.ROOT / case['input'])['text']
+            between = editor_fixtures.BERTH_URL + (' ' if case['control'] else '') + editor_fixtures.CHART_URL
+            self.assertEqual(case['expected']['text'].replace(editor_fixtures.BERTH_URL + editor_fixtures.CHART_URL, between),
+                             text, case['id'])
 
 
 if __name__ == '__main__':

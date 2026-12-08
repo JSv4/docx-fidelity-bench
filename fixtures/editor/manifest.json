@@ -875,9 +875,223 @@
         ]
       ],
       "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "fields": 0,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the  tonight",
+        "tabs": 0,
+        "text": "Check the  tonight"
+      },
+      "id": "script-link-display-text",
+      "input": "fixtures/editor/script-link-display-text.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "script-link-display-text",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "22685867ae9f37572fdde61da996f52d714c6c3143645ea83b405f5a0ccd331d",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "tide table",
+          10
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "fields": 0,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Check the  tonight",
+        "tabs": 0,
+        "text": "Check the  tonight"
+      },
+      "id": "script-link-display-text-control",
+      "input": "fixtures/editor/script-link-display-text-control.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "script-link-display-text",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "360644aece98782f18734192f099f730aea876f8136645aaf49aef8d47151eab",
+      "steps": [
+        [
+          "caret",
+          "in",
+          "tide table",
+          10
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": false,
+      "expected": {
+        "fields": 4,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Moor at the tide table tonight",
+        "tabs": 0,
+        "text": "Moor at the https://example.com/berthshttps://example.com/tidestide table tonight"
+      },
+      "id": "backspace-beside-citation",
+      "input": "fixtures/editor/backspace-beside-citation.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "backspace-beside-citation",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "074407791e949ebbb88b10e5b15b85ad28e24518ece7976f322b64f85957ef1c",
+      "steps": [
+        [
+          "caret",
+          "after",
+          "tide table"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
+    },
+    {
+      "action": "gesture",
+      "control": true,
+      "expected": {
+        "fields": 4,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Moor at the tide table tonight",
+        "tabs": 0,
+        "text": "Moor at the https://example.com/berthshttps://example.com/tidestide table tonight"
+      },
+      "id": "backspace-beside-citation-control",
+      "input": "fixtures/editor/backspace-beside-citation-control.docx",
+      "issue": "JSv4/Docxodus#1899",
+      "pair": "backspace-beside-citation",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions and harbour text authored for this diagnostic"
+      },
+      "sha256": "8022dd409962a8f4798bc14ffbb66efe0b1055ec441d7f5162c8c5c8e850276f",
+      "steps": [
+        [
+          "caret",
+          "after",
+          "tide table"
+        ],
+        [
+          "press",
+          "Backspace"
+        ]
+      ],
+      "view": "flow"
     }
   ],
-  "generatorSha256": "0cf5ec3336c3ca5a4c0f7ced15f1fcd5e7870ddd16bb735bb8df5bfb1c25fe50",
+  "generatorSha256": "fa4b82a9ead554b68b809e9ebfa47fef822f75cf49802914abe60ce66d31dfb6",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
   "suite": "editor-ui-v3",

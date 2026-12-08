@@ -74,6 +74,14 @@ PICTURE = ('<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><
            '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
 PAGE_EMPTY = _field(_code(' PAGE '), '')
 LITERAL_LINK = _field(_code(f' HYPERLINK "{CHART_URL}" '), run('tide table'))
+# A merged address that is a script: the page shows the link with no target.
+SCRIPT_LINK = _field(_code(' HYPERLINK "') + _field(_code(' MERGEFIELD Chart '), run('javascript:void(0)')) + _code('" '),
+                     run('tide table'))
+# A merge-built link whose display text is nothing but a footnote citation.
+BERTH_URL = 'https://example.com/berths'
+CITED_LINK = _field(_code(' HYPERLINK "') + _field(_code(' MERGEFIELD Berths '), run(BERTH_URL)) + _code('" '),
+                    '<w:r><w:footnoteReference w:id="1"/></w:r>')
+BERTH_NOTE = ('footnote', 'Berths as posted at noon.')
 # Each v3 case is a gesture: its steps run in order, then the caret leaves the paragraph and the document is saved.
 #   ['caret', 'before', text]   collapse at the end of the text node that ends with `text`
 #   ['caret', 'after', text]    collapse at the start of the text node that starts with `text`
@@ -131,6 +139,26 @@ GESTURE_CASES = [
      [['caret', 'in', 'tide table', 4], ['type', 's']],
      {'text': 'Check the tides table tonight', 'shown': 'Check the tides table tonight',
       'fields': 1, 'code': f' HYPERLINK "{CHART_URL}" '}),
+    # #1899 (follow-up to #1915): Backspace over all of the display text of a link to a merged script address takes the
+    # field and its address; the control's merged address is a web address.
+    ('script-link-display-text', False, 'JSv4/Docxodus#1899', run('Check the ') + SCRIPT_LINK + run(' tonight'), 'flow',
+     [['caret', 'in', 'tide table', 10]] + [['press', 'Backspace']] * 10,
+     {'text': 'Check the  tonight', 'shown': 'Check the  tonight', 'fields': 0}),
+    ('script-link-display-text', True, 'JSv4/Docxodus#1899', run('Check the ') + TIDE_LINK + run(' tonight'), 'flow',
+     [['caret', 'in', 'tide table', 10]] + [['press', 'Backspace']] * 10,
+     {'text': 'Check the  tonight', 'shown': 'Check the  tonight', 'fields': 0}),
+    # #1899 (follow-up to #1915): Backspace at the start of a link's display text, right after a link that shows only a
+    # footnote citation, takes no more than the citation from the page, which the document keeps; the control has a
+    # space between the two links, which Backspace takes.
+    ('backspace-beside-citation', False, 'JSv4/Docxodus#1899', run('Moor at the ') + CITED_LINK + TIDE_LINK + run(' tonight'),
+     'flow', [['caret', 'after', 'tide table'], ['press', 'Backspace']],
+     {'text': 'Moor at the ' + BERTH_URL + CHART_URL + 'tide table tonight', 'shown': 'Moor at the tide table tonight',
+      'fields': 4}),
+    ('backspace-beside-citation', True, 'JSv4/Docxodus#1899',
+     run('Moor at the ') + CITED_LINK + run(' ') + TIDE_LINK + run(' tonight'), 'flow',
+     [['caret', 'after', 'tide table'], ['press', 'Backspace']],
+     {'text': 'Moor at the ' + BERTH_URL + CHART_URL + 'tide table tonight', 'shown': 'Moor at the tide table tonight',
+      'fields': 4}),
 ]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
@@ -182,7 +210,8 @@ def generate(root=ROOT):
         cid = action + ('-control' if control else '')
         path = folder / (cid + '.docx')
         picture = PICTURE in content
-        package(path, para(runs=content), styles_xml=STYLES, **(PICTURE_PARTS if picture else {}))
+        package(path, para(runs=content), styles_xml=STYLES, **(PICTURE_PARTS if picture else {}),
+                **({'notes': BERTH_NOTE} if 'footnoteReference' in content else {}))
         cases.append({'id': cid, 'input': path.relative_to(root).as_posix(), 'sha256': digest(path),
                       'action': 'gesture', 'pair': action, 'control': control, 'view': view, 'steps': steps,
                       'expected': {'tabs': 0, 'insertions': 0, 'rangeMarkers': 0, **facts}, 'issue': issue,
@@ -207,8 +236,8 @@ def validate(root=ROOT):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 32 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all sixteen reproducer/control pairs')
+    if len(ids) != 36 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all eighteen reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

@@ -1,8 +1,9 @@
 """Compose labelled screenshot sheets and evidence.json for the #1894, #1906, #1907, #1898 and #1899 cases from focused runs.
 
-Usage: Compose.py AUTHORED BASELINE FIXED EDITOR_BASELINE EDITOR_FIXED
+Usage: Compose.py AUTHORED BASELINE FIXED EDITOR_BASELINE EDITOR_MAIN EDITOR_FOLLOW_UP
 The first three are `bench redline run --case ...` outputs: the authored calibration, the baseline and the #1894 fix's
-head; the last two are `bench.editor` outputs, the second at the head of the stacked editor fixes. Redline sheets show
+head; the last three are `bench.editor` outputs: the baseline, Docxodus main with the editor fixes merged, and the head
+of the follow-up to #1915. The earlier pairs compare the baseline with main; the follow-up pairs, main with that head. Redline sheets show
 each package as LibreOffice exports it to PDF: the redline as opened, and the documents LibreOffice's own Reject All and
 Accept All saved during the run (`bench/lo_revisions.py`). Editor sheets place the shipped ribbon's own end-of-action
 screenshots side by side with the checked facts. Nothing is retouched.
@@ -19,11 +20,12 @@ sys.path.insert(0, str(root))
 from bench.common import digest, identity
 
 out = Path(__file__).resolve().parent
-authored_run, baseline_run, fixed_run, editor_baseline, editor_fixed = (Path(a).resolve() for a in sys.argv[1:6])
+authored_run, baseline_run, fixed_run, editor_baseline, editor_main, editor_follow_up = (Path(a).resolve() for a in sys.argv[1:7])
 ISSUE = 'JSv4/Docxodus#1894'
 EDITOR_PAIRS = ('picture-backspace', 'picture-typing', 'break-before-field', 'space-after-field', 'empty-field-typing',
                 'host-copy', 'link-display-text')
-EDITOR_CASES = [p + s for p in EDITOR_PAIRS for s in ('', '-control')]
+FOLLOW_UP_PAIRS = ('script-link-display-text', 'backspace-beside-citation')
+EDITOR_CASES = [p + s for p in EDITOR_PAIRS + FOLLOW_UP_PAIRS for s in ('', '-control')]
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14)
 mono = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', 13)
 bold = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 17)
@@ -133,14 +135,18 @@ with tempfile.TemporaryDirectory(prefix='sheet-render-') as scratch:
         record['screenshot'], record['screenshotSha256'] = target.name, digest(target)
         evidence['redline']['cases'][cid] = record
 
-editor_runs = {'Baseline': editor_baseline, 'Fixed': editor_fixed}
+editor_runs = {'Baseline': editor_baseline, 'Main': editor_main, 'Follow-up': editor_follow_up}
 editor_reports = {label: (read(folder / 'result.json'), read(folder / 'observations.json'), read(folder / 'build.json'))
                   for label, folder in editor_runs.items()}
 registry = read(root / 'fixtures/editor/manifest.json')
 evidence['editor'].update(suite=registry['suite'], builds={label: r[0]['commit'] for label, r in editor_reports.items()},
-                          browser=editor_reports['Fixed'][1]['browser'])
+                          browser=editor_reports['Follow-up'][1]['browser'])
+assert len({r[1]['browser'] for r in editor_reports.values()}) == 1
 for label, (result, observations, build) in editor_reports.items():
-    assert result['suite'] == registry['suite'] and result['summary']['complete']
+    # Every case is observed on each build. The baseline predates the editable merge-built link (#1899), so it fails the
+    # follow-up pairs' controls too; those pairs are shown on main and the follow-up head, where every control passes.
+    assert result['suite'] == registry['suite'] and result['summary']['observed'] == result['summary']['required']
+    assert label == 'Baseline' or result['summary']['complete']
     assert build['manifestSha256'] == digest(root / 'fixtures/editor/manifest.json')
 evidence['editor']['earlierCases'] = {case['id']: {label: next(c['passed'] for c in r[0]['cases'] if c['id'] == case['id'])
                                                    for label, r in editor_reports.items()}
@@ -149,10 +155,13 @@ FACTS = ('shown', 'fields', 'code', 'text', 'sequence', 'clipboard-plain')
 for cid in EDITOR_CASES:
     case = next(c for c in registry['cases'] if c['id'] == cid)
     columns, record = [], {'control': case['control'], 'issue': case['issue'], 'renderers': {}}
-    for label, folder in editor_runs.items():
+    # Each pair is shown before and after its own fix.
+    shown = ('Main', 'Follow-up') if case['pair'] in FOLLOW_UP_PAIRS else ('Baseline', 'Main')
+    for label, folder in ((label, editor_runs[label]) for label in shown):
         result, observations, _ = editor_reports[label]
         outcome = next(c for c in result['cases'] if c['id'] == cid)
         observed = next(c for c in observations['cases'] if c['id'] == cid)
+        assert outcome['passed'] or not case['control'], (cid, label)
         png = folder / (cid + '.png')
         assert digest(png) == observed['pngSha256'] and digest(folder / (cid + '.docx')) == observed['outputSha256']
         lines = []
@@ -173,13 +182,15 @@ for cid in EDITOR_CASES:
     sheet = Image.new('RGB', (24 + 2 * (width + 16), 700 + 22 * max(len(c[3]) for c in columns)), '#e9eef3')
     draw = ImageDraw.Draw(sheet)
     draw.text((12, 10), f'{cid}  ({"control" if case["control"] else "reproducer"}, {case["issue"]})', font=bold, fill=INK)
-    draw.text((12, 36), f'Editor diagnostic {registry["suite"]}: shipped ribbon in Chromium {editor_reports["Fixed"][1]["browser"]}, '
-              f'{case.get("view", "flow")} view, end-of-action screenshot. Steps: {json.dumps(case["steps"], ensure_ascii=False)}'[:230], font=font, fill=MUTED)
+    draw.text((12, 36), f'Editor diagnostic {registry["suite"]}: shipped ribbon in Chromium {editor_reports["Follow-up"][1]["browser"]}, '
+              f'{case["view"]} view, end-of-action screenshot. Steps: {json.dumps(case["steps"], ensure_ascii=False)}'[:230], font=font, fill=MUTED)
     draw.text((12, 58), 'Expected: ' + json.dumps({k: v for k, v in case['expected'].items()
                                                   if k in ('shown', 'fields', 'code', 'text', 'sequence', 'copied', 'hidden')}, ensure_ascii=False)[:200], font=mono, fill=MUTED)
     for index, (label, commit, passed, lines, image) in enumerate(columns):
         x = 12 + index * (width + 16)
-        draw.text((x, 92), f'{label} Docxodus {commit[:8]}: {"PASS" if passed else "FAIL"}', font=bold, fill=GOOD if passed else BAD)
+        role = 'Before the fix' if index == 0 else 'With the fix'
+        draw.text((x, 92), f'{role}, Docxodus {label.lower()} {commit[:8]}: {"PASS" if passed else "FAIL"}', font=bold,
+                  fill=GOOD if passed else BAD)
         sheet.paste(image, (x, 120))
         for line, text in enumerate(lines):
             draw.text((x, 672 + 22 * line), text[:150], font=mono, fill=GOOD if text.startswith('PASS') else BAD)

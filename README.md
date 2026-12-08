@@ -1,4 +1,4 @@
-`redline-v60` adds two comparison cases, and `editor-ui-v3` fourteen browser cases, for five Docxodus issues. Each
+`redline-v60` adds two comparison cases, and `editor-ui-v3` eighteen browser cases, for five Docxodus issues. Each
 reproducer has a control that differs from it only in the defect's trigger:
 - **Byte-identical inputs that carry pending changes** ([#1894](https://github.com/JSv4/Docxodus/issues/1894), fix
   JSv4/Docxodus#1908): `redline-identity-pending` compares a package with itself; another author's insertion and
@@ -16,10 +16,18 @@ reproducer has a control that differs from it only in the defect's trigger:
   JSv4/Docxodus#1915): `link-display-text` types inside the display text of `{ HYPERLINK "{ MERGEFIELD Chart }" }`;
   the control's address is literal. `editor-ui-v3` adds a `sequence` fact that places pictures and fields within the
   saved text.
+- **Follow-ups to the merge-built link** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
+  JSv4/Docxodus#1923, after #1915 merged): `script-link-display-text` deletes all of the display text of a link whose
+  merged address, `javascript:void(0)`, renders with no target; the control's merged address is a web address.
+  `backspace-beside-citation` presses Backspace at the start of a link's display text right after a link that shows only
+  a note citation; the control has a space between the two links.
 
-Baseline Docxodus `85c0209c` fails all eight reproducers and passes all eight controls. The #1894 cases were measured
-on `c50c6938`, the head of #1908 (since merged), and the editor cases on `b70e6b12`, the head of #1915, which
-holds #1910 and #1913 (both since merged) and #1922, which it is stacked on; every case passes. Re-measure if a head moves. See
+Baseline Docxodus `85c0209c` fails the first eight reproducers and passes their controls. The #1894 cases were measured
+on `c50c6938`, the head of #1908 (since merged), and the first seven editor pairs on `206c73bf`, `main` with #1910,
+#1913, #1922 and #1915 merged, where every one of them passes. The two follow-up pairs pin defects #1915 left on that
+`main`, which fails both reproducers and passes both controls; on `03fb1b23`, the head of #1923, all four pass. The
+baseline predates the editable merge-built link and fails the follow-up controls too, so those pairs are not compared
+against it. Re-measure if a head moves. See
 [the measured outcomes and labelled screenshots](docs/results/identity-pictures-and-links/README.md).
 
 `redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
