@@ -60,6 +60,53 @@ ATOM_CASES = [
     ('clipboard-html', True, run('Vessel ') + LITERAL_IF + run(' at dusk'), {},
      {'text': 'Vessel moored at dusk', 'shown': 'Vessel moored at dusk', 'copied': 'Vessel moored at dusk', 'hidden': 'Kestrel'}),
 ]
+# Docxodus #1911, #1912, #1914 and #1916 (v3): Shift+Enter before a tracked deletion or a field atom, a list item's
+# tracked deletion on the page, and rich text pasted into a paragraph that holds text. Harbour text authored here.
+DUSK = f'<w:del w:id="21" {STAMP}><w:r><w:delText xml:space="preserve"> at dusk</w:delText></w:r></w:del>'
+TIDE_IF = _field(_code(' IF ') + _field(_code(' MERGEFIELD Tide '), run('high')) + _code(' = "low" "wait" "ready" '), run('ready'))
+TIDE_MERGE = _field(_code(' MERGEFIELD Tide '), run('ready'))
+NUMBERING = (f'<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/>'
+             '<w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/>'
+             '<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+             '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>')
+ITEM = '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>'
+BERTHS = 'https://example.com/berths'
+CLIPBOARD = {'text/plain': 'Kestrel at the east quay', 'text/html': f'<b>Kestrel</b> at the <a href="{BERTHS}">east quay</a>'}
+
+
+def _chores(listed):
+    # Two items of one list around a plain paragraph, so the second shows 2.; the control's last paragraph is plain.
+    return (para(props=ITEM, runs=run('Moor the skiff')) + para(runs=run('Check the tide board.'))
+            + para(props=ITEM if listed else '', runs=run('Stow the oars')))
+
+
+LIST_GESTURE = {'track': True, 'caret': ['before', 'Stow the oars'], 'backspaces': 2, 'click': 'Check the tide board.',
+                'item': 'Stow the oa'}
+LIST_SAVED = ['Moor the skiff', 'Check the tide board.', 'Stow the oa[-rs-]']
+EDIT_CASES = [
+    # Shift+Enter and one typed character at the end of a paragraph's live text, just before a tracked deletion that
+    # ends it, saves one break, then the character, then the deletion; the control's paragraph has no deletion.
+    ('break-before-deletion', False, 1912, para(runs=run('Lamp lit') + DUSK), {'caret': ['before', 'Lamp lit'], 'typed': 'X'},
+     {'text': 'Lamp lit\nX', 'shown': 'Lamp lit\nX', 'marked': ['Lamp lit\nX[- at dusk-]']}),
+    ('break-before-deletion', True, 1912, para(runs=run('Lamp lit')), {'caret': ['before', 'Lamp lit'], 'typed': 'X'},
+     {'text': 'Lamp lit\nX', 'shown': 'Lamp lit\nX', 'marked': ['Lamp lit\nX']}),
+    # The same just before an atom that shows a word; the control's field is a plain merge field, not an atom.
+    ('break-before-atom', False, 1914, para(runs=run('Pilot boat ') + TIDE_IF), {'caret': ['before', 'Pilot boat '], 'typed': 'X'},
+     {'text': 'Pilot boat \nXhighready', 'shown': 'Pilot boat \nXready', 'fields': 2,
+      'code': ' IF  MERGEFIELD Tide  = "low" "wait" "ready" '}),
+    ('break-before-atom', True, 1914, para(runs=run('Pilot boat ') + TIDE_MERGE), {'caret': ['before', 'Pilot boat '], 'typed': 'X'},
+     {'text': 'Pilot boat \nXready', 'shown': 'Pilot boat \nXready', 'fields': 1, 'code': ' MERGEFIELD Tide '}),
+    # With tracking on, two Backspaces at the end of the second list item, then a click on the plain paragraph: once
+    # focus leaves, the item shows the deleted letters as a deletion under its number; the control's paragraph is plain.
+    ('list-deletion-shown', False, 1916, _chores(True), LIST_GESTURE, {'marked': LIST_SAVED, 'marker': '2.', 'pageDeleted': 'rs'}),
+    ('list-deletion-shown', True, 1916, _chores(False), LIST_GESTURE, {'marked': LIST_SAVED, 'marker': None, 'pageDeleted': 'rs'}),
+    # Ctrl+V of a bold word and a link into a paragraph that holds text keeps both and leaves the rest of the paragraph
+    # as it was; the control pastes the same into an empty paragraph.
+    ('paste-formatting', False, 1911, para(runs=run('Moor , then signal.')), {'caret': ['at', 'Moor '], 'clipboard': CLIPBOARD},
+     {'text': 'Moor Kestrel at the east quay, then signal.', 'bold': ['Kestrel'], 'links': [['east quay', BERTHS]]}),
+    ('paste-formatting', True, 1911, para(runs=''), {'caret': ['at', ''], 'clipboard': CLIPBOARD},
+     {'text': 'Kestrel at the east quay', 'bold': ['Kestrel'], 'links': [['east quay', BERTHS]]}),
+]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -106,7 +153,18 @@ def generate(root=ROOT):
                       'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
                                  'origin': 'Original literal OOXML, field instructions and harbour text authored for this diagnostic',
                                  'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v2', 'version': 2,
+    for action, control, issue, body, gesture, facts in EDIT_CASES:
+        cid = action + ('-control' if control else '')
+        path = folder / (cid + '.docx')
+        package(path, body, styles_xml=STYLES, numbering_xml=NUMBERING if action == 'list-deletion-shown' else None)
+        expected = {'tabs': 0, 'insertions': 0, 'rangeMarkers': 0, **facts}
+        cases.append({'id': cid, 'input': path.relative_to(root).as_posix(), 'sha256': digest(path),
+                      'action': action, 'control': control, **gesture, 'expected': expected, 'issue': f'JSv4/Docxodus#{issue}',
+                      'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
+                                 'origin': 'Original literal OOXML, field instructions, list numbering, clipboard markup '
+                                           'and harbour text authored for this diagnostic',
+                                 'assets': 'No imported document, font program, image, or external resource'}})
+    registry = {'schema': 1, 'suite': 'editor-ui-v3', 'version': 3,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -116,14 +174,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v2' or registry.get('version') != 2:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v3' or registry.get('version') != 3:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 18 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all nine reproducer/control pairs')
+    if len(ids) != 26 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all thirteen reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])
