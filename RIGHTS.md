@@ -1,3 +1,10 @@
+The eight editor cases for Docxodus #1911, #1912, #1914 and #1916 contain original harbour text, field instructions,
+list numbering, clipboard markup and literal OOXML authored in `bench/editor_fixtures.py`; the pasted link's address
+is the reserved `https://example.com/berths`. No product fixture, test, helper, document, image or font program is
+imported, and no text, document, script or patch from the issues was used. The eight screenshot sheets in
+`docs/results/editor-breaks-lists-paste/` show Chromium screenshots of the shipped Docxodus editor, composed by that
+folder's `Compose.py`; no Word output is included.
+
 The twelve redline cases for Docxodus #1892 and #1886 contain original orchard schedule and harbour text and literal
 OOXML authored in `bench/redline_fixtures.py`; the eight editor cases for #1886 contain original harbour text, field
 instructions and literal OOXML authored in `bench/editor_fixtures.py`, and the merge-built link's address is the

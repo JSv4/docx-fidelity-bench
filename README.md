@@ -1,3 +1,24 @@
+`editor-ui-v3` adds eight browser cases for four Docxodus editor defects, each reproducer with a control that differs
+only in the defect's trigger:
+- **Shift+Enter just before content that holds no caret** ([#1912](https://github.com/JSv4/Docxodus/issues/1912),
+  [#1914](https://github.com/JSv4/Docxodus/issues/1914)): `break-before-deletion` and `break-before-atom` press
+  Shift+Enter and type one character at the end of a paragraph's live text, just before a tracked deletion that ends the
+  paragraph or a field atom that shows a word, and require one `w:br`, then the character, then the deletion or field
+  (controls: no deletion; a plain merge field).
+- **A list item's tracked deletion on the page** ([#1916](https://github.com/JSv4/Docxodus/issues/1916)):
+  `list-deletion-shown` turns tracking on with the ribbon's own box, presses Backspace twice at the end of a list item
+  numbered `2.` (the list continues past a plain paragraph) and clicks the plain paragraph; the item must then show the
+  deleted letters as a deletion under the same number (control: a plain paragraph).
+- **Rich paste into a paragraph that holds text** ([#1911](https://github.com/JSv4/Docxodus/issues/1911)):
+  `paste-formatting` pastes a bold word and an `https` link with a real Ctrl+V and requires a bold run and a
+  `w:hyperlink` to the pasted address, with the rest of the paragraph unchanged (control: an empty paragraph).
+
+Saved documents gain `marked` (each paragraph's text with insertions and deletions marked in place), `bold` and `links`
+facts, checked only where a case declares them. Docxodus `main` `8d41e492` fails the four reproducers, each only on its
+own defect's checks, and passes the four controls; Docxodus `main` `a912982b`, with the fixes merged (PRs #1929, #1930 and #1931), passes all eight. All
+eighteen earlier editor cases pass on both, their inputs are byte-identical, and the PDF and redline suites are
+unchanged. See [the measured outcomes and labelled screenshots](docs/results/editor-breaks-lists-paste/README.md).
+
 `redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
 defects. Each reproducer has a control; every control differs from its reproducer only in the defect's trigger,
 except as noted for `-pair-removed-edit`:
@@ -534,7 +555,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
-reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, above).
+reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs and `editor-ui-v3` eight
+line-break, list and paste inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.

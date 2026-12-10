@@ -1,0 +1,539 @@
+{
+  "browser": {
+    "Baseline": "143.0.7499.4",
+    "Fixed": "143.0.7499.4"
+  },
+  "builds": {
+    "Baseline": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+    "Fixed": "a912982bc498f2e35e909133906a867f533a852c"
+  },
+  "cases": {
+    "break-before-atom": {
+      "control": false,
+      "issue": "JSv4/Docxodus#1914",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "code": " IF  MERGEFIELD Tide  = \"low\" \"wait\" \"ready\" ",
+            "fields": 2,
+            "shown": "Pilot boat \nX\nready",
+            "text": "Pilot boat \nX\nhighready"
+          },
+          "failedChecks": [
+            "text",
+            "shown"
+          ],
+          "outputSha256": "3bf47ea78b8a427408279544852397612ddc469dd40dfc34759ff7d4680ecaed",
+          "passed": false,
+          "pngSha256": "6b19ac8c532bf91e6975aa21246d6df09180ef3ea82cabd1fc668ab8e07d4786"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "code": " IF  MERGEFIELD Tide  = \"low\" \"wait\" \"ready\" ",
+            "fields": 2,
+            "shown": "Pilot boat \nXready",
+            "text": "Pilot boat \nXhighready"
+          },
+          "failedChecks": [],
+          "outputSha256": "a73d2e2f620bb25376395ef8a9ac48f4881458973851b0010c4bd41c4d191cf6",
+          "passed": true,
+          "pngSha256": "d8509600bc17559036b9f4fe1308db7fa6882dce47758768b0e0bedca9fd79ec"
+        }
+      },
+      "screenshot": "break-before-atom.png",
+      "screenshotSha256": "b8cf6bc942bfa7eb2de98185ade35078b9c09ea1854457c30cb93d0de90039ef"
+    },
+    "break-before-atom-control": {
+      "control": true,
+      "issue": "JSv4/Docxodus#1914",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "code": " MERGEFIELD Tide ",
+            "fields": 1,
+            "shown": "Pilot boat \nXready",
+            "text": "Pilot boat \nXready"
+          },
+          "failedChecks": [],
+          "outputSha256": "dcb7c79b63c53d726f3f9966e6e545b0ba04cb0114378bda70ff3031dbb86b5f",
+          "passed": true,
+          "pngSha256": "955a3f9585addf31b284812e2e7604a2f581a1c47b2fd4b3665a68293e12399a"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "code": " MERGEFIELD Tide ",
+            "fields": 1,
+            "shown": "Pilot boat \nXready",
+            "text": "Pilot boat \nXready"
+          },
+          "failedChecks": [],
+          "outputSha256": "dcb7c79b63c53d726f3f9966e6e545b0ba04cb0114378bda70ff3031dbb86b5f",
+          "passed": true,
+          "pngSha256": "ea600cb03acc00e19fca1698fbbf18d23389ea9c5dc765b80564a1658b307566"
+        }
+      },
+      "screenshot": "break-before-atom-control.png",
+      "screenshotSha256": "16f60b32e2142d86360e337586a53583d467287bbf7362b50e84e2228d7c7487"
+    },
+    "break-before-deletion": {
+      "control": false,
+      "issue": "JSv4/Docxodus#1912",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "marked": [
+              "Lamp lit\nX\n[- at dusk-]"
+            ],
+            "shown": "Lamp lit\nX\n",
+            "text": "Lamp lit\nX\n"
+          },
+          "failedChecks": [
+            "text",
+            "shown",
+            "marked"
+          ],
+          "outputSha256": "3c3d0599b4f1e541b44a72b6beb5e42c7e01c493595a2a684ee92e5bb7d0b3a7",
+          "passed": false,
+          "pngSha256": "7ed23d940521efca057041d53f6065d0cbaa6c7de63d486500f00b9352715d57"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "marked": [
+              "Lamp lit\nX[- at dusk-]"
+            ],
+            "shown": "Lamp lit\nX",
+            "text": "Lamp lit\nX"
+          },
+          "failedChecks": [],
+          "outputSha256": "a5b12b9808107ff671a34965a2ad4248fc7f18df9e765a4fbafb2b0d20b36577",
+          "passed": true,
+          "pngSha256": "75007810bb1c874540ffcdfdb284efdee6356929a24a9024251104745b4e3355"
+        }
+      },
+      "screenshot": "break-before-deletion.png",
+      "screenshotSha256": "a7e3a16d871464a8110190b6974b18ea30670202e97b91d50927720010b988a7"
+    },
+    "break-before-deletion-control": {
+      "control": true,
+      "issue": "JSv4/Docxodus#1912",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "marked": [
+              "Lamp lit\nX"
+            ],
+            "shown": "Lamp lit\nX",
+            "text": "Lamp lit\nX"
+          },
+          "failedChecks": [],
+          "outputSha256": "5f9702fb61912d340eeda1ad24bc9fd920e2d611658a06c03979cede941c41d7",
+          "passed": true,
+          "pngSha256": "e62ac15222884f38519aa7293d43bd61c3c0596d68e9d53c727f606d93cc1001"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "marked": [
+              "Lamp lit\nX"
+            ],
+            "shown": "Lamp lit\nX",
+            "text": "Lamp lit\nX"
+          },
+          "failedChecks": [],
+          "outputSha256": "5f9702fb61912d340eeda1ad24bc9fd920e2d611658a06c03979cede941c41d7",
+          "passed": true,
+          "pngSha256": "78582861ae34bef832aaac3fd687ab774d7f5758612f91757f831ccffcf815d2"
+        }
+      },
+      "screenshot": "break-before-deletion-control.png",
+      "screenshotSha256": "17944f7d4cdddb823f55759699e094cb43db58780b79bcd62dcef192007e34da"
+    },
+    "list-deletion-shown": {
+      "control": false,
+      "issue": "JSv4/Docxodus#1916",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "focus-moved": "Check the tide board.",
+            "marked": [
+              "Moor the skiff",
+              "Check the tide board.",
+              "Stow the oa[-rs-]"
+            ],
+            "page-deletion": "",
+            "page-number-after": "2.",
+            "page-number-before": "2."
+          },
+          "failedChecks": [
+            "page-deletion"
+          ],
+          "outputSha256": "8c531c877000b4ca2ab34a211b582ef2bb19945d825b4291a36a363395d36ccb",
+          "passed": false,
+          "pngSha256": "330eb714dcbc8f85b625b227b3ddb95d57c0f6f58b58b542df831597e3e3cdf9"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "focus-moved": "Check the tide board.",
+            "marked": [
+              "Moor the skiff",
+              "Check the tide board.",
+              "Stow the oa[-rs-]"
+            ],
+            "page-deletion": "rs",
+            "page-number-after": "2.",
+            "page-number-before": "2."
+          },
+          "failedChecks": [],
+          "outputSha256": "0a1053a0cb16f5c66f754639fbbbe0bbf011dbd8066f0d8bc7981bb34571fd64",
+          "passed": true,
+          "pngSha256": "ad72293a72c322a4713b13c6cda7983f44ca831cbf44d0678ec19b558ae86bcf"
+        }
+      },
+      "screenshot": "list-deletion-shown.png",
+      "screenshotSha256": "f0ec048b751013829b994ffdced84a0f101b84f5611ba0b4baa1dee9d5a8e2e1"
+    },
+    "list-deletion-shown-control": {
+      "control": true,
+      "issue": "JSv4/Docxodus#1916",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "focus-moved": "Check the tide board.",
+            "marked": [
+              "Moor the skiff",
+              "Check the tide board.",
+              "Stow the oa[-rs-]"
+            ],
+            "page-deletion": "rs",
+            "page-number-after": null,
+            "page-number-before": null
+          },
+          "failedChecks": [],
+          "outputSha256": "43b328950db53bc97af4f2ecd308564a69c16a9503e529369931fa9c7a87b490",
+          "passed": true,
+          "pngSha256": "4d1530ba2ab9a393bf7658731527dc7dfc24ef980bbda11175d063efb05fe388"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "focus-moved": "Check the tide board.",
+            "marked": [
+              "Moor the skiff",
+              "Check the tide board.",
+              "Stow the oa[-rs-]"
+            ],
+            "page-deletion": "rs",
+            "page-number-after": null,
+            "page-number-before": null
+          },
+          "failedChecks": [],
+          "outputSha256": "7051e7962365d6b121e665395429454f5ea7d3450bb55200236508bcc721a1ae",
+          "passed": true,
+          "pngSha256": "1b4f2a28cee21c01417e62b8c6410964de774ee1fc1e663422c4cdbb33eea6b2"
+        }
+      },
+      "screenshot": "list-deletion-shown-control.png",
+      "screenshotSha256": "e8ebc4f8a654b977d4b9916e33a10c2c03b1b943d928ef62749936522aed78e8"
+    },
+    "paste-formatting": {
+      "control": false,
+      "issue": "JSv4/Docxodus#1911",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "bold": [],
+            "links": [],
+            "text": "Moor Kestrel at the east quay, then signal."
+          },
+          "failedChecks": [
+            "bold",
+            "links"
+          ],
+          "outputSha256": "3aa5cba67e9927a32eab371b64a478270c0d022fb0a2e50c37e38346e4872960",
+          "passed": false,
+          "pngSha256": "7d163106ded958c2a6947b50ce07b4708a18a14d900555f1bd42bf4636cb185c"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "bold": [
+              "Kestrel"
+            ],
+            "links": [
+              [
+                "east quay",
+                "https://example.com/berths"
+              ]
+            ],
+            "text": "Moor Kestrel at the east quay, then signal."
+          },
+          "failedChecks": [],
+          "outputSha256": "e3cae2191a8a2d5f4875281f19eb13395540a8a781be21d90d44858bebe38132",
+          "passed": true,
+          "pngSha256": "69c0556c6e326db896c72bb66db3b832dd92b7d58eaf033afd12b81f17b1f56d"
+        }
+      },
+      "screenshot": "paste-formatting.png",
+      "screenshotSha256": "50934d3fb1280c22d9414dfdd5dfc7448982e24d4b08b026c0d25487ba56c89a"
+    },
+    "paste-formatting-control": {
+      "control": true,
+      "issue": "JSv4/Docxodus#1911",
+      "renderers": {
+        "Baseline": {
+          "commit": "8d41e492faf23c3bde4dcf4012126ab29e76ccc3",
+          "facts": {
+            "bold": [
+              "Kestrel"
+            ],
+            "links": [
+              [
+                "east quay",
+                "https://example.com/berths"
+              ]
+            ],
+            "text": "Kestrel at the east quay"
+          },
+          "failedChecks": [],
+          "outputSha256": "c04cb8596c2551db730208ea640a71b3ded8aa943679859839f9991b7fb515af",
+          "passed": true,
+          "pngSha256": "0225c1f044df007aeb4ac41ead94d7bc1f1e05dbc32275ae39f33db0c3010faa"
+        },
+        "Fixed": {
+          "commit": "a912982bc498f2e35e909133906a867f533a852c",
+          "facts": {
+            "bold": [
+              "Kestrel"
+            ],
+            "links": [
+              [
+                "east quay",
+                "https://example.com/berths"
+              ]
+            ],
+            "text": "Kestrel at the east quay"
+          },
+          "failedChecks": [],
+          "outputSha256": "8b1f7d485cb4f7239681922c24f9f4775e769fbabbc30b9828fc3bdcf05124f2",
+          "passed": true,
+          "pngSha256": "fbfbad7a2639ab80e6e6abfa7f27d4a4113271c8243278084120866aa6453249"
+        }
+      },
+      "screenshot": "paste-formatting-control.png",
+      "screenshotSha256": "fbc39dae48fe127991c9802160bc57f572109bee27253ffc86daa12b218c60fc"
+    }
+  },
+  "composeSha256": "bf96c5ea37153bc93f5b76f91e5d367e5214fa29b39e628bcb93eb101428c63b",
+  "earlierCases": {
+    "atom-delete": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "atom-delete-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "atom-edits": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "atom-edits-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "caret": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "caret-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "clipboard-html": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "clipboard-html-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "copy": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "copy-classes": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "copy-classes-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "copy-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "review-count": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "review-count-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "revision-target": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "revision-target-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "tab-after-typing": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    },
+    "tab-after-typing-control": {
+      "Baseline": {
+        "failedChecks": [],
+        "passed": true
+      },
+      "Fixed": {
+        "failedChecks": [],
+        "passed": true
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Focused editor-ui-v3 runs; unweighted, no reference application capture.",
+  "suite": "editor-ui-v3",
+  "summaries": {
+    "Baseline": {
+      "complete": true,
+      "controlsPassed": true,
+      "observed": 26,
+      "passed": 22,
+      "required": 26
+    },
+    "Fixed": {
+      "complete": true,
+      "controlsPassed": true,
+      "observed": 26,
+      "passed": 26,
+      "required": 26
+    }
+  }
+}
