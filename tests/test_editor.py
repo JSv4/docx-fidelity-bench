@@ -12,6 +12,18 @@ def document(case):
         return archive.read('word/document.xml').decode()
 
 
+def undispatched(adapter, registry):
+    """The registry's actions the adapter has no branch for. `review-count` reads only the badge every case reads; the
+    copy actions share a `startsWith('copy')` branch; a page-view case needs the `?paginated=1` load."""
+    def dispatched(action):
+        return (action == 'review-count' or f"item.action === '{action}'" in adapter
+                or (action.startswith('copy') and "item.action.startsWith('copy')" in adapter))
+    missing = sorted({c['action'] for c in registry['cases'] if not dispatched(c['action'])})
+    if any(c.get('view') == 'page' for c in registry['cases']) and "item.view === 'page' ? '/?paginated=1'" not in adapter:
+        missing.append('view: page')
+    return missing
+
+
 class EditorDiagnosticContractTests(unittest.TestCase):
     def test_original_packages_and_exact_expectations_regenerate(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -24,6 +36,15 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             write_json(root / 'fixtures/editor/manifest.json', first)
             with self.assertRaisesRegex(ValueError, 'declarations differ'):
                 editor_fixtures.validate(root)
+
+    def test_the_adapter_dispatches_every_declared_action(self):
+        # A merge or edit that drops a branch is otherwise found only after a browser run, and a dropped gesture leaves
+        # some reproducers' inputs, saved unedited, exactly what they expect.
+        adapter = (editor_fixtures.ROOT / 'adapters/editor-diagnostic.mjs').read_text()
+        registry = read_json(editor_fixtures.ROOT / 'fixtures/editor/manifest.json')
+        self.assertEqual([], undispatched(adapter, registry))
+        self.assertEqual(['gesture'], undispatched(adapter.replace("item.action === 'gesture'", 'false'), registry))
+        self.assertEqual(['view: page'], undispatched(adapter.replace("item.view === 'page'", 'false'), registry))
 
     def test_input_mutation_cannot_be_selected_away(self):
         with tempfile.TemporaryDirectory() as folder:

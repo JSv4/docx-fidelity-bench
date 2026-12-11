@@ -21,7 +21,7 @@ and #1907), #1922 and #1915 (#1899), and #1923, the follow-up to #1915, all sinc
 at `c50c6938`, the head of #1908, before it merged as `b06f1855`. The first seven editor pairs were measured at
 `206c73bf`, `main` after those merges, and the six follow-up pairs at `206c73bf` and at `acac4e9a`, the head of #1923,
 before it merged as `313fc058`. That merge also brought in `main`'s later editor fixes, so it was measured as well: all
-44 editor cases pass there, with the split note laid out as on the other builds. Neither `313fc058` nor #1923's previous
+52 editor cases pass there, with the split note laid out as on the other builds. Neither `313fc058` nor #1923's previous
 head, `799efa87`, is on the sheets; `799efa87` passed the follow-up pairs too, measured before the diagnostic checked the
 note's text. Re-measure if a head moves.
 
@@ -38,7 +38,7 @@ restored), and it holds those three changes as revisions where none is expected.
 changes one unrelated word, already resolves the inputs first and passes on both builds. The authored redlines score
 100 on both cases.
 
-## Editor diagnostic (`editor-ui-v3`)
+## Editor diagnostic (`editor-ui-v4`)
 
 | Case | Issue | Baseline `85c0209c` | Main `206c73bf` |
 | --- | --- | --- | --- |
@@ -73,11 +73,14 @@ changes one unrelated word, already resolves the inputs first and passes on both
 | `delete-end-of-split-note-part-control` | #1923 review | pass | pass |
 
 In `sequence`, U+FFFC stands for a picture shown and U+27E6/U+27E7 bracket a field. The eighteen `editor-ui-v1` and
-`-v2` cases pass on all three builds. On the baseline the merge-built link is a non-editable atom, so the `s` typed inside
+`-v2` cases pass on all three builds. The eight `editor-ui-v3` cases, for Docxodus #1911, #1912, #1914 and #1916, pin
+fixes `main` took after all three builds: on each, their four reproducers fail and their four controls pass, and at
+`313fc058` all eight pass ([their own results](../editor-breaks-lists-paste/README.md)). On the baseline the merge-built link is a non-editable atom, so the `s` typed inside
 its display text is saved nowhere (`text` is `Check the https://example.com/tidestide table tonight`, the hidden
 address included); with the fix stack it lands in the link's shown text and the field keeps its merged address.
 `break-before-field`'s control types Shift+Enter inside the text before the field: Shift+Enter just before a field
-atom whose new line still shows something saves two breaks on the baseline; that is Docxodus #1914, not pinned here.
+atom whose new line still shows something saves two breaks on the baseline; that is Docxodus #1914, which
+`editor-ui-v3`'s `break-before-atom` pins.
 On the baseline the first two follow-up pairs fail alike, reproducer and control, as the merge-built link is still an atom
 there; the four review pairs fail their reproducers and pass their controls, as on `main`.
 On `main` a merged `javascript:void(0)` loses its `href` when rendered and the editor did not take the link's hidden
@@ -104,7 +107,9 @@ among them Docxodus #1908 and #1909, which change comparison only, and #1893, wh
 runs used every check the track defines (markup round trips, LibreOffice 24.2.7.2 text round trips, the Open XML SDK
 validator and the declared assertions) on Linux; they are `--case` diagnostics, not suite scores. The editor runs used
 Playwright's Chromium 158.0.8127.88 with the shipped ribbon bundle of each build, and the validator reported no finding for
-any input or saved output. No reference application capture was made for these cases. `Compose.py` reads the six run
+any input or saved output. The editor runs were made again with the `editor-ui-v4` registry after the bench's `main`
+gave `editor-ui-v3` to the #1911-#1916 cases; every earlier case's outcome on each build is the one measured before. No
+reference application capture was made for these cases. `Compose.py` reads the six run
 folders (authored calibration, baseline and #1908-head redline runs; baseline, `main` and #1923-head editor runs),
 checks every package and screenshot against the run's own digests, and writes the sheets and `evidence.json`: each
 run's failed checks and output and rendering digests.
