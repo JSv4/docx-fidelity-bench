@@ -44,13 +44,18 @@ def case(case_id):
     return next(c for c in redline.validate_registry()['cases'] if c['id'] == case_id)
 
 
+def identical_inputs(record):
+    """A byte-identical pair: the correct redline is an input's accepted view, so no other answer is required of it."""
+    return len(record['inputs']) == 2 and record['inputs'][0]['sha256'] == record['inputs'][1]['sha256']
+
+
 class RedlineRegistry(unittest.TestCase):
     def test_registry_is_valid_and_versioned(self):
         registry = redline.validate_registry()
-        self.assertEqual(registry['suite']['id'], 'redline-v59')
-        self.assertEqual(len(registry['cases']), 394)
+        self.assertEqual(registry['suite']['id'], 'redline-v60')
+        self.assertEqual(len(registry['cases']), 396)
         issues = {c['issue'] for c in registry['cases'] if c['issue']}
-        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1702, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1817, 1844, 1886, 1892)})
+        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1702, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1817, 1844, 1886, 1892, 1894)})
 
     def test_every_issue_has_a_reproducer_and_a_control(self):
         by_issue = {}
@@ -1139,7 +1144,7 @@ class AuthoredCalibration(unittest.TestCase):
 
     def test_reproducers_and_controls_differ_from_their_original(self):
         for record in cases(operation='compare'):
-            if record['kind'] == 'identity' or 'semanticPreflight' in record:
+            if record['kind'] == 'identity' or 'semanticPreflight' in record or identical_inputs(record):
                 continue
             accepted, rejected = load(record['expected']['accepted']), load(record['expected']['rejected'])
             wrong_resolutions = {scope: revisions.resolve(accepted.story_parts(), mode)
@@ -1212,7 +1217,7 @@ class GamingIsRejected(unittest.TestCase):
 
     def test_copying_either_input_fails_a_round_trip(self):
         for record in cases(operation='compare'):
-            if record['kind'] == 'identity' or 'semanticPreflight' in record:
+            if record['kind'] == 'identity' or 'semanticPreflight' in record or identical_inputs(record):
                 continue
             left, right = load(record['expected']['rejected']), load(record['expected']['accepted'])
             for candidate in (left, right):
@@ -1222,6 +1227,22 @@ class GamingIsRejected(unittest.TestCase):
                             'rejected': revisions.resolve(candidate.story_parts(), 'reject')}
                 assertions_pass = all(redline._assertion(a, candidate, resolved)['passed'] for a in record['assertions'])
                 self.assertFalse(accepted == revisions.view(right) and rejected == revisions.view(left) and assertions_pass, record['id'])
+
+    def test_identical_pending_inputs_returned_as_they_are_fail_a_round_trip(self):
+        # Docxodus #1894: returning a byte-identical input unchanged keeps another author's pending changes, so
+        # reject-all removes them; the input's accepted view passes.
+        record = case('redline-identity-pending')
+        self.assertTrue(identical_inputs(record))
+        def outcome(candidate):
+            accepted, rejected = views(candidate)
+            resolved = {'redline': None, 'output': None,
+                        'accepted': revisions.resolve(candidate.story_parts(), 'accept'),
+                        'rejected': revisions.resolve(candidate.story_parts(), 'reject')}
+            return (accepted == revisions.view(load(record['expected']['accepted']))
+                    and rejected == revisions.view(load(record['expected']['rejected']))
+                    and all(redline._assertion(a, candidate, resolved)['passed'] for a in record['assertions']))
+        self.assertFalse(outcome(load(record['inputs'][0])))
+        self.assertTrue(outcome(load(record['expected']['accepted'])))
 
     def test_whole_document_churn_round_trips_but_fails_preservation(self):
         record = case('redline-field-shared-end-append')

@@ -24,7 +24,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v59', 'version': 59}
+SUITE = {'id': 'redline-v60', 'version': 60}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -396,6 +396,7 @@ def generate():
     cached_reference_results(corpus)
     labelled_entries_with_edit(corpus)
     field_edge_edits(corpus)
+    identical_pending_inputs(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -4081,3 +4082,50 @@ def field_edge_edits(corpus):
                        [untracked(CLOSING)])
             corpus.cases[-1]['spanEdit'] = {'version': 1, 'tracked': tracked, 'paragraphIndex': 1,
                                             'start': start, 'length': length, 'replacement': ''}
+
+
+def identical_pending_inputs(corpus):
+    """Byte-identical inputs that carry pending tracked changes (Docxodus #1894).
+
+    A comparison resolves its inputs' own pending changes as accepted before it diffs them, so accept-all and
+    reject-all of the redline are the revised and the original document, each as accepted. Two byte-identical inputs
+    took a shortcut that returned the input with its pending changes intact, so reject-all removed Counsel's insertion
+    and restored the deletion, in the body and in the header, and the redline reported Counsel's changes as the
+    comparison's own. The control's right input changes one unrelated word, which the comparison already handled so."""
+    issue = 'JSv4/Docxodus#1894'
+    counsel = 'Counsel'
+
+    def documents(rev, edited):
+        quay = 'west' if edited else 'east'
+        pending = (p(t(f'Harbour notice for the {quay} quay.'))
+                   + p(t('The pilot boards at ') + rev.ins(t('first '), counsel) + t('light.'))
+                   + p(t('Moorings stay ') + rev.dele(t('closed '), counsel) + t('open.')) + p(t(CLOSING)))
+        header = p(t('Notice ') + rev.ins(t('seven'), counsel))
+        accepted = (p(t(f'Harbour notice for the {quay} quay.')) + p(t('The pilot boards at first light.'))
+                    + p(t('Moorings stay open.')) + p(t(CLOSING)))
+        return {'body': pending, 'header': header}, {'body': accepted, 'header': p(t('Notice seven'))}
+
+    for control in (False, True):
+        case_id = 'redline-identity-pending' + ('-control' if control else '')
+        left_doc, left_accepted = documents(Revisions(), False)
+        right_doc, right_accepted = documents(Revisions(), control)
+        left = corpus.file(case_id, 'left', **left_doc)
+        right = corpus.file(case_id, 'right', **right_doc) if control else left
+        accepted = corpus.file(case_id, 'accepted', **right_accepted)
+        rejected = corpus.file(case_id, 'rejected', **left_accepted) if control else accepted
+        if control:
+            rev = Revisions()
+            body = right_accepted['body'].replace(t('Harbour notice for the west quay.'),
+                                                  t('Harbour notice for the ') + rev.dele(t('east')) + rev.ins(t('west')) + t(' quay.'))
+            authored = corpus.file(case_id, 'authored-redline', body=body, header=right_accepted['header'])
+        else:
+            authored = accepted
+        texts = ['The pilot boards at first light.', 'Moorings stay open.', CLOSING]
+        assertions = [untracked(*texts), untracked('Notice seven', story='headers')]
+        if not control:
+            assertions.insert(0, {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 0})
+        corpus.add(case_id, 'identity', 'control' if control else 'reproducer', issue,
+                   ('One unrelated word edited between inputs' if control else 'Byte-identical inputs')
+                   + ' carrying pending changes by another author in the body and the header', 'compare',
+                   [dict(left, role='left'), dict(right, role='right')], {'accepted': accepted, 'rejected': rejected},
+                   authored, assertions)

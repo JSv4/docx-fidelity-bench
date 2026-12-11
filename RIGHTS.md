@@ -1,3 +1,14 @@
+The two redline cases for Docxodus #1894 contain original harbour notice text and literal OOXML authored in
+`bench/redline_fixtures.py`; the twenty-six editor cases for #1906, #1907, #1898, #1899 and the review of #1923 contain
+original harbour text, field instructions, footnote text ("Berths as posted at noon.", "Mooring line 1 checked." to
+"Mooring line 300 checked.", "Mooring lines checked.", "Tides as posted.") and literal OOXML authored in
+`bench/editor_fixtures.py`, an 8 by 8 solid-colour PNG generated there, the reserved `https://example.com/tides` and
+`https://example.com/berths` addresses, and the inert `javascript:void(0)` address. No product fixture, test, helper, document, image or font
+program is imported, and no text, document, script or patch from the issues was used. The twenty-eight screenshot sheets in
+`docs/results/identity-pictures-and-links/` show LibreOffice 24.2.7.2 PDFs of the redline packages and of Docxodus
+outputs made from them, and Chromium screenshots of the shipped Docxodus editor, composed by that folder's
+`Compose.py`; no Word output is included.
+
 The eight editor cases for Docxodus #1911, #1912, #1914 and #1916 contain original harbour text, field instructions,
 list numbering, clipboard markup and literal OOXML authored in `bench/editor_fixtures.py`; the pasted link's address
 is the reserved `https://example.com/berths`. No product fixture, test, helper, document, image or font program is

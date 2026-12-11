@@ -1,3 +1,53 @@
+`redline-v60` adds two comparison cases, and `editor-ui-v4` twenty-six browser cases, for five Docxodus issues and one
+review. Each
+reproducer has a control that differs from it only in the defect's trigger:
+- **Byte-identical inputs that carry pending changes** ([#1894](https://github.com/JSv4/Docxodus/issues/1894), fix
+  JSv4/Docxodus#1908): `redline-identity-pending` compares a package with itself; another author's insertion and
+  deletion in the body and insertion in the header must be resolved as accepted, leaving no revision. The control's
+  right input changes one unrelated word.
+- **A picture removed with Backspace** ([#1906](https://github.com/JSv4/Docxodus/issues/1906), fix
+  JSv4/Docxodus#1910) and **text typed just after a picture** ([#1907](https://github.com/JSv4/Docxodus/issues/1907),
+  fix JSv4/Docxodus#1913): `picture-backspace` and `picture-typing` act just after an inline picture; the controls one
+  character later, or just before it.
+- **Editor field follow-ups** ([#1898](https://github.com/JSv4/Docxodus/issues/1898), fix JSv4/Docxodus#1913):
+  Shift+Enter before a field that shows nothing and ends the paragraph (`break-before-field`), a space typed after a
+  field (`space-after-field`), text typed after a page field with an empty result (`empty-field-typing`, page view),
+  and a copy that starts in the host page (`host-copy`).
+- **A merge-built link's display text** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
+  JSv4/Docxodus#1915): `link-display-text` types inside the display text of `{ HYPERLINK "{ MERGEFIELD Chart }" }`;
+  the control's address is literal. `editor-ui-v4` adds a `sequence` fact that places pictures and fields within the
+  saved text.
+- **Follow-ups to the merge-built link** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
+  JSv4/Docxodus#1923, after #1915 merged): `script-link-display-text` deletes all of the display text of a link whose
+  merged address, `javascript:void(0)`, renders with no target; the control's merged address is a web address.
+  `backspace-beside-citation` presses Backspace at the start of a link's display text right after a link that shows only
+  a note citation; the control has a space between the two links.
+- **Delete just before a note citation** (found in review of JSv4/Docxodus#1923, fixed there):
+  `delete-before-citation-tab` presses Delete just before a citation followed by a tab, and `delete-before-citation-join`
+  just before a citation that ends its paragraph. The citation must take the key, so the tab and the paragraph break
+  stay; each control has no citation, and Delete takes the tab or joins the paragraphs. `editor-ui-v4` adds `notes`
+  and `paragraphs` facts for these and the citation pair above.
+- **A key past a note citation, and Delete at a split note's page end** (found in review of JSv4/Docxodus#1923, fixed
+  there): `backspace-over-deletion-to-citation`, with tracked changes shown, presses Backspace just after a deleted word
+  that follows a citation. The step over the deletion must stop at the citation, so `Berth 4` stays; the control has no
+  citation, and Backspace takes the `4`. `delete-end-of-split-note-part` presses Delete, in page view, at the end of the
+  part of a long footnote paragraph that the page it starts on shows. That is not the paragraph's end, so the note keeps
+  both of its paragraphs and its text; the control's note fits on its page, and Delete joins its two paragraphs. The
+  diagnostic checks, before the key, that the reproducer's paragraph continues on a later page and the control's does
+  not. `editor-ui-v4` adds `noteParagraphs` and `noteText` facts for it. These expectations follow Docxodus's rule that
+  a key does not act past a citation or a page's split of a note; Word deletes the citation, or the next character.
+
+Baseline Docxodus `85c0209c` fails the first eight reproducers and passes their controls. The #1894 cases were measured
+on `c50c6938`, the head of #1908 (since merged), and the first seven editor pairs on `206c73bf`, `main` with #1910,
+#1913, #1922 and #1915 merged, where every one of them passes. The two follow-up pairs pin defects #1915 left on that
+`main`, and the four review pairs pin defects found in review of #1923, also on that `main`. `main` fails all six
+reproducers and passes their controls; on `acac4e9a`, the head of #1923, all twelve pass, and they pass on `313fc058`,
+the commit #1923 merged as, too. The baseline predates the
+editable merge-built link and fails the first two follow-up controls too, so the follow-up pairs are not compared
+against it; it fails the four review reproducers and passes their controls, as `main` does. Re-measure if a head
+moves. See
+[the measured outcomes and labelled screenshots](docs/results/identity-pictures-and-links/README.md).
+
 `editor-ui-v3` adds eight browser cases for four Docxodus editor defects, each reproducer with a control that differs
 only in the defect's trigger:
 - **Shift+Enter just before content that holds no caret** ([#1912](https://github.com/JSv4/Docxodus/issues/1912),
@@ -555,8 +605,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
-reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs and `editor-ui-v3` eight
-line-break, list and paste inputs, above).
+reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
+line-break, list and paste inputs and `editor-ui-v4` twenty-six picture, field, link and citation inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.

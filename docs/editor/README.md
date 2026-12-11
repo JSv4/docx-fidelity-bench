@@ -1,20 +1,23 @@
-# Editor browser diagnostic v3
+# Editor browser diagnostic v4
 
 This unweighted diagnostic exercises the shipped `mountRibbon` and `DocxEditor` surface.
 It is separate from the PDF and redline metrics. It does not claim Word layout parity or
 satisfy the standalone PDF export's browser-sandbox eligibility contract.
 
-Twenty-six original inputs form thirteen reproducer/control pairs: empty move/custom-XML review counts,
+Fifty-two original inputs form twenty-six reproducer/control pairs: empty move/custom-XML review counts,
 unanchored revision lookup, ArrowRight across a tab, actual plain/rich clipboard copy
-with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, and (v3, Docxodus
+with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, (v3, Docxodus
 #1911, #1912, #1914 and #1916) a line break before a deletion or an atom, a list item's tracked deletion on the page,
-and a rich paste into a paragraph that holds text.
-`bench/editor_fixtures.py` authors the complete OOXML, Cedar and harbour text, field instructions, list numbering,
-clipboard markup, identities, expected text and native carrier counts. No product fixtures, test
+and a rich paste into a paragraph that holds text, and (v4) thirteen gestures beside pictures, fields, links and note
+citations. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
+list numbering, clipboard markup, an 8 by 8 solid-colour PNG, identities, expected text and native carrier counts. No
+product fixtures, test
 harness, private editor state, imported document, or generation helper is copied in.
 
-A field whose code holds another field's result (an IF that tests a merge field, a link whose
-address is a merge field) is one non-editable atom in the editor. The v2 pairs act beside one:
+A field whose code holds another field's result (an IF that tests a merge field, and, until Docxodus #1899, a
+link whose address is a merge field) is one non-editable atom in the editor. The v2 pairs act beside one; their
+expectations hold whether the merge-built link is an atom or, as v4's `link-display-text` requires, a link whose
+display text is edited in place:
 
 | Pair | Gesture | Control |
 | --- | --- | --- |
@@ -60,6 +63,44 @@ depends on how the browser pastes. The eighteen v1 and v2 inputs, gestures and c
 caret helper now also looks past the first paragraph and places the caret after a given text (`at`), which a
 one-paragraph input does not change. [Measured outcomes and labelled screenshots](../results/editor-breaks-lists-paste/README.md).
 
+Version 4 adds thirteen pairs, each a declared `gesture`: its steps (a caret placed in the rendered text, real
+key presses and typing, or a copy) run in order, then the caret leaves the paragraph and the document is saved.
+The caret steps act in the first paragraph, except `note-end`, which puts the caret at the end of the first paragraph
+the page view's note areas show; an input may hold more paragraphs.
+
+| Pair | Issue | Gesture | Control |
+| --- | --- | --- | --- |
+| `picture-backspace` | #1906 | Backspace just after an inline picture | Backspace one character later |
+| `picture-typing` | #1907 | type just after an inline picture | type just before it |
+| `break-before-field` | #1898 | Shift+Enter just before a field that shows nothing and ends the paragraph | Shift+Enter inside the text before it |
+| `space-after-field` | #1898 | type ` up` after a field that ends the paragraph | the paragraph ends in a word |
+| `empty-field-typing` | #1898 | in the page view, type just after a page field with an empty result | type just before it |
+| `host-copy` | #1898 | select from the page's own heading into the paragraph and copy | the field's word is literal code |
+| `link-display-text` | #1899 | type inside a merge-built link's display text | the link's address is literal |
+| `script-link-display-text` | #1899 | Backspace over all of the display text of a link to a merged `javascript:void(0)` | the merged address is a web address |
+| `backspace-beside-citation` | #1899 | Backspace at the start of a link's display text, right after a link that shows only a footnote citation | a space between the two links |
+| `delete-before-citation-tab` | #1923 | Delete just before a footnote citation followed by a tab | no citation: Delete takes the tab |
+| `delete-before-citation-join` | #1923 | Delete just before a footnote citation that ends its paragraph | no citation: Delete joins the next paragraph |
+| `backspace-over-deletion-to-citation` | #1923 | with revisions shown, Backspace just after a deleted word that follows a footnote citation | no citation: Backspace steps over the deletion and takes the `4` before it |
+| `delete-end-of-split-note-part` | #1923 | in the page view, Delete at the end of the part of a long footnote paragraph that the page it starts on shows, the rest on a later page | a short note: Delete at the end of its first paragraph joins the second |
+
+Version 4 adds five saved-document facts. `notes` counts the footnote and endnote citations
+(`w:footnoteReference`, `w:endnoteReference`) outside deletions, `paragraphs` the
+paragraphs directly in the body (not those in tables or text boxes), `noteParagraphs` the paragraphs of the footnotes,
+their separators left out, and `noteText` those paragraphs' text, one line each, deletions left out. `sequence` is `shown`, with U+FFFC for each picture shown (a `w:drawing` or `w:pict`
+outside every field's code and outside runs with direct `w:vanish`), and each outermost complex or simple
+field outside deletions bracketed by U+27E6 where it begins and U+27E7 where it ends. Text typed beside a picture or
+a field that adds no text saves the same `text` on either side of it; only the sequence tells them apart. `host-copy`
+starts its selection outside the editor, so the browser, not the editor, writes the clipboard; it requires no hidden
+merged value anywhere in the clipboard's `text/html`, attributes included. The host page takes `?paginated=1` for
+the page view. The twenty-six v1, v2 and v3 inputs, gestures and checks are unchanged. Shift+Enter just before a field atom
+whose new line still shows something (its text, or text after it) also saves two breaks, measured on Docxodus
+`85c0209c`; that is Docxodus #1914, which v3's `break-before-atom` pins.
+
+The citation pairs check the saved document only: that it keeps the citation, and the space, tab or paragraph
+break beside it. What the page shows is not observed, so an editor that removed a citation's box from the page while
+the document kept the citation would still pass them.
+
 The lookup case calls the public `revisionAt` on a detached copy of the actual rendered mark,
 then accepts that entry through the public API. The saved OOXML must have accepted the real
 insertion while preserving the unrelated empty markers. This deliberately tests the API's
@@ -76,7 +117,7 @@ Every run binds exact clean renderer source, the production build receipt and ru
 hashes, the additional ribbon build command/bundle hash, browser version/executable hash,
 input manifest, action scripts, saved DOCX and labeled screenshot hashes. All declarations
 and input hashes are checked before and after the run. Unsupported browser/runtime actions
-remain unmeasured; the summary is complete only when all twenty-six actions are observed and every
+remain unmeasured; the summary is complete only when all fifty-two actions are observed and every
 control passes. Individual failures remain visible. There is no weighted score.
 
 Provision .NET 10, the WASM workload, Node and Chromium as described in the main README.
