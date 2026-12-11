@@ -400,6 +400,262 @@
       "sha256": "e4476d3e7178856c0209e8ef2bcb0dc711e647590088e3ff19b8b1b93b6e7d17"
     },
     {
+      "action": "break-before-deletion",
+      "caret": [
+        "before",
+        "Lamp lit"
+      ],
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Lamp lit\nX[- at dusk-]"
+        ],
+        "rangeMarkers": 0,
+        "shown": "Lamp lit\nX",
+        "tabs": 0,
+        "text": "Lamp lit\nX"
+      },
+      "id": "break-before-deletion",
+      "input": "fixtures/editor/break-before-deletion.docx",
+      "issue": "JSv4/Docxodus#1912",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "ed86773f34243f5f3b4cc8fe415c8c63031ad03bd81a0a1f43f4e6fe3bc428b5",
+      "typed": "X"
+    },
+    {
+      "action": "break-before-deletion",
+      "caret": [
+        "before",
+        "Lamp lit"
+      ],
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Lamp lit\nX"
+        ],
+        "rangeMarkers": 0,
+        "shown": "Lamp lit\nX",
+        "tabs": 0,
+        "text": "Lamp lit\nX"
+      },
+      "id": "break-before-deletion-control",
+      "input": "fixtures/editor/break-before-deletion-control.docx",
+      "issue": "JSv4/Docxodus#1912",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "621673f685ec863bf2a9d9b6dad30fd51c5fac398cf37dcc2326ef7f19a59ed7",
+      "typed": "X"
+    },
+    {
+      "action": "break-before-atom",
+      "caret": [
+        "before",
+        "Pilot boat "
+      ],
+      "control": false,
+      "expected": {
+        "code": " IF  MERGEFIELD Tide  = \"low\" \"wait\" \"ready\" ",
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Pilot boat \nXready",
+        "tabs": 0,
+        "text": "Pilot boat \nXhighready"
+      },
+      "id": "break-before-atom",
+      "input": "fixtures/editor/break-before-atom.docx",
+      "issue": "JSv4/Docxodus#1914",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "cbc904adbed703173353dfd34d6e81b465a1b503adf0c183a9b715291a5ab20e",
+      "typed": "X"
+    },
+    {
+      "action": "break-before-atom",
+      "caret": [
+        "before",
+        "Pilot boat "
+      ],
+      "control": true,
+      "expected": {
+        "code": " MERGEFIELD Tide ",
+        "fields": 1,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Pilot boat \nXready",
+        "tabs": 0,
+        "text": "Pilot boat \nXready"
+      },
+      "id": "break-before-atom-control",
+      "input": "fixtures/editor/break-before-atom-control.docx",
+      "issue": "JSv4/Docxodus#1914",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "3ab680426fbdcdc00822ce53b37ff6395566a2322ee9ac163f6868d040b8a725",
+      "typed": "X"
+    },
+    {
+      "action": "list-deletion-shown",
+      "backspaces": 2,
+      "caret": [
+        "before",
+        "Stow the oars"
+      ],
+      "click": "Check the tide board.",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Moor the skiff",
+          "Check the tide board.",
+          "Stow the oa[-rs-]"
+        ],
+        "marker": "2.",
+        "pageDeleted": "rs",
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-deletion-shown",
+      "input": "fixtures/editor/list-deletion-shown.docx",
+      "issue": "JSv4/Docxodus#1916",
+      "item": "Stow the oa",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "c08622a2917e3ad7acf1f96a3210d8896317fb50a8546bee328ad8a7bc531482",
+      "track": true
+    },
+    {
+      "action": "list-deletion-shown",
+      "backspaces": 2,
+      "caret": [
+        "before",
+        "Stow the oars"
+      ],
+      "click": "Check the tide board.",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Moor the skiff",
+          "Check the tide board.",
+          "Stow the oa[-rs-]"
+        ],
+        "marker": null,
+        "pageDeleted": "rs",
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-deletion-shown-control",
+      "input": "fixtures/editor/list-deletion-shown-control.docx",
+      "issue": "JSv4/Docxodus#1916",
+      "item": "Stow the oa",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "8b60e31a8a61ccc22937f0bb513d9306e884c7c006d7ea0321ffb8fbdf023051",
+      "track": true
+    },
+    {
+      "action": "paste-formatting",
+      "caret": [
+        "at",
+        "Moor "
+      ],
+      "clipboard": {
+        "text/html": "<b>Kestrel</b> at the <a href=\"https://example.com/berths\">east quay</a>",
+        "text/plain": "Kestrel at the east quay"
+      },
+      "control": false,
+      "expected": {
+        "bold": [
+          "Kestrel"
+        ],
+        "insertions": 0,
+        "links": [
+          [
+            "east quay",
+            "https://example.com/berths"
+          ]
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Moor Kestrel at the east quay, then signal."
+      },
+      "id": "paste-formatting",
+      "input": "fixtures/editor/paste-formatting.docx",
+      "issue": "JSv4/Docxodus#1911",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "efb418c00f778cea60cf04a730c6001e3860931a2b509c18b79c2abe1e674cb9"
+    },
+    {
+      "action": "paste-formatting",
+      "caret": [
+        "at",
+        ""
+      ],
+      "clipboard": {
+        "text/html": "<b>Kestrel</b> at the <a href=\"https://example.com/berths\">east quay</a>",
+        "text/plain": "Kestrel at the east quay"
+      },
+      "control": true,
+      "expected": {
+        "bold": [
+          "Kestrel"
+        ],
+        "insertions": 0,
+        "links": [
+          [
+            "east quay",
+            "https://example.com/berths"
+          ]
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Kestrel at the east quay"
+      },
+      "id": "paste-formatting-control",
+      "input": "fixtures/editor/paste-formatting-control.docx",
+      "issue": "JSv4/Docxodus#1911",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, field instructions, list numbering, clipboard markup and harbour text authored for this diagnostic"
+      },
+      "sha256": "21a728657aa498f2890028706749425ec6c64050223b907f782cd9a5075d50ef"
+    },
+    {
       "action": "gesture",
       "control": false,
       "expected": {
@@ -1369,9 +1625,9 @@
       "view": "page"
     }
   ],
-  "generatorSha256": "743815bd0692e22db368f95228d976df17f6990512395ddcef8be56e193624d3",
+  "generatorSha256": "78a90703cbabe182cfd29a13f04d6890814eb5a4c336ce0211d3054869fa137c",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v3",
-  "version": 3
+  "suite": "editor-ui-v4",
+  "version": 4
 }

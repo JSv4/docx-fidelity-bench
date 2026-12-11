@@ -42,8 +42,10 @@ def verify_source(source, commit):
 def package_facts(path):
     with ZipFile(path) as archive:
         document = ET.fromstring(archive.read('word/document.xml'))
-        footnotes = (ET.fromstring(archive.read('word/footnotes.xml'))
-                     if 'word/footnotes.xml' in archive.namelist() else None)
+        names = set(archive.namelist())
+        relations = ET.fromstring(archive.read('word/_rels/document.xml.rels')) if 'word/_rels/document.xml.rels' in names else None
+        footnotes = ET.fromstring(archive.read('word/footnotes.xml')) if 'word/footnotes.xml' in names else None
+    targets = {} if relations is None else {item.get('Id'): item.get('Target') for item in relations}
     text, notes = [], [0]
     def walk(node, out):
         if node.tag in {W + 'del', W + 'moveFrom'}:
@@ -72,15 +74,15 @@ def package_facts(path):
     return {'text': ''.join(text), 'tabs': len(document.findall('.//' + W + 'tab')),
             'insertions': len(document.findall('.//' + W + 'ins')),
             'rangeMarkers': sum(node.tag.removeprefix(W) in markers for node in document.iter()),
-            # v3: note citations outside deletions, and the paragraphs directly in the body.
+            # v4: note citations outside deletions, and the paragraphs directly in the body.
             'notes': notes[0], 'paragraphs': len(document.findall(W + 'body/' + W + 'p')),
-            # v3: the footnotes' paragraphs, and their text, a line each.
+            # v4: the footnotes' paragraphs, and their text, a line each.
             'noteParagraphs': len(note_paragraphs), 'noteText': '\n'.join(shown(paragraph) for paragraph in note_paragraphs),
-            **field_facts(document)}
+            **field_facts(document), **edit_facts(document, targets)}
 
 
 def field_facts(document):
-    """What a reader sees, and the fields and pictures that remain: v2 and v3 facts.
+    """What a reader sees, and the fields and pictures that remain: v2 and v4 facts.
 
     `shown` is the text a reader sees: each run's own `w:t`, `w:tab`, `w:br` and `w:cr` children, outside deletions
     (`w:del`, `w:moveFrom`), outside runs whose direct properties set `w:vanish`, and outside every complex field's
@@ -89,7 +91,7 @@ def field_facts(document):
     Hidden text set by a style is not resolved. `fields` counts the complex fields (begin characters) and simple
     fields outside deletions; `code` joins every field instruction outside deletions in document order.
 
-    v3 adds `sequence`: `shown`, with U+FFFC for each picture shown (a `w:drawing` or `w:pict` outside every field's
+    v4 adds `sequence`: `shown`, with U+FFFC for each picture shown (a `w:drawing` or `w:pict` outside every field's
     code and outside runs with direct `w:vanish`), and each outermost complex or simple field outside deletions
     bracketed by U+27E6 where it begins and U+27E7 where it ends, so the order of text, pictures and fields shows
     even for a field or picture that adds no text."""
@@ -146,11 +148,81 @@ def field_facts(document):
     return {'shown': ''.join(shown), 'sequence': ''.join(sequence), 'fields': fields[0], 'code': ''.join(code)}
 
 
+def edit_facts(document, targets):
+    """What a reader of the markup sees, and the bold and links a reader sees: v3 facts for the editing cases.
+
+    `marked` holds one string per paragraph (`w:p`, in document order; a paragraph inside another's run is its own entry):
+    what `shown` reads, plus deleted text (`w:delText`, and deleted tabs and breaks), with inserted text (`w:ins`,
+    `w:moveTo`) in `[+...+]` and deleted text (`w:del`, `w:moveFrom`) in `[-...-]`; adjacent marks of one kind join.
+    Revision marks on a paragraph mark or run properties are not text. `bold` holds each stretch of shown text whose runs
+    set `w:b` in their own properties, and `links` each `w:hyperlink` outside deletions as [shown text, target]: the
+    relationship's target, or `#` and the bookmark. Bold set by a style is not resolved, as hidden text is not."""
+    paragraphs, bold, links, stack = [], [], [], []
+
+    def hidden(run, name):
+        flag = run.find(W + 'rPr/' + W + name)
+        return flag is not None and flag.get(W + 'val', 'true') not in {'0', 'false', 'off'}
+
+    def walk(node, mark, link, out):
+        tag = node.tag.removeprefix(W)
+        if tag in {'pPr', 'rPr', 'p'}:
+            return
+        mark = '+' if tag in {'ins', 'moveTo'} else '-' if tag in {'del', 'moveFrom'} else mark
+        if tag == 'hyperlink' and mark != '-':
+            relation = node.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id')
+            link = [None, targets.get(relation) if relation else '#' + (node.get(W + 'anchor') or '')]
+            links.append(link)
+        if tag != 'r':
+            for child in node:
+                walk(child, mark, link, out)
+            return
+        invisible, strong = hidden(node, 'vanish'), hidden(node, 'b')
+        for child in node:
+            kind = child.tag.removeprefix(W)
+            if kind == 'fldChar':
+                state = child.get(W + 'fldCharType')
+                if state == 'begin':
+                    stack.append('code')
+                elif state == 'separate' and stack:
+                    stack[-1] = 'result'
+                elif state == 'end' and stack:
+                    stack.pop()
+            elif kind in {'t', 'delText', 'tab', 'br', 'cr'} and 'code' not in stack and not invisible:
+                out.append((mark, (child.text or '') if kind in {'t', 'delText'} else '\t' if kind == 'tab' else '\n',
+                            strong, link))
+
+    for paragraph in document.iter(W + 'p'):
+        out = []
+        for child in paragraph:
+            walk(child, '', None, out)
+        joined = []
+        for mark, text, strong, link in out:
+            if joined and joined[-1][0] == mark:
+                joined[-1][1] += text
+            else:
+                joined.append([mark, text])
+        paragraphs.append(''.join(text if not mark else f'[{mark}{text}{mark}]' for mark, text in joined if text))
+        stretch = None
+        for mark, text, strong, link in out:
+            if mark == '-' or not text:
+                continue
+            if link is not None:
+                link[0] = (link[0] or '') + text
+            if strong:
+                stretch = (stretch or '') + text
+            elif stretch is not None:
+                bold.append(stretch)
+                stretch = None
+        if stretch is not None:
+            bold.append(stretch)
+    return {'marked': paragraphs, 'bold': bold, 'links': [[text or '', target] for text, target in links]}
+
+
 def checks(case, observation, facts, schema_findings):
     expected = case['expected']
     out = [{'name': key, 'passed': facts[key] == expected[key], 'actual': facts[key], 'expected': expected[key]}
-           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'shown',
-                       'sequence', 'fields', 'code')
+           for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'fields', 'code', 'marked', 'bold', 'links',
+                       'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'sequence')
            if key in expected]
     out.append({'name': 'schema', 'passed': not schema_findings, 'findings': schema_findings})
     if case['action'] == 'review-count':
@@ -170,6 +242,16 @@ def checks(case, observation, facts, schema_findings):
         html = observation.get('clipboardHtml')
         out.append({'name': 'clipboard-html-hidden-text', 'passed': isinstance(html, str) and bool(html)
                     and expected['hidden'] not in html, 'hidden': expected['hidden'], 'html': html})
+    if case['action'] == 'list-deletion-shown':
+        # The item's number before the edit and after focus leaves, the deletion the page shows in it then, and that the
+        # click moved focus to the paragraph it landed on.
+        for name, key in (('page-number-before', 'markerBefore'), ('page-number-after', 'markerAfter')):
+            out.append({'name': name, 'passed': key in observation and observation[key] == expected['marker'],
+                        'actual': observation.get(key), 'expected': expected['marker']})
+        out.append({'name': 'page-deletion', 'passed': observation.get('pageDeleted') == expected['pageDeleted'],
+                    'actual': observation.get('pageDeleted'), 'expected': expected['pageDeleted']})
+        out.append({'name': 'focus-moved', 'passed': observation.get('focused') == case['click'],
+                    'actual': observation.get('focused'), 'expected': case['click']})
     out.append({'name': 'browser-errors', 'passed': observation.get('pageErrors') == []})
     return out
 

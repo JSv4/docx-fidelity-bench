@@ -1,4 +1,4 @@
-`redline-v60` adds two comparison cases, and `editor-ui-v3` twenty-six browser cases, for five Docxodus issues and one
+`redline-v60` adds two comparison cases, and `editor-ui-v4` twenty-six browser cases, for five Docxodus issues and one
 review. Each
 reproducer has a control that differs from it only in the defect's trigger:
 - **Byte-identical inputs that carry pending changes** ([#1894](https://github.com/JSv4/Docxodus/issues/1894), fix
@@ -15,7 +15,7 @@ reproducer has a control that differs from it only in the defect's trigger:
   and a copy that starts in the host page (`host-copy`).
 - **A merge-built link's display text** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
   JSv4/Docxodus#1915): `link-display-text` types inside the display text of `{ HYPERLINK "{ MERGEFIELD Chart }" }`;
-  the control's address is literal. `editor-ui-v3` adds a `sequence` fact that places pictures and fields within the
+  the control's address is literal. `editor-ui-v4` adds a `sequence` fact that places pictures and fields within the
   saved text.
 - **Follow-ups to the merge-built link** ([#1899](https://github.com/JSv4/Docxodus/issues/1899), fix
   JSv4/Docxodus#1923, after #1915 merged): `script-link-display-text` deletes all of the display text of a link whose
@@ -25,7 +25,7 @@ reproducer has a control that differs from it only in the defect's trigger:
 - **Delete just before a note citation** (found in review of JSv4/Docxodus#1923, fixed there):
   `delete-before-citation-tab` presses Delete just before a citation followed by a tab, and `delete-before-citation-join`
   just before a citation that ends its paragraph. The citation must take the key, so the tab and the paragraph break
-  stay; each control has no citation, and Delete takes the tab or joins the paragraphs. `editor-ui-v3` adds `notes`
+  stay; each control has no citation, and Delete takes the tab or joins the paragraphs. `editor-ui-v4` adds `notes`
   and `paragraphs` facts for these and the citation pair above.
 - **A key past a note citation, and Delete at a split note's page end** (found in review of JSv4/Docxodus#1923, fixed
   there): `backspace-over-deletion-to-citation`, with tracked changes shown, presses Backspace just after a deleted word
@@ -34,7 +34,7 @@ reproducer has a control that differs from it only in the defect's trigger:
   part of a long footnote paragraph that the page it starts on shows. That is not the paragraph's end, so the note keeps
   both of its paragraphs and its text; the control's note fits on its page, and Delete joins its two paragraphs. The
   diagnostic checks, before the key, that the reproducer's paragraph continues on a later page and the control's does
-  not. `editor-ui-v3` adds `noteParagraphs` and `noteText` facts for it. These expectations follow Docxodus's rule that
+  not. `editor-ui-v4` adds `noteParagraphs` and `noteText` facts for it. These expectations follow Docxodus's rule that
   a key does not act past a citation or a page's split of a note; Word deletes the citation, or the next character.
 
 Baseline Docxodus `85c0209c` fails the first eight reproducers and passes their controls. The #1894 cases were measured
@@ -47,6 +47,27 @@ editable merge-built link and fails the first two follow-up controls too, so the
 against it; it fails the four review reproducers and passes their controls, as `main` does. Re-measure if a head
 moves. See
 [the measured outcomes and labelled screenshots](docs/results/identity-pictures-and-links/README.md).
+
+`editor-ui-v3` adds eight browser cases for four Docxodus editor defects, each reproducer with a control that differs
+only in the defect's trigger:
+- **Shift+Enter just before content that holds no caret** ([#1912](https://github.com/JSv4/Docxodus/issues/1912),
+  [#1914](https://github.com/JSv4/Docxodus/issues/1914)): `break-before-deletion` and `break-before-atom` press
+  Shift+Enter and type one character at the end of a paragraph's live text, just before a tracked deletion that ends the
+  paragraph or a field atom that shows a word, and require one `w:br`, then the character, then the deletion or field
+  (controls: no deletion; a plain merge field).
+- **A list item's tracked deletion on the page** ([#1916](https://github.com/JSv4/Docxodus/issues/1916)):
+  `list-deletion-shown` turns tracking on with the ribbon's own box, presses Backspace twice at the end of a list item
+  numbered `2.` (the list continues past a plain paragraph) and clicks the plain paragraph; the item must then show the
+  deleted letters as a deletion under the same number (control: a plain paragraph).
+- **Rich paste into a paragraph that holds text** ([#1911](https://github.com/JSv4/Docxodus/issues/1911)):
+  `paste-formatting` pastes a bold word and an `https` link with a real Ctrl+V and requires a bold run and a
+  `w:hyperlink` to the pasted address, with the rest of the paragraph unchanged (control: an empty paragraph).
+
+Saved documents gain `marked` (each paragraph's text with insertions and deletions marked in place), `bold` and `links`
+facts, checked only where a case declares them. Docxodus `main` `8d41e492` fails the four reproducers, each only on its
+own defect's checks, and passes the four controls; Docxodus `main` `a912982b`, with the fixes merged (PRs #1929, #1930 and #1931), passes all eight. All
+eighteen earlier editor cases pass on both, their inputs are byte-identical, and the PDF and redline suites are
+unchanged. See [the measured outcomes and labelled screenshots](docs/results/editor-breaks-lists-paste/README.md).
 
 `redline-v59` adds twelve comparison and editing cases, and `editor-ui-v2` eight browser cases, for two Docxodus
 defects. Each reproducer has a control; every control differs from its reproducer only in the defect's trigger,
@@ -584,8 +605,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
-reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs and `editor-ui-v3` twenty-six picture, field, link and
-citation inputs, above).
+reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
+line-break, list and paste inputs and `editor-ui-v4` twenty-six picture, field, link and citation inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.

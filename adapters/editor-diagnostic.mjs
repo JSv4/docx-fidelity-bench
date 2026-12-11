@@ -37,6 +37,32 @@ try {
   result.browserExecutableSha256 = sha(await readFile(executablePath));
   for (const item of registry.cases) {
     const page = await browser.newPage({ viewport: { width: 1250, height: 950 } });
+    // Collapse the caret, as a click there would, just before content (at the end of the text node that precedes it:
+    // 'before'), just after it (at the start of the text node that follows it: 'after') or just after the first
+    // occurrence of some text ('at'; empty text is the start of the paragraph's first text node), in the first editable
+    // paragraph that holds such a node.
+    const caret = ([side, text]) => page.evaluate(({ side, text }) => {
+      for (const p of window.editorDiagnostic.ribbon.surface.querySelectorAll('[data-anchor][contenteditable="true"]')) {
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const value = node.textContent;
+          const offset = side === 'before' && value.endsWith(text) ? value.length : side === 'after' && value.startsWith(text) ? 0
+            : side === 'at' && value.includes(text) ? value.indexOf(text) + text.length : -1;
+          if (offset >= 0) { p.focus(); window.getSelection().collapse(node, offset); return; }
+        }
+      }
+      throw new Error('Fixture text for the caret was not rendered');
+    }, { side, text });
+    // The list item holding `text` as the page shows it: its number (null outside a list) and the text of the deletions
+    // the editor's public revisionElements() finds in it. The item is found again by its text, as a redraw replaces it.
+    const listItem = text => page.evaluate(text => {
+      const editor = window.editorDiagnostic.ribbon.editor;
+      const block = [...window.editorDiagnostic.ribbon.surface.querySelectorAll('[data-anchor]')].find(b => b.textContent.includes(text));
+      if (!block) throw new Error('List item text was not rendered');
+      const marker = block.querySelector(':scope > [data-list-marker]');
+      const deleted = editor.revisionElements().filter(mark => mark.tagName === 'DEL' && block.contains(mark));
+      return { marker: marker ? marker.innerText.trim() : null, deleted: deleted.map(mark => mark.textContent).join('') };
+    }, text);
     const record = { id: item.id, action: item.action, inputSha256: item.sha256, status: 'unmeasured', pageErrors: [] };
     page.on('pageerror', error => record.pageErrors.push(String(error)));
     try {
@@ -71,19 +97,7 @@ try {
         await page.keyboard.insertText('X');
         await page.evaluate(() => document.activeElement.blur());
       } else if (item.action === 'atom-edits' || item.action === 'atom-delete') {
-        // Collapse the caret just before a field atom (at the end of the text that precedes it) or just after one
-        // (at the start of the text that follows it), as a click there would.
-        const caret = ([side, text]) => page.evaluate(({ side, text }) => {
-          const p = window.editorDiagnostic.ribbon.surface.querySelector('[data-anchor][contenteditable="true"]');
-          p.focus();
-          const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-            const value = node.textContent;
-            if (side === 'before' && value.endsWith(text)) { window.getSelection().collapse(node, value.length); return; }
-            if (side === 'after' && value.startsWith(text)) { window.getSelection().collapse(node, 0); return; }
-          }
-          throw new Error('Fixture text beside the atom was not rendered');
-        }, { side, text });
+        // Collapse the caret just before a field atom or just after one, as a click there would.
         if (item.action === 'atom-edits') {
           for (const [side, text, typed] of item.typing) { await caret([side, text]); await page.keyboard.type(typed); }
         } else {
@@ -92,8 +106,34 @@ try {
           await page.keyboard.press('Delete');
         }
         await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'break-before-deletion' || item.action === 'break-before-atom') {
+        // Shift+Enter where the paragraph's live text ends before a deletion or an atom, type, and leave the paragraph.
+        await caret(item.caret);
+        await page.keyboard.press('Shift+Enter');
+        await page.keyboard.type(item.typed);
+        await page.evaluate(() => document.activeElement.blur());
+      } else if (item.action === 'list-deletion-shown') {
+        // Turn tracking on with the ribbon's own Track changes box, delete with Backspace at the item's end, then move
+        // focus with a real click on another paragraph and read the item once the page has drawn it.
+        if (item.track) await page.locator('[data-dxr="trackchanges"]').check();
+        record.markerBefore = (await listItem(item.item)).marker;
+        await caret(item.caret);
+        for (let n = 0; n < item.backspaces; n++) await page.keyboard.press('Backspace');
+        await page.locator('[data-anchor]', { hasText: item.click }).first().click();
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+        const after = await listItem(item.item);
+        Object.assign(record, { markerAfter: after.marker, pageDeleted: after.deleted,
+          focused: await page.evaluate(() => document.activeElement?.closest('[data-anchor]')?.textContent ?? null) });
+      } else if (item.action === 'paste-formatting') {
+        // Put the declared plain text and HTML on the clipboard, then paste them with a real Ctrl+V and leave the paragraph.
+        await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url });
+        await page.evaluate(async flavours => navigator.clipboard.write([new ClipboardItem(Object.fromEntries(
+          Object.entries(flavours).map(([type, value]) => [type, new Blob([value], { type })])))]), item.clipboard);
+        await caret(item.caret);
+        await page.keyboard.press('Control+v');
+        await page.evaluate(() => document.activeElement.blur());
       } else if (item.action === 'gesture') {
-        // v3: the declared steps, in order; then the caret leaves the paragraph.
+        // v4: the declared steps, in order; then the caret leaves the paragraph.
         for (const [kind, ...args] of item.steps) {
           if (kind === 'caret') {
             await page.evaluate(([side, text, offset]) => {
