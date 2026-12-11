@@ -17,10 +17,13 @@ it to the letter past them; and in the page view, Delete at the end of the part 
 shows, which is not the paragraph's end, joined the note's next paragraph to it.
 
 The fixes are pull requests: JSv4/Docxodus#1908 (#1894); the editor fixes JSv4/Docxodus#1910 (#1906), #1913 (#1898
-and #1907), #1922 and #1915 (#1899), all since merged; and #1923, the follow-up to #1915. The #1894 cases were measured
+and #1907), #1922 and #1915 (#1899), and #1923, the follow-up to #1915, all since merged. The #1894 cases were measured
 at `c50c6938`, the head of #1908, before it merged as `b06f1855`. The first seven editor pairs were measured at
 `206c73bf`, `main` after those merges, and the six follow-up pairs at `206c73bf` and at `acac4e9a`, the head of #1923,
-not merged when measured; its previous head, `799efa87`, passed them too, measured before the diagnostic checked the note's text. Re-measure if a head moves.
+before it merged as `313fc058`. That merge also brought in `main`'s later editor fixes, so it was measured as well: all
+44 editor cases pass there, with the split note laid out as on the other builds. Neither `313fc058` nor #1923's previous
+head, `799efa87`, is on the sheets; `799efa87` passed the follow-up pairs too, measured before the diagnostic checked the
+note's text. Re-measure if a head moves.
 
 ## Redline track (`redline-v60`)
 
@@ -94,7 +97,8 @@ key is pressed, and a case whose page view does not show it is not measured.)
 Every build is a clean checkout at a full commit: `85c0209cdf1d5bbd2d9081dec608b0581ac3dc56` (baseline, `main` when the
 fixes were written), `c50c69380bf9cd20e29fe28443ad762d06a789cd` (the head of #1908, for the #1894 cases),
 `206c73bf4ec3081a0837f407e1cf046f1953afeb` (`main` with the editor fixes merged) and
-`acac4e9abf4baba3013b1ad3bd32a32a92d17428` (the head of #1923), built with `bench redline build-docxodus` and, for the
+`acac4e9abf4baba3013b1ad3bd32a32a92d17428` (the head of #1923); `313fc0587f72541f80aa9a82d2c3992b18c8b639`, the commit #1923
+merged as, was measured for the editor cases only. Each was built with `bench redline build-docxodus` and, for the
 editor, `bench build-docxodus`. `main` also holds changes merged after the baseline that these cases do not exercise,
 among them Docxodus #1908 and #1909, which change comparison only, and #1893, which changes undo and redo. The redline
 runs used every check the track defines (markup round trips, LibreOffice 24.2.7.2 text round trips, the Open XML SDK

@@ -41,7 +41,8 @@ Baseline Docxodus `85c0209c` fails the first eight reproducers and passes their 
 on `c50c6938`, the head of #1908 (since merged), and the first seven editor pairs on `206c73bf`, `main` with #1910,
 #1913, #1922 and #1915 merged, where every one of them passes. The two follow-up pairs pin defects #1915 left on that
 `main`, and the four review pairs pin defects found in review of #1923, also on that `main`. `main` fails all six
-reproducers and passes their controls; on `acac4e9a`, the head of #1923, all twelve pass. The baseline predates the
+reproducers and passes their controls; on `acac4e9a`, the head of #1923, all twelve pass, and they pass on `313fc058`,
+the commit #1923 merged as, too. The baseline predates the
 editable merge-built link and fails the first two follow-up controls too, so the follow-up pairs are not compared
 against it; it fails the four review reproducers and passes their controls, as `main` does. Re-measure if a head
 moves. See
