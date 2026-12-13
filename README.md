@@ -24,8 +24,8 @@ one comparison defect; each reproducer has a control that differs only in the de
 
 The editor gains a declared `keys` action, the saved-document facts `flow` and `shownParagraphs` (beside v4's note
 facts), and a page fact, `citations`. Docxodus `main` `be7ca737` fails all seven reproducers, each only on its own
-defect's checks, and passes every control; the stack's head `729a64e9` (JSv4/Docxodus#1943 to #1948) passes all fifteen
-cases, as `718b19f9` (#1943) does the three comparison cases. The twenty-six earlier editor cases pass on both builds
+defect's checks, and passes every control; `main` `5eda2130`, with the fixes (JSv4/Docxodus#1943 to #1948) merged, passes
+all fifteen cases, as `718b19f9` (#1943) does the three comparison cases. The twenty-six earlier editor cases pass on both builds
 with unchanged observations. #1938 (`PreserveInputRevisions`) is not cased: see `docs/REDLINE.md`. See [the measured
 outcomes and labelled screenshots](docs/results/reindented-definitions-and-editor-keys/README.md).
 

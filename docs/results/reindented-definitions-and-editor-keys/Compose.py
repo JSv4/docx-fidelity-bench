@@ -1,9 +1,10 @@
 """Compose labelled screenshot sheets and evidence.json for the Docxodus #1939 redline cases and the #1924-#1928 editor
 cases from focused runs.
 
-Usage: Compose.py AUTHORED MAIN FIX_1939 STACK EDITOR_MAIN EDITOR_STACK [V3_MAIN V3_STACK]
-The first four are `bench redline run --case ...` outputs: the authored calibration, Docxodus `main`, the head of the
-#1939 fix and the head of the whole stack; the next two are `bench.editor` outputs on `main` and the stack head. The
+Usage: Compose.py AUTHORED BEFORE FIX_1939 FIXED EDITOR_BEFORE EDITOR_FIXED [V3_BEFORE V3_FIXED]
+The first four are `bench redline run --case ...` outputs: the authored calibration, Docxodus `main` before the fixes,
+the head of the #1939 fix and `main` with the fixes merged; the next two are `bench.editor` outputs on the two `main`
+commits. The
 optional last two are outputs of the `editor-ui-v3` runner (the repository before this change) on the same two builds;
 evidence.json then records, per build, which earlier cases it observed differently from this runner (checks, saved
 facts and observations other than digests). Redline
@@ -60,7 +61,7 @@ def render(docx, folder):
 
 manifest = read(root / 'fixtures/redline/manifest.json')
 cases = [c for c in manifest['cases'] if c['issue'] == REDLINE_ISSUE]
-redline_runs = {'Authored calibration': authored_run, 'Main': main_run, 'Fix #1943': fix_run, 'Stack head': stack_run}
+redline_runs = {'Authored calibration': authored_run, 'Before': main_run, 'Fix #1943': fix_run, 'Fixed': stack_run}
 reports = {label: read(folder / 'result.json') for label, folder in redline_runs.items()}
 libreoffice = {read(folder / 'result.json')['contract']['environment']['libreoffice']['version'] for folder in redline_runs.values()}
 assert len(libreoffice) == 1
@@ -72,7 +73,7 @@ for label, report in reports.items():
 evidence = {'schema': 1, 'scope': 'Focused runs of the new cases and related ones only; not a suite score. No reference application capture.',
             'composeSha256': digest(Path(__file__)), 'redline': {'suite': manifest['suite']['id'], 'libreoffice': libreoffice,
             'builds': {label: report['candidate'] for label, report in reports.items()},
-            'metric': reports['Stack head']['contract']['metric']['version'], 'cases': {}},
+            'metric': reports['Fixed']['contract']['metric']['version'], 'cases': {}},
             'editor': {'cases': {}}}
 with tempfile.TemporaryDirectory(prefix='sheet-render-') as scratch:
     scratch = Path(scratch)
@@ -120,7 +121,7 @@ with tempfile.TemporaryDirectory(prefix='sheet-render-') as scratch:
         for index, (label, commit, score, item, panels) in enumerate(rows):
             y = 116 + index * (cell_h + 94)
             name = (label if label.startswith('Authored') else f'Docxodus {commit[:8]} '
-                    + {'Main': '(main)', 'Fix #1943': '(head of #1943, the #1939 fix)', 'Stack head': '(head of the stack, #1948)'}[label])
+                    + {'Before': '(main before the fixes)', 'Fix #1943': '(head of #1943, the #1939 fix)', 'Fixed': '(main with #1942 to #1948 merged)'}[label])
             count = f', revision records {item["revisionCount"]}' if 'revisionCount' in item else ''
             draw.text((12, y), f'{name}: case score {score:g}/100{count}', font=bold, fill=GOOD if score == 100 else BAD)
             draw.text((12, y + 26), ('failed: ' + ', '.join(item['failedChecks'])) if item['failedChecks'] else 'every applicable check passes',
@@ -140,13 +141,13 @@ with tempfile.TemporaryDirectory(prefix='sheet-render-') as scratch:
 evidence['redline']['relatedCases'] = {cid: {label: next(c['score'] for c in report['cases'] if c['id'] == cid)
                                              for label, report in reports.items()} for cid in RELATED}
 
-editor_runs = {'Main': editor_main, 'Stack head': editor_stack}
+editor_runs = {'Before': editor_main, 'Fixed': editor_stack}
 editor_reports = {label: (read(folder / 'result.json'), read(folder / 'observations.json'), read(folder / 'build.json'))
                   for label, folder in editor_runs.items()}
 registry = read(root / 'fixtures/editor/manifest.json')
 EDITOR_CASES = [c['id'] for c in registry['cases'] if c.get('issue') in EDITOR_ISSUES]
 evidence['editor'].update(suite=registry['suite'], builds={label: r[0]['commit'] for label, r in editor_reports.items()},
-                          browser=editor_reports['Stack head'][1]['browser'],
+                          browser=editor_reports['Fixed'][1]['browser'],
                           summaries={label: r[0]['summary'] for label, r in editor_reports.items()})
 for label, (result, observations, build) in editor_reports.items():
     assert result['suite'] == registry['suite'] and result['summary']['complete']
@@ -205,13 +206,13 @@ for cid in EDITOR_CASES:
     draw = ImageDraw.Draw(sheet)
     draw.text((12, 10), f'{cid}  ({"control" if case["control"] else "reproducer"}, {case["issue"]})', font=bold, fill=INK)
     gesture = {k: case[k] for k in ('keys', 'revisions') if k in case}
-    draw.text((12, 36), f'Editor diagnostic {registry["suite"]}: shipped ribbon in Chromium {editor_reports["Stack head"][1]["browser"]}, '
+    draw.text((12, 36), f'Editor diagnostic {registry["suite"]}: shipped ribbon in Chromium {editor_reports["Fixed"][1]["browser"]}, '
               f'end-of-action screenshot. Keys: {json.dumps(gesture)}'[:230], font=font, fill=MUTED)
     draw.text((12, 58), ('Expected: ' + json.dumps({k: v for k, v in case['expected'].items()
                                                    if k not in ('tabs', 'insertions', 'rangeMarkers') or v}))[:200], font=mono, fill=MUTED)
     for index, (label, commit, passed, lines, image) in enumerate(columns):
         x = 12 + index * (width + 16)
-        name = f'Docxodus {commit[:8]} ' + ('(main)' if label == 'Main' else '(head of the stack, #1948)')
+        name = f'Docxodus {commit[:8]} ' + ('(main before the fixes)' if label == 'Before' else '(main with #1942 to #1948 merged)')
         draw.text((x, 92), f'{name}: {"PASS" if passed else "FAIL"}', font=bold, fill=GOOD if passed else BAD)
         sheet.paste(image, (x, 120))
         for line, text in enumerate(lines):

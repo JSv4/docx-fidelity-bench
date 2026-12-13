@@ -1411,8 +1411,8 @@ control's one-word edit already took the general path, which accepts the inputs 
 
 ## Re-indented numbering and style definitions (Docxodus #1939)
 
-`redline-v65` adds a reproducer and two controls (fix JSv4/Docxodus#1943, stacked on #1942; unmerged when measured at
-`718b19f9`, its head, and at `729a64e9`, the head of the stack through #1948; re-measure if a head moves). The original
+`redline-v65` adds a reproducer and two controls (fix JSv4/Docxodus#1943, measured at `718b19f9`, its head before it
+merged, and on Docxodus `main` `5eda2130`, which holds it). The original
 is a watch routine: a heading, a paragraph, two items of a decimal list (the second at level 2), one item of a bulleted
 list and a closing paragraph, with paragraph and character styles that set properties. Each revision changes `after` to
 `before` in the closing paragraph.
@@ -1439,7 +1439,8 @@ three.
 Docxodus `be7ca737` compared the two documents' list definitions with the whitespace, found no match, copied both
 definitions again under new `w:num`s, moved every list paragraph to them (numIds 1 to 3 and 2 to 4) and tracked each as a
 `w:pPrChange`; it tracked a `w:pPrChange` and a `w:rPrChange` that change nothing in each of the four styles with
-properties: 13 records where 2 are due. It passes both controls; `718b19f9` and `729a64e9` pass all three, as did `7bc46d88`, an earlier head of the stack.
+properties: 13 records where 2 are due. It passes both controls; `718b19f9` and `5eda2130` pass all three, as did the stack's earlier heads `7bc46d88` and
+`729a64e9`.
 [Measured outcomes](results/reindented-definitions-and-editor-keys/README.md).
 
 **Shared pending changes kept with `PreserveInputRevisions` (Docxodus #1938) are not cased here.** With that setting a

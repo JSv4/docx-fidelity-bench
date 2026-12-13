@@ -19,13 +19,14 @@ Six Docxodus defects, each pinned by a reproducer and a control: one in comparis
 - **A word deletion that takes a note citation in a list item** ([#1924](https://github.com/JSv4/Docxodus/issues/1924)):
   the item stayed on the page without its citation, so every later citation showed the number of the note before it.
 
-The fixes are the stacked Docxodus pull requests JSv4/Docxodus#1942 to #1948, unmerged when measured: #1943 (#1939),
-#1944 (#1925), #1945 (#1926), #1946 (#1927), #1947 (#1928) and #1948 (#1924), on #1942 (#1938, see below). They were
-measured at `718b19f9`, the head of #1943, for the comparison cases, and at `729a64e9`, the head of the whole stack, for
-all of them. `7bc46d88`, an earlier head of the stack (before a list-item redraw in #1944 was reverted), was measured
-the same way and passed all fifteen as well. Re-measure if a head moves.
+The fixes are the Docxodus pull requests JSv4/Docxodus#1942 to #1948, now merged: #1943 (#1939), #1944 (#1925), #1945
+(#1926), #1946 (#1927), #1947 (#1928) and #1948 (#1924), on #1942 (#1938, see below). They were measured on Docxodus
+`main` `5eda2130`, which holds all of them, and the comparison cases also at `718b19f9`, the head of #1943 before it
+merged. While the pull requests were open, their stacked heads `7bc46d88` and `729a64e9` passed all fifteen cases too;
+the review changes merged after those heads leave every saved-document fact and page observation of the twelve editor
+cases as they were on `729a64e9`.
 
-| Case | Track | Kind | `main` `be7ca737` | `718b19f9` (#1943) | `729a64e9` (stack head) |
+| Case | Track | Kind | `main` `be7ca737` (before) | `718b19f9` (#1943) | `main` `5eda2130` (fixed) |
 | --- | --- | --- | --- | --- | --- |
 | `redline-reindented-definitions` | redline | reproducer | 0: `revision-count` 13 (2 due): 3 list `w:pPrChange`, 4 style `w:pPrChange` and 4 `w:rPrChange` | 100 (2) | 100 (2) |
 | `redline-reindented-definitions-control` | redline | control | 100 (2) | 100 (2) | 100 (2) |
@@ -43,11 +44,11 @@ the same way and passed all fifteen as well. Re-measure if a head moves.
 | `list-citation-delete` | editor | reproducer | fail `page-citations`: the page shows one citation, numbered `1` | not measured | pass: `1`, `2` |
 | `list-citation-delete-control` | editor | control | pass | not measured | pass |
 
-Each reproducer fails on `main` only on its own defect's checks. The redline counts are the declared
-`revision-count` v2 bound's observations: on `main` the reproducer's redline moves the three list paragraphs from
+Each reproducer fails on `be7ca737` only on its own defect's checks. The redline counts are the declared
+`revision-count` v2 bound's observations: on `be7ca737` the reproducer's redline moves the three list paragraphs from
 numIds 1 and 2 to copies 3 and 4 of the same definitions, and its styles part holds a no-op `w:pPrChange` and
 `w:rPrChange` in each of Normal, List Paragraph, Heading 1 and Strong. Both round trips, LibreOffice's included, pass it,
-as they pass the fixed redline; LibreOffice's own Reject All of the `main` redline does draw the level-2 item as `2.`
+as they pass the fixed redline; LibreOffice's own Reject All of the `be7ca737` redline does draw the level-2 item as `2.`
 rather than `a)` (its text view, which the comparison reads, holds no numbers). In the list citation reproducer, the
 saved document is the same on both builds (both citations kept, `Hoist the  at dawn`); only the page differs.
 
@@ -68,12 +69,12 @@ The first two are Docxodus behaviour, the same on every build measured, and are 
   block, sits just left of the block's box, which is where a hanging list number is drawn: over a list item it covers
   the left 18 of the number's 24 pixels. A click on the number's centre lands on the handle and opens the block's move
   menu, and the character typed next is saved nowhere: a first run of this diagnostic, which clicked the centre,
-  measured that on `main` and on `7bc46d88`, and a scratch run of the same click on `729a64e9` saves nothing too (focus
-  goes to the menu's `Move up`). The fix applies where the click reaches the number, which the diagnostic's click now
+  measured that on `be7ca737` and on `7bc46d88`, and scratch runs of the same click on `729a64e9` and `5eda2130` save
+  nothing too (focus goes to the menu's `Move up`). The fix applies where the click reaches the number, which the diagnostic's click now
   ensures; each run records what the centre would have reached (`docx-block-handle`).
 - **Text typed right after a note citation.** With the caret placed right after a citation (the start of the text that
   follows it), a typed character shows after the citation, but once focus leaves the paragraph is drawn again with the
-  character before it, and it is saved there, on `main`, `7bc46d88` and `729a64e9` (scratch runs). Typed at the end of
+  character before it, and it is saved there, on `be7ca737`, `7bc46d88`, `729a64e9` and `5eda2130` (scratch runs). Typed at the end of
   the paragraph, it is saved after the citation, so the citation pair types there.
 - **Which paragraph keeps the deletion after End and Enter.** In `enter-before-deletion-control`, both builds move the
   deletion into the new paragraph (`Flag raised` / `[- at the pier-]X`); a word processor that inserts the paragraph
@@ -94,7 +95,7 @@ The first two are Docxodus behaviour, the same on every build measured, and are 
   fix compares both sides without their layout.
 - Of #1928's reproduced items, Tab before a tracked deletion, Shift+Enter after text typed into an empty paragraph and
   ArrowUp/ArrowDown between paragraphs are not cased. `evidence.json` holds one run per build; the runs made while
-  authoring the cases, three on `main`, gave the same outcomes for every case whose declaration had not changed.
+  authoring the cases, three on `be7ca737`, gave the same outcomes for every case whose declaration had not changed.
 
 ## Not cased: shared pending changes under `PreserveInputRevisions` (#1938)
 
@@ -106,8 +107,8 @@ kept change too. See `docs/REDLINE.md`.
 ## Measurement
 
 Every build is a clean detached checkout at a full commit, `be7ca737a6347582fc7d1647275157388772f428` (Docxodus
-`main`), `718b19f9d4e49ed1e10670e2181c6dfe3f62c9b5` (head of #1943) and `729a64e9ceca81e63a6c999ab550b2d2174c232e`
-(head of #1948 and the stack), made with `bench redline build-docxodus` for the comparison cases and `bench
+`main` before the fixes), `718b19f9d4e49ed1e10670e2181c6dfe3f62c9b5` (head of #1943) and `5eda21309ea0f0a0c2b475255ede368875ad1c7c`
+(Docxodus `main` with #1942 to #1948 merged), made with `bench redline build-docxodus` for the comparison cases and `bench
 build-docxodus` for the editor; the editor runner builds each one's `build:editor-bundle` and drives it in Playwright's
 Chromium 143.0.7499.4 on Linux. LibreOffice is 25.8.7.3. The validator was built with `bench redline build-validator`.
 `Compose.py` reads the four `bench redline run --case` outputs and the two `bench.editor` outputs, checks every package
@@ -118,7 +119,7 @@ To re-measure a moved head, build it, run the diagnostics into new output direct
 recompose:
 
 ```sh
-python3 docs/results/reindented-definitions-and-editor-keys/Compose.py AUTHORED MAIN FIX_1943 STACK EDITOR_MAIN EDITOR_STACK [V3_MAIN V3_STACK]
+python3 docs/results/reindented-definitions-and-editor-keys/Compose.py AUTHORED BEFORE FIX_1943 FIXED EDITOR_BEFORE EDITOR_FIXED [V3_BEFORE V3_FIXED]
 ```
 
 ## Screenshots
