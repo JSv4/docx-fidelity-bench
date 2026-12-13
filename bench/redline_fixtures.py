@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
@@ -24,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v64', 'version': 64}
+SUITE = {'id': 'redline-v65', 'version': 65}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -415,6 +416,7 @@ def generate():
     content_control_consolidation(corpus)
     reviewer_markers(corpus)
     identical_pending_inputs(corpus)
+    reindented_definitions(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -4714,3 +4716,117 @@ def identical_pending_inputs(corpus):
                    + ' carrying pending changes by another author in the body and the header', 'compare',
                    [dict(left, role='left'), dict(right, role='right')], {'accepted': accepted, 'rejected': rejected},
                    authored, assertions)
+
+
+def laid_out(xml, step='  '):
+    """Element-only XML laid out one element to a line, indented by depth, as a pretty-printing writer saves it.
+
+    The parts this is used on hold no text, only elements and attributes, so the whitespace added between elements is
+    insignificant (ECMA-376 Part 1, 17.1.1 and XML 1.0, 2.10): a correct comparison reads both layouts as the same
+    definitions. An element with no children stays on one line."""
+    tags = re.findall(r'<[^>]+>', xml)
+    if ''.join(tags) != xml:
+        raise ValueError('Only element-only XML can be laid out')
+    lines, depth, opened = [], 0, False
+    for tag in tags:
+        if tag.startswith('</'):
+            depth -= 1
+            if opened:
+                lines[-1] += tag
+            else:
+                lines.append(step * depth + tag)
+            opened = False
+            continue
+        lines.append(step * depth + tag)
+        opened = not tag.endswith('/>')
+        depth += opened
+    return '\n'.join(lines)
+
+
+DEFINITION_ITEMS = ['Check the mooring lines at the north quay.', 'Log the tide gauge reading.',
+                    'Coil the spare hawser in the store.']
+
+
+def reindented_definitions(corpus):
+    """The revision edits one word, and its numbering and styles parts are laid out with indentation (Docxodus #1939).
+
+    One document's numbering and styles parts are laid out one element to a line, indented, as a pretty-printing
+    writer saves them, and the other's are compact, as a writer that re-serializes a part it has touched may save them
+    (the issue's reproducer: a laid-out original re-saved compact by python-docx; these cases run the other way, and
+    the fix reads both sides alike). That whitespace has no meaning, so a correct redline records the edit and nothing
+    else. Docxodus `be7ca737` compared the two documents' list definitions with the
+    whitespace, found no match, copied the definition again under a new `w:num`, moved every list paragraph to it and
+    tracked that as a `w:pPrChange`; it compared style definitions the same way and tracked a change in each style with
+    properties that changed nothing. `revision-count` v2 counts the revision records of the styles and numbering
+    parts as well as the stories, bounded here by the edit's deletion and insertion. The control's revision makes the
+    same edit and keeps both parts compact."""
+    numbering = (f'<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>'
+                 '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/>'
+                 '<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl>'
+                 '<w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="lowerLetter"/><w:lvlText w:val="%2)"/><w:lvlJc w:val="left"/>'
+                 '<w:pPr><w:ind w:left="1440" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+                 '<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/>'
+                 '<w:numFmt w:val="bullet"/><w:lvlText w:val="-"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr>'
+                 '<w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans"/></w:rPr></w:lvl></w:abstractNum>'
+                 '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>')
+    styles = lambda after='120', normal='<w:rPr><w:color w:val="1F2933"/></w:rPr>': (
+              f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" '
+              f'w:eastAsia="{FONT}" w:cs="{FONT}"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>'
+              f'<w:spacing w:after="{after}"/></w:pPr></w:pPrDefault></w:docDefaults>'
+              '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/>'
+              f'{normal}</w:style>'
+              '<w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/>'
+              '<w:qFormat/><w:pPr><w:ind w:left="720"/><w:contextualSpacing/></w:pPr></w:style>'
+              '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>'
+              '<w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="0"/></w:pPr>'
+              '<w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style>'
+              '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont"><w:name w:val="Default Paragraph Font"/>'
+              '<w:uiPriority w:val="1"/><w:semiHidden/></w:style>'
+              '<w:style w:type="character" w:styleId="Strong"><w:name w:val="Strong"/><w:basedOn w:val="DefaultParagraphFont"/>'
+              '<w:qFormat/><w:rPr><w:b/></w:rPr></w:style></w:styles>')
+    parts = {'relations_extra': [('rNumbering', 'numbering', 'numbering.xml')],
+             'content_types_extra': '<Override PartName="/word/numbering.xml" '
+                                    'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'}
+
+    def document(edited, layout=lambda xml: xml, **style):
+        item = lambda text, number, level=0: p(t(text), props=f'<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="{level}"/>'
+                                                              f'<w:numId w:val="{number}"/></w:numPr>')
+        body = (p(t('Harbour watch routine'), props='<w:pStyle w:val="Heading1"/>')
+                + p(t('Before the evening watch the deck crew works through these steps.'))
+                + item(DEFINITION_ITEMS[0], 1) + item(DEFINITION_ITEMS[1], 1, 1) + item(DEFINITION_ITEMS[2], 2)
+                + p(t('The watch officer signs the log ') + edited + t(' the last step.')))
+        return dict(body=body, styles=layout(styles(**style)), extra_parts={'word/numbering.xml': layout(numbering)}, **parts)
+
+    for control in (False, True):
+        case_id = 'redline-reindented-definitions' + ('-control' if control else '')
+        rev = Revisions()
+        left = corpus.file(case_id, 'left', **document(t('after')))
+        right = corpus.file(case_id, 'right', **document(t('before'), layout=(lambda xml: xml) if control else laid_out))
+        authored = corpus.file(case_id, 'authored-redline', **document(rev.dele(t('after')) + rev.ins(t('before'))))
+        corpus.add(case_id, 'styles', 'control' if control else 'reproducer', 'JSv4/Docxodus#1939',
+                   'The revision changes one word in the last paragraph'
+                   + ('' if control else ' and lays its numbering and styles parts out one element to a line, indented')
+                   + '; a correct redline records the edit and nothing else', 'compare',
+                   [dict(left, role='left'), dict(right, role='right')], {'accepted': right, 'rejected': left}, authored,
+                   [{'type': 'revision-count', 'version': 2, 'scope': 'redline', 'max': 2},
+                    untracked('Harbour watch routine', *DEFINITION_ITEMS, 'The watch officer signs the log ', ' the last step.')])
+    # The same layout with a real change to the document defaults (space after a paragraph, 6pt to 12pt), which a
+    # comparison that reads the laid-out parts as unchanged must still track. Word's own redline archives such a change
+    # on the Normal style, beside its run properties (see default_spacing_history); `paragraph-spacing` reads the
+    # spacing each text paragraph gets in either endpoint, whatever part the redline records it in.
+    case_id = 'redline-reindented-definitions-defaults-control'
+    rev = Revisions()
+    left = corpus.file(case_id, 'left', **document(t('after')))
+    right = corpus.file(case_id, 'right', **document(t('before'), layout=laid_out, after='240'))
+    history = (f'<w:pPr><w:spacing w:after="240"/><w:pPrChange {rev.attrs(AUTHOR)}><w:pPr/></w:pPrChange></w:pPr>'
+               f'<w:rPr><w:color w:val="1F2933"/><w:rPrChange {rev.attrs(AUTHOR)}><w:rPr><w:color w:val="1F2933"/></w:rPr></w:rPrChange></w:rPr>')
+    authored = corpus.file(case_id, 'authored-redline', **document(rev.dele(t('after')) + rev.ins(t('before')), normal=history))
+    heading = dict(before='240', after='60', line='240', lineRule='auto')
+    corpus.add(case_id, 'styles', 'control', 'JSv4/Docxodus#1939',
+               'The revision changes one word and the document default space after a paragraph from 6pt to 12pt, and lays '
+               'its numbering and styles parts out one element to a line, indented; the defaults change must still be tracked',
+               'compare', [dict(left, role='left'), dict(right, role='right')], {'accepted': right, 'rejected': left}, authored,
+               [untracked('Harbour watch routine', *DEFINITION_ITEMS, 'The watch officer signs the log ', ' the last step.')]
+               + [{'type': 'paragraph-spacing', 'version': 1, 'scope': scope,
+                   'values': [heading] + [dict(before='0', after=after, line='240', lineRule='auto')] * 5}
+                  for scope, after in (('accepted', '240'), ('rejected', '120'))])

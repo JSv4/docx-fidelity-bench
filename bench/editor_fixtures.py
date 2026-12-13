@@ -259,6 +259,82 @@ GESTURE_CASES = [
     ('delete-end-of-split-note-part', True, 'JSv4/Docxodus#1923', SPLIT_BODY, 'page',
      [['caret', 'note-end', 'whole'], ['press', 'Delete']], {'notes': 1, 'paragraphs': 35, 'noteParagraphs': 1}, SHORT_NOTE),
 ]
+
+# Docxodus #1924, #1925, #1926, #1927 and #1928 (v5): keys pressed in a note, beside a tracked deletion, a field atom
+# or a note citation, and on a list item's number. Each case declares its `keys`: caret placements, a selection, key
+# presses, typing and real clicks, in order; the caret then leaves the paragraph. Harbour text authored here.
+def _cite(number):
+    return f'<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="{number}"/></w:r>'
+
+
+def _note(text):
+    # A footnote as a word processor writes one: its reference mark, then a space, then the text.
+    return para(runs='<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteRef/></w:r>' + run(' ' + text))
+
+
+PIER = f'<w:del w:id="31" {STAMP}><w:r><w:delText xml:space="preserve"> at the pier</w:delText></w:r></w:del>'
+QUAY_NOTE = {'body': para(runs=run('Gulls wheel over the quay at noon.') + _cite(1)),
+             'footnote_list': [(1, _note('Terns circle the boom at dusk.'))]}
+
+
+def _signals(listed):
+    # A word holding a footnote citation, in a list item or a plain paragraph, then a paragraph with a later citation.
+    return {'body': para(props=ITEM if listed else '', runs=run('Hoist the pen') + _cite(1) + run('nant at dawn'))
+            + para(runs=run('Signal the pilot') + _cite(2) + run(' at dusk.')), 'numbering_xml': NUMBERING,
+            'footnote_list': [(1, _note('Flown from the main mast.')), (2, _note('Two short blasts on the horn.'))]}
+
+
+SAILS = {'body': para(props=ITEM, runs=run('Lower the sail')) + para(props=ITEM, runs=run('Coil the line')), 'numbering_xml': NUMBERING}
+SIGNAL_KEYS = [['caret', 'at', 'nant'], ['press', 'Control+Backspace'], ['caret', 'before', ' at dusk.'], ['type', 'X']]
+SIGNALS_SAVED = {'marked': ['Hoist the  at dawn', 'Signal the pilot at dusk.X'], 'notes': 2, 'citations': ['1', '2']}
+KEY_CASES = [
+    # Enter after a word in a footnote, whose text starts with the space after the note's number, splits the note there;
+    # the control presses the same Enter in the body paragraph that cites it, whose text starts with a word.
+    ('note-enter', False, 1925, QUAY_NOTE, [['caret', 'at', 'Terns circle the boom'], ['press', 'Enter']],
+     {'marked': ['Gulls wheel over the quay at noon.'], 'notes': 1, 'noteParagraphs': 2,
+      'noteText': ' Terns circle the boom\n at dusk.'}),
+    ('note-enter', True, 1925, QUAY_NOTE, [['caret', 'at', 'Gulls wheel over the quay'], ['press', 'Enter']],
+     {'marked': ['Gulls wheel over the quay', ' at noon.'], 'notes': 1, 'noteParagraphs': 1,
+      'noteText': ' Terns circle the boom at dusk.'}),
+    # With tracked changes shown, Enter just before a tracked deletion that ends the paragraph, then a typed character:
+    # the character goes before the deletion, which the new paragraph starts with. The control presses End first, so
+    # the caret is after the deletion and the character goes after it; which paragraph keeps the deletion is not
+    # declared there (`flow` reads the order only, `shownParagraphs` the split without the deletion): Docxodus moves it
+    # into the new paragraph; a word processor that inserts the paragraph mark at the caret leaves it in the first.
+    ('enter-before-deletion', False, 1926, {'body': para(runs=run('Flag raised') + PIER)},
+     [['caret', 'before', 'Flag raised'], ['press', 'Enter'], ['type', 'X']],
+     {'text': 'Flag raisedX', 'paragraphs': 2, 'shownParagraphs': ['Flag raised', 'X'], 'marked': ['Flag raised', 'X[- at the pier-]'],
+      'flow': 'Flag raisedX[- at the pier-]'}),
+    ('enter-before-deletion', True, 1926, {'body': para(runs=run('Flag raised') + PIER)},
+     [['caret', 'before', 'Flag raised'], ['press', 'End'], ['press', 'Enter'], ['type', 'X']],
+     {'text': 'Flag raisedX', 'paragraphs': 2, 'shownParagraphs': ['Flag raised', 'X'], 'flow': 'Flag raised[- at the pier-]X'}),
+    # Ctrl+B with a collapsed caret after a word, then a typed character: it goes where the caret was. The control
+    # selects a word first, which the character replaces.
+    ('bold-collapsed-caret', False, 1927, {'body': para(runs=run('Hull painted green'))},
+     [['caret', 'at', 'Hull'], ['press', 'Control+b'], ['type', 'X']], {'text': 'HullX painted green'}),
+    ('bold-collapsed-caret', True, 1927, {'body': para(runs=run('Hull painted green'))},
+     [['select', 'painted'], ['press', 'Control+b'], ['type', 'X']], {'text': 'Hull X green', 'bold': ['X']}),
+    # Tab just before an atom (an IF whose code holds a merge field's result), then a typed character: the tab, then
+    # the character, then the field. The control's paragraph has the field's word as plain text.
+    ('tab-before-atom', False, 1928, {'body': para(runs=run('Halyard ') + TIDE_IF)},
+     [['caret', 'at', 'Halyard '], ['press', 'Tab'], ['type', 'X']],
+     {'text': 'Halyard \tXhighready', 'tabs': 1, 'shown': 'Halyard \tXready', 'fields': 2,
+      'code': ' IF  MERGEFIELD Tide  = "low" "wait" "ready" '}),
+    ('tab-before-atom', True, 1928, {'body': para(runs=run('Halyard ') + run('ready'))},
+     [['caret', 'at', 'Halyard '], ['press', 'Tab'], ['type', 'X']],
+     {'text': 'Halyard \tXready', 'tabs': 1, 'shown': 'Halyard \tXready', 'fields': 0, 'code': ''}),
+    # A real click on the second list item's number, then a typed character: it goes at the start of the item's text.
+    # The control clicks the left edge of the item's first letter.
+    ('list-number-click', False, 1928, SAILS, [['caret', 'at', 'Lower the sail'], ['click', 'number', 'Coil the line'], ['type', 'X']],
+     {'marked': ['Lower the sail', 'XCoil the line']}),
+    ('list-number-click', True, 1928, SAILS, [['caret', 'at', 'Lower the sail'], ['click', 'start', 'Coil the line'], ['type', 'X']],
+     {'marked': ['Lower the sail', 'XCoil the line']}),
+    # Ctrl+Backspace after a word holding a footnote citation, in a list item, then a typed character at the end of the
+    # next paragraph, after its citation: once focus has left, the page still shows both citations, numbered 1 and 2.
+    # The control's first paragraph is not a list item.
+    ('list-citation-delete', False, 1924, _signals(True), SIGNAL_KEYS, SIGNALS_SAVED),
+    ('list-citation-delete', True, 1924, _signals(False), SIGNAL_KEYS, SIGNALS_SAVED),
+]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -332,7 +408,21 @@ def generate(root=ROOT):
                                  'assets': ('An 8 by 8 solid-colour PNG generated here; no imported document, font program or '
                                             'external resource') if picture else
                                            'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v4', 'version': 4,
+    for action, control, issue, document, keys, facts in KEY_CASES:
+        # The citation pair runs with tracked changes hidden, the editor's default: with them shown, a list item is drawn
+        # again from the session after every commit, which puts the citation back on the page.
+        view = {'revisions': 'hidden'} if action == 'list-citation-delete' else {}
+        cid = action + ('-control' if control else '')
+        path = folder / (cid + '.docx')
+        package(path, styles_xml=STYLES, **document)
+        expected = {'tabs': 0, 'insertions': 0, 'rangeMarkers': 0, **facts}
+        cases.append({'id': cid, 'input': path.relative_to(root).as_posix(), 'sha256': digest(path),
+                      'action': action, 'control': control, 'keys': keys, **view, 'expected': expected, 'issue': f'JSv4/Docxodus#{issue}',
+                      'rights': {'author': 'John Scrudato IV', 'license': 'MIT',
+                                 'origin': 'Original literal OOXML, footnotes, field instructions, list numbering and harbour text '
+                                           'authored for this diagnostic',
+                                 'assets': 'No imported document, font program, image, or external resource'}})
+    registry = {'schema': 1, 'suite': 'editor-ui-v5', 'version': 5,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -342,14 +432,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v4' or registry.get('version') != 4:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v5' or registry.get('version') != 5:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 52 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all twenty-six reproducer/control pairs')
+    if len(ids) != 64 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all thirty-two reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

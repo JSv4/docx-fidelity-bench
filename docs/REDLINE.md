@@ -2,7 +2,7 @@
 
 The redline track measures document comparison, not rendering. A candidate receives authored inputs and returns one package: a redline for a two-way comparison (`compare`) or an N-way consolidation (`consolidate`), or a resolved document for a revision operation (`reject`, `accept`). The benchmark then asks one question of that package: do its tracked changes reproduce the declared documents exactly, and is the package sound?
 
-The suite is `redline-v64`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
+The suite is `redline-v65`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
 
 ## Cases
 
@@ -46,7 +46,7 @@ A case scores **100** when every applicable check passes and **0** otherwise. Th
    - `comment-threads` v1 (scope `redline`): in the comments and commentsExtended parts, every entry is keyed to a comment's last-paragraph `w14:paraId`, every `w15:paraIdParent` names the last-paragraph `w14:paraId` of a comment that has its own entry, and for each declared `[reply, parent]` pair exactly one comment holds the reply's text and its entry names the comment holding the parent's text. Comment threading is not part of the semantic view, so neither round trip sees a reply detached from its parent;
    - `hyperlink-targets` v1 (scope `redline`): every `w:hyperlink` in the main document with an `r:id` resolves to exactly one relationship of the main part, of the hyperlink type with `TargetMode="External"`, and the set of their `Target` values equals the declared `targets`, compared as written after XML parsing, with no URI normalization. The semantic view records only a hyperlink's boundaries, so neither round trip sees a target rewritten (for example to the SDK's `rewritten://` placeholder), trimmed or dropped, or a link left on a relationship id another relationship also holds;
    - `relationship-ids` v1 (scope `redline`): every attribute in the relationships namespace (`r:id`, `r:embed`, …), in every XML part of the redline, names a relationship of that same part that is external or whose target is in the package; Strict names are read as Transitional. The semantic view does not follow a drawing into the parts it names and the SDK validator reports nothing for an id that names no relationship, so neither round trip nor validity sees a chart copied without its own relationships, which Word 2024 refuses to open. Metric contract 29 records this check;
-   - `revision-count` v1: at most `max` revision records in the redline or output (scope `redline` or `output`); a `w:delText` or `w:delInstrText` outside any deletion also counts. Every `reject` and `accept` case requires zero.
+   - `revision-count` v1: at most `max` revision records in the redline or output (scope `redline` or `output`); a `w:delText` or `w:delInstrText` outside any deletion also counts. Every `reject` and `accept` case requires zero. `revision-count` v2 (scope `redline` or `output`) counts the revision records of the styles and numbering parts the main document relates to as well: they are not stories, so v1 and both round trips leave them out, and a comparison that tracks a change in a style or list definition that did not change passes all three (Docxodus #1939). Metric contract 40 records v2; v1 is unchanged.
    - `deleted-text-owned` v1 (scope `redline`): every `w:delText` and `w:delInstrText` in the raw redline lies in a `w:del` or `w:moveFrom` of its own story. A text box (`w:txbxContent`) is a story of its own, so a deletion around the run that anchors the box does not count for the text inside it. Word 2024 reports a package that breaks this as corrupt, while both round trips and the schema pass it. Metric contract 30 records this check.
    - `revision-text` v1 (scope `redline`): the declared body text occurs in a named move-source range as `w:t`, or in adjacent ordinary deletion wrappers as `w:delText`. It forbids deletion-only carriers in move sources and ordinary carriers in deletions. Metric contract version 12 records this check, which catches #1420 even when accept/reject and schema checks pass.
 
@@ -1408,3 +1408,46 @@ those changes as the comparison's own. The reproducer requires no revision at al
 in both cases, the pending changes' text outside any revision (`untracked-text`, in the body and the header). The
 control's one-word edit already took the general path, which accepts the inputs first.
 [Measured outcomes](results/identity-pictures-and-links/README.md).
+
+## Re-indented numbering and style definitions (Docxodus #1939)
+
+`redline-v65` adds a reproducer and two controls (fix JSv4/Docxodus#1943, stacked on #1942; unmerged when measured at
+`718b19f9`, its head, and at `729a64e9`, the head of the stack through #1948; re-measure if a head moves). The original
+is a watch routine: a heading, a paragraph, two items of a decimal list (the second at level 2), one item of a bulleted
+list and a closing paragraph, with paragraph and character styles that set properties. Each revision changes `after` to
+`before` in the closing paragraph.
+
+| Case | Kind | The revision |
+| --- | --- | --- |
+| `redline-reindented-definitions` | reproducer | also lays its numbering and styles parts out one element to a line, indented by depth, as a pretty-printing writer saves them |
+| `redline-reindented-definitions-control` | control | keeps both parts compact |
+| `redline-reindented-definitions-defaults-control` | control | lays the parts out the same way and also changes the document default space after a paragraph from 6pt to 12pt |
+
+The parts hold no text, so the added whitespace is insignificant and a correct redline records the edit and nothing
+else: `revision-count` v2 bounds the stories, styles and numbering parts together by the edit's deletion and insertion.
+Neither round trip reads a paragraph's list or a style definition, so the reproducer's failure shows only there. The
+defaults control guards the other way: a comparison that reads the laid-out parts as unchanged must still track a real
+change in them. It declares `paragraph-spacing` for both endpoints (the heading's own 3pt after, and 6pt or 12pt on
+every other text paragraph), which holds whatever part the redline records the change in, and bounds no revision count.
+Its authored redline archives the change on the Normal style, as `redline-default-spacing-document-defaults` does.
+The issue's reproducer ran the other way: a laid-out original that python-docx re-saved compact. The fix compares both
+sides without their layout, so one direction pins it; the cases use the other, in which `be7ca737` tracks both the list
+paragraphs and the style definitions. No case changes a list definition under the laid-out layout, and no assertion reads a
+paragraph's list or level, so a comparison that kept the original's numbering whatever changed in it would pass these
+three.
+
+Docxodus `be7ca737` compared the two documents' list definitions with the whitespace, found no match, copied both
+definitions again under new `w:num`s, moved every list paragraph to them (numIds 1 to 3 and 2 to 4) and tracked each as a
+`w:pPrChange`; it tracked a `w:pPrChange` and a `w:rPrChange` that change nothing in each of the four styles with
+properties: 13 records where 2 are due. It passes both controls; `718b19f9` and `729a64e9` pass all three, as did `7bc46d88`, an earlier head of the stack.
+[Measured outcomes](results/reindented-definitions-and-editor-keys/README.md).
+
+**Shared pending changes kept with `PreserveInputRevisions` (Docxodus #1938) are not cased here.** With that setting a
+pending change both inputs carry is kept in the redline under its own author; #1938 lost it when one input was indented.
+The redline track cannot express it: the adapter's comparison passes only the author, the date and
+`minimumAnchorWordCount` (`adapters/docxodus-redline/Program.cs`), so the setting cannot be turned on, and every case
+requires Reject All of the redline to reproduce the original. A kept change is a revision Reject All also rejects, so a
+correct redline reads, after Reject All, as the original without that change. Scored with this repository's engine,
+an original holding Counsel's pending insertion `twelve ` gives `The berth fee is twelve crowns a night.`, and Reject
+All of a correct preserving redline `The berth fee is crowns a night.`: the comparison fails though the redline is right.
+Casing it needs a declared setting in the adapter and its own expected documents.

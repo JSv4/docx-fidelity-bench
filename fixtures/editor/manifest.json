@@ -1623,11 +1623,498 @@
         ]
       ],
       "view": "page"
+    },
+    {
+      "action": "note-enter",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Gulls wheel over the quay at noon."
+        ],
+        "noteParagraphs": 2,
+        "noteText": " Terns circle the boom\n at dusk.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "note-enter",
+      "input": "fixtures/editor/note-enter.docx",
+      "issue": "JSv4/Docxodus#1925",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Terns circle the boom"
+        ],
+        [
+          "press",
+          "Enter"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "eab3fa85ac196be92f7e848d6b799db973066f7e63020989ccfd8e8e3d428550"
+    },
+    {
+      "action": "note-enter",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Gulls wheel over the quay",
+          " at noon."
+        ],
+        "noteParagraphs": 1,
+        "noteText": " Terns circle the boom at dusk.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "note-enter-control",
+      "input": "fixtures/editor/note-enter-control.docx",
+      "issue": "JSv4/Docxodus#1925",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Gulls wheel over the quay"
+        ],
+        [
+          "press",
+          "Enter"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "eab3fa85ac196be92f7e848d6b799db973066f7e63020989ccfd8e8e3d428550"
+    },
+    {
+      "action": "enter-before-deletion",
+      "control": false,
+      "expected": {
+        "flow": "Flag raisedX[- at the pier-]",
+        "insertions": 0,
+        "marked": [
+          "Flag raised",
+          "X[- at the pier-]"
+        ],
+        "paragraphs": 2,
+        "rangeMarkers": 0,
+        "shownParagraphs": [
+          "Flag raised",
+          "X"
+        ],
+        "tabs": 0,
+        "text": "Flag raisedX"
+      },
+      "id": "enter-before-deletion",
+      "input": "fixtures/editor/enter-before-deletion.docx",
+      "issue": "JSv4/Docxodus#1926",
+      "keys": [
+        [
+          "caret",
+          "before",
+          "Flag raised"
+        ],
+        [
+          "press",
+          "Enter"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "9b0faca21bd3d6ce693c00cec99a4c9051cf01ef42374bfb6d5bb546f505cc55"
+    },
+    {
+      "action": "enter-before-deletion",
+      "control": true,
+      "expected": {
+        "flow": "Flag raised[- at the pier-]X",
+        "insertions": 0,
+        "paragraphs": 2,
+        "rangeMarkers": 0,
+        "shownParagraphs": [
+          "Flag raised",
+          "X"
+        ],
+        "tabs": 0,
+        "text": "Flag raisedX"
+      },
+      "id": "enter-before-deletion-control",
+      "input": "fixtures/editor/enter-before-deletion-control.docx",
+      "issue": "JSv4/Docxodus#1926",
+      "keys": [
+        [
+          "caret",
+          "before",
+          "Flag raised"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "press",
+          "Enter"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "9b0faca21bd3d6ce693c00cec99a4c9051cf01ef42374bfb6d5bb546f505cc55"
+    },
+    {
+      "action": "bold-collapsed-caret",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "HullX painted green"
+      },
+      "id": "bold-collapsed-caret",
+      "input": "fixtures/editor/bold-collapsed-caret.docx",
+      "issue": "JSv4/Docxodus#1927",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Hull"
+        ],
+        [
+          "press",
+          "Control+b"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "d7b0e51d03a273529994eed5d861a71db8d752e99e5ed9de51de06d67e43fcac"
+    },
+    {
+      "action": "bold-collapsed-caret",
+      "control": true,
+      "expected": {
+        "bold": [
+          "X"
+        ],
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "tabs": 0,
+        "text": "Hull X green"
+      },
+      "id": "bold-collapsed-caret-control",
+      "input": "fixtures/editor/bold-collapsed-caret-control.docx",
+      "issue": "JSv4/Docxodus#1927",
+      "keys": [
+        [
+          "select",
+          "painted"
+        ],
+        [
+          "press",
+          "Control+b"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "d7b0e51d03a273529994eed5d861a71db8d752e99e5ed9de51de06d67e43fcac"
+    },
+    {
+      "action": "tab-before-atom",
+      "control": false,
+      "expected": {
+        "code": " IF  MERGEFIELD Tide  = \"low\" \"wait\" \"ready\" ",
+        "fields": 2,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Halyard \tXready",
+        "tabs": 1,
+        "text": "Halyard \tXhighready"
+      },
+      "id": "tab-before-atom",
+      "input": "fixtures/editor/tab-before-atom.docx",
+      "issue": "JSv4/Docxodus#1928",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Halyard "
+        ],
+        [
+          "press",
+          "Tab"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "11d425bc5eef40c271459952695a58bf3deab98d93fc92ba43f7909a9e9e8b53"
+    },
+    {
+      "action": "tab-before-atom",
+      "control": true,
+      "expected": {
+        "code": "",
+        "fields": 0,
+        "insertions": 0,
+        "rangeMarkers": 0,
+        "shown": "Halyard \tXready",
+        "tabs": 1,
+        "text": "Halyard \tXready"
+      },
+      "id": "tab-before-atom-control",
+      "input": "fixtures/editor/tab-before-atom-control.docx",
+      "issue": "JSv4/Docxodus#1928",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Halyard "
+        ],
+        [
+          "press",
+          "Tab"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "104451adefa81bd7132bf9d077e7b63f766082b4dbc600ba002091cf475b1086"
+    },
+    {
+      "action": "list-number-click",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Lower the sail",
+          "XCoil the line"
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-number-click",
+      "input": "fixtures/editor/list-number-click.docx",
+      "issue": "JSv4/Docxodus#1928",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Lower the sail"
+        ],
+        [
+          "click",
+          "number",
+          "Coil the line"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "3da8fd962e9097ddcaeb0b27faf1d640190589f4ce7d3b3189791b4c4b11318b"
+    },
+    {
+      "action": "list-number-click",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Lower the sail",
+          "XCoil the line"
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-number-click-control",
+      "input": "fixtures/editor/list-number-click-control.docx",
+      "issue": "JSv4/Docxodus#1928",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Lower the sail"
+        ],
+        [
+          "click",
+          "start",
+          "Coil the line"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "3da8fd962e9097ddcaeb0b27faf1d640190589f4ce7d3b3189791b4c4b11318b"
+    },
+    {
+      "action": "list-citation-delete",
+      "control": false,
+      "expected": {
+        "citations": [
+          "1",
+          "2"
+        ],
+        "insertions": 0,
+        "marked": [
+          "Hoist the  at dawn",
+          "Signal the pilot at dusk.X"
+        ],
+        "notes": 2,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-citation-delete",
+      "input": "fixtures/editor/list-citation-delete.docx",
+      "issue": "JSv4/Docxodus#1924",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "nant"
+        ],
+        [
+          "press",
+          "Control+Backspace"
+        ],
+        [
+          "caret",
+          "before",
+          " at dusk."
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "revisions": "hidden",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "a593ceb9ce804d53dd0a83e493c9a948879a4cbe622992ee3f828f13bad48811"
+    },
+    {
+      "action": "list-citation-delete",
+      "control": true,
+      "expected": {
+        "citations": [
+          "1",
+          "2"
+        ],
+        "insertions": 0,
+        "marked": [
+          "Hoist the  at dawn",
+          "Signal the pilot at dusk.X"
+        ],
+        "notes": 2,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "list-citation-delete-control",
+      "input": "fixtures/editor/list-citation-delete-control.docx",
+      "issue": "JSv4/Docxodus#1924",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "nant"
+        ],
+        [
+          "press",
+          "Control+Backspace"
+        ],
+        [
+          "caret",
+          "before",
+          " at dusk."
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "revisions": "hidden",
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "c8515dee28169988a3c0ba66db736a891c03fe9a44438fee39c37e6f894d2864"
     }
   ],
-  "generatorSha256": "78a90703cbabe182cfd29a13f04d6890814eb5a4c336ce0211d3054869fa137c",
+  "generatorSha256": "bb197355ac39bd6d0c959c7fca9b1faa146aefb50f379854728f587329865d56",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v4",
-  "version": 4
+  "suite": "editor-ui-v5",
+  "version": 5
 }

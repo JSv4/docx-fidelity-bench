@@ -30,7 +30,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(26, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(32, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -446,6 +446,104 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             plain = Path(folder) / 'plain.docx'
             editor_fixtures.package(plain, editor_fixtures.para(runs=editor_fixtures.run('No note')))
             self.assertEqual(0, editor.package_facts(plain)['noteParagraphs'])
+
+    def _keys(self, case_id, observed=None, **document):
+        """The facts and checks of a saved package written from the given body, footnotes and numbering."""
+        case = next(c for c in editor_fixtures.validate()['cases'] if c['id'] == case_id)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'saved.docx'
+            package(path, styles_xml=editor_fixtures.STYLES, **document)
+            facts = editor.package_facts(path)
+        checks = editor.checks(case, {'pageErrors': [], **(observed or {})}, facts, [])
+        return facts, {c['name']: c['passed'] for c in checks}
+
+    def test_note_split_must_keep_the_word_whole_and_leave_the_separators_out(self):
+        # The fixed split keeps the note's leading space and the whole word; a split one character early fails; the
+        # separators the package writes are not the note's paragraphs.
+        run, note, cite = editor_fixtures.run, editor_fixtures._note, editor_fixtures._cite
+        body = editor_fixtures.para(runs=run('Gulls wheel over the quay at noon.') + cite(1))
+        split = lambda first, second: [(1, note(first) + editor_fixtures.para(runs=run(second)))]
+        facts, fixed = self._keys('note-enter', body=body, footnote_list=split('Terns circle the boom', ' at dusk.'))
+        self.assertTrue(all(fixed.values()))
+        self.assertEqual((facts['notes'], facts['noteParagraphs'], facts['noteText']), (1, 2, ' Terns circle the boom\n at dusk.'))
+        early = self._keys('note-enter', body=body, footnote_list=split('Terns circle the boo', 'm at dusk.'))[1]
+        self.assertEqual((early['noteText'], early['noteParagraphs'], early['marked']), (False, True, True))
+        whole = self._keys('note-enter', body=body, footnote_list=[(1, note('Terns circle the boom at dusk.'))])[1]
+        self.assertFalse(whole['noteParagraphs'])
+        self.assertTrue(all(self._keys('note-enter-control', body=editor_fixtures.para(runs=run('Gulls wheel over the quay'))
+                                       + editor_fixtures.para(runs=run(' at noon.') + cite(1)),
+                                       footnote_list=[(1, note('Terns circle the boom at dusk.'))])[1].values()))
+
+    def test_notes_count_citations_outside_deletions(self):
+        cite, stamp = editor_fixtures._cite, editor_fixtures.STAMP
+        runs = editor_fixtures.run('Moor') + cite(1) + f'<w:del w:id="7" {stamp}>' + cite(2) + '</w:del>'
+        facts = self._keys('note-enter', body=editor_fixtures.para(runs=runs),
+                           footnote_list=[(1, editor_fixtures._note('One.')), (2, editor_fixtures._note('Two.'))])[0]
+        self.assertEqual((facts['notes'], facts['noteParagraphs'], facts['noteText']), (1, 2, ' One.\n Two.'))
+
+    def test_flow_reads_the_order_whichever_paragraph_keeps_the_deletion(self):
+        # After End and Enter the character follows the deletion, which either paragraph may hold; the character
+        # typed before the deletion fails. The reproducer also requires the deletion at the new paragraph's start.
+        para, run, pier = editor_fixtures.para, editor_fixtures.run, editor_fixtures.PIER
+        after_in_new = para(runs=run('Flag raised')) + para(runs=pier + run('X'))
+        after_in_first = para(runs=run('Flag raised') + pier) + para(runs=run('X'))
+        before = para(runs=run('Flag raised')) + para(runs=run('X') + pier)
+        self.assertTrue(all(self._keys('enter-before-deletion-control', body=after_in_new)[1].values()))
+        self.assertTrue(all(self._keys('enter-before-deletion-control', body=after_in_first)[1].values()))
+        self.assertFalse(self._keys('enter-before-deletion-control', body=before)[1]['flow'])
+        self.assertTrue(all(self._keys('enter-before-deletion', body=before)[1].values()))
+        typed_after = self._keys('enter-before-deletion', body=after_in_new)[1]
+        self.assertEqual((typed_after['text'], typed_after['paragraphs'], typed_after['marked'], typed_after['flow']),
+                         (True, True, False, False))
+        unsplit = self._keys('enter-before-deletion-control', body=para(runs=run('Flag raised') + pier + run('X')))[1]
+        self.assertEqual((unsplit['flow'], unsplit['paragraphs']), (True, False))
+        # A split at the paragraph's start keeps the order, the text and two paragraphs, but not what each one shows.
+        early = self._keys('enter-before-deletion-control', body=para(runs='') + para(runs=run('Flag raised') + pier + run('X')))[1]
+        self.assertEqual((early['flow'], early['text'], early['paragraphs'], early['shownParagraphs']), (True, True, True, False))
+
+    def test_tab_before_an_atom_must_come_before_the_typed_character(self):
+        para, run, field = editor_fixtures.para, editor_fixtures.run, editor_fixtures.TIDE_IF
+        fixed = self._keys('tab-before-atom', body=para(runs=run('Halyard \tX') + field))[1]
+        late = self._keys('tab-before-atom', body=para(runs=run('Halyard X\t') + field))[1]
+        self.assertTrue(fixed['shown'] and fixed['text'] and fixed['fields'] and fixed['code'])
+        self.assertEqual((late['shown'], late['text'], late['fields']), (False, False, True))
+        flattened = self._keys('tab-before-atom', body=para(runs=run('Halyard \tXready')))[1]
+        self.assertEqual((flattened['shown'], flattened['fields']), (True, False))
+
+    def test_page_citations_must_show_both_numbers_in_order(self):
+        cite, note, para, run = editor_fixtures._cite, editor_fixtures._note, editor_fixtures.para, editor_fixtures.run
+        saved = dict(body=para(props=editor_fixtures.ITEM, runs=run('Hoist the ') + cite(1) + run(' at dawn'))
+                     + para(runs=run('Signal the pilot') + cite(2) + run(' at dusk.X')), numbering_xml=editor_fixtures.NUMBERING,
+                     footnote_list=[(1, note('Flown from the main mast.')), (2, note('Two short blasts on the horn.'))])
+        def page(citations, case_id='list-citation-delete', missing=False):
+            return self._keys(case_id, observed={} if missing else {'citations': citations}, **saved)[1]
+        self.assertTrue(all(page(['1', '2']).values()))
+        self.assertTrue(all(page(['1', '2'], 'list-citation-delete-control').values()))
+        lost = page(['1'])
+        self.assertEqual((lost['page-citations'], lost['marked'], lost['notes']), (False, True, True))
+        self.assertFalse(page(['2', '1'])['page-citations'])
+        self.assertFalse(page(None, missing=True)['page-citations'])
+        # The session's own loss of the citation fails the saved-document check, not only the page.
+        dropped = self._keys('list-citation-delete', observed={'citations': ['1', '2']}, **dict(
+            saved, body=para(props=editor_fixtures.ITEM, runs=run('Hoist the  at dawn'))
+            + para(runs=run('Signal the pilot') + cite(2) + run(' at dusk.X'))))[1]
+        self.assertFalse(dropped['notes'])
+
+    def test_key_pairs_differ_only_in_their_trigger(self):
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c}
+        self.assertEqual(12, len(cases))
+        self.assertEqual({c['issue'] for c in cases.values()},
+                         {f'JSv4/Docxodus#{n}' for n in (1924, 1925, 1926, 1927, 1928)})
+        for cid in ('note-enter', 'enter-before-deletion', 'bold-collapsed-caret', 'list-number-click'):
+            # The same input; only the keys differ.
+            self.assertEqual(cases[cid]['sha256'], cases[cid + '-control']['sha256'])
+            self.assertNotEqual(cases[cid]['keys'], cases[cid + '-control']['keys'])
+        for cid in ('tab-before-atom', 'list-citation-delete'):
+            self.assertEqual(cases[cid]['keys'], cases[cid + '-control']['keys'])
+            self.assertNotEqual(cases[cid]['sha256'], cases[cid + '-control']['sha256'])
+        self.assertEqual(editor_fixtures._signals(True)['body'].replace(editor_fixtures.ITEM, '', 1), editor_fixtures._signals(False)['body'])
+        self.assertEqual(cases['enter-before-deletion-control']['keys'],
+                         cases['enter-before-deletion']['keys'][:1] + [['press', 'End']] + cases['enter-before-deletion']['keys'][1:])
 
 
 if __name__ == '__main__':

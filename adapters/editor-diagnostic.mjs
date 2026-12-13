@@ -66,7 +66,8 @@ try {
     const record = { id: item.id, action: item.action, inputSha256: item.sha256, status: 'unmeasured', pageErrors: [] };
     page.on('pageerror', error => record.pageErrors.push(String(error)));
     try {
-      await page.goto(url + (item.action === 'copy-classes' ? '/?classes=1' : item.view === 'page' ? '/?paginated=1' : '/'));
+      await page.goto(url + (item.action === 'copy-classes' ? '/?classes=1' : item.view === 'page' ? '/?paginated=1'
+        : item.revisions === 'hidden' ? '/?revisions=hidden' : '/'));
       await page.waitForFunction(() => !!window.editorDiagnostic, { timeout: 60000 });
       const bytes = await readFile(resolve(root, item.input));
       await page.evaluate(({ bytes, name, commit }) => {
@@ -184,6 +185,71 @@ try {
           } else throw new Error('Unknown gesture step: ' + kind);
         }
         await page.evaluate(() => document.activeElement?.blur());
+      } else if (Array.isArray(item.keys)) {
+        // v5: the declared steps, in order: a caret placed as a click would place it, a selection of the first
+        // occurrence of some text, key presses, typing, and real mouse clicks; then the caret leaves the paragraph.
+        for (const [kind, ...args] of item.keys) {
+          if (kind === 'caret') await caret(args);
+          else if (kind === 'press') await page.keyboard.press(args[0]);
+          else if (kind === 'type') await page.keyboard.type(args[0]);
+          else if (kind === 'select') {
+            await page.evaluate(text => {
+              for (const p of window.editorDiagnostic.ribbon.surface.querySelectorAll('[data-anchor][contenteditable="true"]')) {
+                const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  const at = node.textContent.indexOf(text);
+                  if (at < 0) continue;
+                  p.focus();
+                  window.getSelection().setBaseAndExtent(node, at, node, at + text.length);
+                  return;
+                }
+              }
+              throw new Error('Fixture text for the selection was not rendered');
+            }, args[0]);
+          } else if (kind === 'click') {
+            // 'number': the list number of the block holding the text; 'start': the left edge of the text's first letter,
+            // which puts the caret before it. The pointer first rests there, as a hand's would, and the click lands on the
+            // point of the number nearest its centre that the page still shows once it has drawn its hover chrome (the
+            // ribbon's block handle covers part of the number), so a click on the number never reaches anything else.
+            const target = ([where, text]) => {
+              const block = [...window.editorDiagnostic.ribbon.surface.querySelectorAll('[data-anchor]')].find(b => b.textContent.includes(text));
+              if (!block) throw new Error('Fixture text for the click was not rendered');
+              if (where === 'number') {
+                const marker = block.querySelector(':scope > [data-list-marker]');
+                if (!marker) throw new Error('The block has no list number');
+                const box = marker.getBoundingClientRect(), y = box.top + box.height / 2, centre = box.left + box.width / 2;
+                const hit = document.elementFromPoint(centre, y);
+                const xs = [...Array(Math.floor(box.width / 2)).keys()].flatMap(d => [centre + d, centre - d]);
+                const x = xs.find(x => x > box.left && x < box.right && marker.contains(document.elementFromPoint(x, y)));
+                return { x: x ?? null, y, centre: hit && !marker.contains(hit) ? hit.className || hit.tagName : 'number' };
+              }
+              const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const at = node.textContent.indexOf(text);
+                if (at < 0) continue;
+                const range = document.createRange();
+                range.setStart(node, at);
+                range.setEnd(node, at + 1);
+                const box = range.getBoundingClientRect();
+                return { x: box.left + 1, y: box.top + box.height / 2, centre: null };
+              }
+              throw new Error('Fixture text for the click was not rendered');
+            };
+            const first = await page.evaluate(target, args);
+            await page.mouse.move(first.x ?? 0, first.y);
+            await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+            const point = await page.evaluate(target, args);
+            if (point.x === null) throw new Error('No point of the list number is left to click');
+            // What a click on the number's centre would reach, recorded for the evidence; not checked.
+            (record.clicks ??= []).push({ where: args[0], centre: point.centre });
+            await page.mouse.click(point.x, point.y);
+          } else throw new Error('Unknown key step: ' + kind);
+        }
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+        // The number each note citation in the body shows, in order (the notes' own numbers are left out).
+        record.citations = await page.evaluate(() => [...window.editorDiagnostic.ribbon.surface.querySelectorAll('a.footnote-ref, a.endnote-ref')]
+          .filter(a => !a.closest('section.footnotes, section.endnotes')).map(a => a.innerText.trim()));
       } else if (item.action === 'tab-after-typing') {
         // Type at the paragraph's end, step back one character and press Tab before the caret leaves the paragraph.
         await page.evaluate(() => {

@@ -26,13 +26,13 @@ from .common import ROOT, contained, digest, execute, identity, read_json, write
 
 MANIFEST = ROOT / 'fixtures' / 'redline' / 'manifest.json'
 OPERATIONS = {'compare': 2, 'consolidate': None, 'reject': 1, 'table-widths': 1, 'column-edit': 1, 'block-insert': 1, 'replace-span': 1, 'replace-text': 1, 'revision-ownership': 1, 'revision-resolve': 1, 'accept': 1}
-ASSERTIONS = {'renumbered-labels': {1}, 'untracked-text': {1}, 'paragraph-count': {1}, 'para-ids-valid': {1}, 'style-ids-unique': {1}, 'revision-count': {1}, 'comment-threads': {1}, 'table-widths': {1}, 'table-state': {1, 2, 3}, 'people-identity': {1}, 'pending-insertion-deletion': {1}, 'hyperlink-targets': {1}, 'run-atoms': {1}, 'content-controls': {1}, 'revision-text': {1}, 'inline-trees': {1, 2}, 'paragraph-spacing': {1}, 'revision-blocks': {1}, 'positional-rewrites': {1}, 'section-stories': {1}, 'section-boundaries': {1}, 'section-flags': {1}, 'style-run-history': {1}, 'relationship-ids': {1}, 'deleted-text-owned': {1}, 'picture-bullets': {1}, 'section-change-values': {1}, 'run-formatting': {1}, 'mark-formatting': {1}, 'note-citations': {1}, 'move-pairs': {1}}
+ASSERTIONS = {'renumbered-labels': {1}, 'untracked-text': {1}, 'paragraph-count': {1}, 'para-ids-valid': {1}, 'style-ids-unique': {1}, 'revision-count': {1, 2}, 'comment-threads': {1}, 'table-widths': {1}, 'table-state': {1, 2, 3}, 'people-identity': {1}, 'pending-insertion-deletion': {1}, 'hyperlink-targets': {1}, 'run-atoms': {1}, 'content-controls': {1}, 'revision-text': {1}, 'inline-trees': {1, 2}, 'paragraph-spacing': {1}, 'revision-blocks': {1}, 'positional-rewrites': {1}, 'section-stories': {1}, 'section-boundaries': {1}, 'section-flags': {1}, 'style-run-history': {1}, 'relationship-ids': {1}, 'deleted-text-owned': {1}, 'picture-bullets': {1}, 'section-change-values': {1}, 'run-formatting': {1}, 'mark-formatting': {1}, 'note-citations': {1}, 'move-pairs': {1}}
 # Operations whose candidate returns the resolved document itself, not a redline.
 OUTPUT_OPERATIONS = {'reject', 'accept', 'column-edit', 'block-insert', 'revision-resolve'}
 RUN_ATOMS = {'tab', 'ptab', 'br', 'cr', 'noBreakHyphen', 'softHyphen', 'sym'}
 CATEGORIES = {'fields', 'comments', 'bookmarks', 'styles', 'revisions', 'consolidate', 'identity', 'tables', 'packages'}
 SCOPES = {'compare': {'redline', 'accepted', 'rejected'}, 'consolidate': {'redline', 'accepted', 'rejected'}, 'reject': {'output'}, 'table-widths': {'redline', 'accepted', 'rejected'}, 'column-edit': {'output'}, 'block-insert': {'output'}, 'replace-span': {'redline', 'accepted', 'rejected'}, 'replace-text': {'redline', 'accepted', 'rejected'}, 'revision-ownership': {'redline', 'accepted', 'rejected'}, 'revision-resolve': {'output'}, 'accept': {'output'}}
-CONTRACT = {'version': 39, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
+CONTRACT = {'version': 40, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
             'renumberedLabels': 'ordered before and after labels in retained body paragraphs, including shared text, without move markup',
             'caseScore': '100 when every applicable mandatory check passes, otherwise 0',
             'suiteScore': 'mean of category means over every required case',
@@ -64,7 +64,8 @@ CONTRACT = {'version': 39, 'view': revisions.VIEW_VERSION, 'engines': ['bench-ma
             'sectionChangeValues': 'declared section-change-values assertions require each physical section of the raw redline or an independently resolved endpoint, and the w:sectPr archived in its w:sectPrChange, to state the declared literal values: an attribute as written, a toggle as on or off, absent as null',
             'pictureBullets': 'declared picture-bullets assertions require every body list paragraph of an independently resolved endpoint to draw the declared bullet: the bytes of the image its level names through a picture bullet of the numbering part, or none',
             'noteCitations': 'declared note-citations assertions require every footnote and endnote reference of the raw redline to name one content note that no other reference names, since Word refuses a document in which two references share a note',
-            'movePairs': 'declared move-pairs assertions require every move name in the raw redline to have as many source ranges as destination ranges, each holding the moved text of the range it pairs with in order, since Word rejects a move by carrying each destination range back to its source range'}
+            'movePairs': 'declared move-pairs assertions require every move name in the raw redline to have as many source ranges as destination ranges, each holding the moved text of the range it pairs with in order, since Word rejects a move by carrying each destination range back to its source range',
+            'revisionCountDefinitions': 'revision-count v2 also counts the revision records of the styles and numbering parts the main document relates to, which v1 leaves out because they are not stories'}
 HARNESS = ['bench/redline.py', 'bench/revisions.py', 'bench/lo_revisions.py', 'bench/redline_build.py', 'bench/revision_ownership.py']
 
 
@@ -292,7 +293,8 @@ def validate_registry(registry=None):
                          and bool(a['values']) and all(isinstance(v, dict) and set(v) == {'before', 'after', 'line', 'lineRule'}
                              and all(isinstance(x, str) and x for x in v.values()) for v in a['values']),
                      'paragraph-count': lambda a: a.get('story') == 'body' and isinstance(a.get('count'), int) and a['count'] >= 0,
-                     'revision-count': lambda a: isinstance(a.get('max'), int) and a['max'] >= 0,
+                     'revision-count': lambda a: isinstance(a.get('max'), int) and a['max'] >= 0
+                         and (a['version'] == 1 or a['scope'] in {'redline', 'output'}),
                      'para-ids-valid': lambda a: True, 'style-ids-unique': lambda a: True,
                      'style-run-history': lambda a: a['scope'] == 'redline',
                      'relationship-ids': lambda a: a['scope'] == 'redline',
@@ -628,6 +630,13 @@ def move_range_texts(package):
             walk(child, next((side for side in sides if child.tag == w(side)), moved))
     walk(package.xml(package.main).find(w('body')), None)
     return sides
+
+
+def definition_parts(package):
+    """The styles and numbering parts the main document relates to, as freshly parsed trees: revision-count v2."""
+    targets = sorted({target for kind, target in package.main_rels.values()
+                      if kind in ('styles', 'numbering') and target in package.members})
+    return {target: package.xml(target) for target in targets}
 
 
 def paragraph_spacing(package, parts, scope):
@@ -1071,6 +1080,10 @@ def _assertion(assertion, package, resolved):
         check.update(passed=not findings, findings=findings)
     elif kind == 'revision-count':
         count = revisions.revision_count(parts if parts is not None else package.story_parts())
+        if assertion['version'] == 2:
+            # v2: the style and list definitions too. They are not stories, so the round trips never read them, and a
+            # comparison that tracks a change in a definition that did not change passes both.
+            count += revisions.revision_count(definition_parts(package))
         check.update(passed=count <= assertion['max'], observed=count)
     return check
 

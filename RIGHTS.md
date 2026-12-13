@@ -1,3 +1,13 @@
+The twelve editor cases for Docxodus #1924, #1925, #1926, #1927 and #1928 contain original harbour text, footnotes,
+field instructions, list numbering and literal OOXML authored in `bench/editor_fixtures.py`; the three redline cases for
+#1939 contain original watch-routine text, list and style definitions and literal OOXML authored in
+`bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported, and no
+text, document, script or patch from the issues or their fixes was used. The fifteen screenshot sheets in
+`docs/results/reindented-definitions-and-editor-keys/` show LibreOffice 25.8.7.3 PDFs of the redline packages and of
+Docxodus outputs made from them, and Chromium screenshots of the shipped Docxodus editor, composed by that folder's
+`Compose.py`; no Word output is included.
+
+
 The two redline cases for Docxodus #1894 contain original harbour notice text and literal OOXML authored in
 `bench/redline_fixtures.py`; the twenty-six editor cases for #1906, #1907, #1898, #1899 and the review of #1923 contain
 original harbour text, field instructions, footnote text ("Berths as posted at noon.", "Mooring line 1 checked." to
