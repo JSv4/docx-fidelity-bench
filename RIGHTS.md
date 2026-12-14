@@ -1,3 +1,12 @@
+The sixteen redline cases for Docxodus #1941, #1949, #1951, #1952, #1953 and #1956 contain original pilot-boarding, safety-drill,
+supply-agreement and services-contract text, list and style definitions, table-of-contents fields, hyperlinks and
+bookmarks, and literal OOXML authored in `bench/redline_fixtures.py`. No product fixture, test, helper, document, image
+or font program is imported, and no text, document, script or patch from the issues or their fixes was used. The sixteen
+screenshot sheets in `docs/results/stored-fields-bookmarks-and-list-restarts/` show LibreOffice 25.8.7.3 PDFs of Docxodus
+outputs and the authored redlines made from those cases, composed by that folder's `Compose.py`; no Word output is
+included.
+
+
 The twelve editor cases for Docxodus #1924, #1925, #1926, #1927 and #1928 contain original harbour text, footnotes,
 field instructions, list numbering and literal OOXML authored in `bench/editor_fixtures.py`; the three redline cases for
 #1939 contain original watch-routine text, list and style definitions and literal OOXML authored in

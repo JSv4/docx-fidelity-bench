@@ -26,13 +26,13 @@ from .common import ROOT, contained, digest, execute, identity, read_json, write
 
 MANIFEST = ROOT / 'fixtures' / 'redline' / 'manifest.json'
 OPERATIONS = {'compare': 2, 'consolidate': None, 'reject': 1, 'table-widths': 1, 'column-edit': 1, 'block-insert': 1, 'replace-span': 1, 'replace-text': 1, 'revision-ownership': 1, 'revision-resolve': 1, 'accept': 1}
-ASSERTIONS = {'renumbered-labels': {1}, 'untracked-text': {1}, 'paragraph-count': {1}, 'para-ids-valid': {1}, 'style-ids-unique': {1}, 'revision-count': {1, 2}, 'comment-threads': {1}, 'table-widths': {1}, 'table-state': {1, 2, 3}, 'people-identity': {1}, 'pending-insertion-deletion': {1}, 'hyperlink-targets': {1}, 'run-atoms': {1}, 'content-controls': {1}, 'revision-text': {1}, 'inline-trees': {1, 2}, 'paragraph-spacing': {1}, 'revision-blocks': {1}, 'positional-rewrites': {1}, 'section-stories': {1}, 'section-boundaries': {1}, 'section-flags': {1}, 'style-run-history': {1}, 'relationship-ids': {1}, 'deleted-text-owned': {1}, 'picture-bullets': {1}, 'section-change-values': {1}, 'run-formatting': {1}, 'mark-formatting': {1}, 'note-citations': {1}, 'move-pairs': {1}}
+ASSERTIONS = {'renumbered-labels': {1}, 'untracked-text': {1}, 'paragraph-count': {1}, 'para-ids-valid': {1}, 'style-ids-unique': {1}, 'revision-count': {1, 2}, 'comment-threads': {1}, 'table-widths': {1}, 'table-state': {1, 2, 3}, 'people-identity': {1}, 'pending-insertion-deletion': {1}, 'hyperlink-targets': {1}, 'run-atoms': {1}, 'content-controls': {1}, 'revision-text': {1}, 'inline-trees': {1, 2}, 'paragraph-spacing': {1}, 'revision-blocks': {1}, 'positional-rewrites': {1}, 'section-stories': {1}, 'section-boundaries': {1}, 'section-flags': {1}, 'style-run-history': {1}, 'relationship-ids': {1}, 'deleted-text-owned': {1}, 'picture-bullets': {1}, 'section-change-values': {1}, 'run-formatting': {1}, 'mark-formatting': {1}, 'note-citations': {1}, 'move-pairs': {1}, 'field-nesting': {1}, 'bookmark-names': {1}, 'list-starts': {1}}
 # Operations whose candidate returns the resolved document itself, not a redline.
 OUTPUT_OPERATIONS = {'reject', 'accept', 'column-edit', 'block-insert', 'revision-resolve'}
 RUN_ATOMS = {'tab', 'ptab', 'br', 'cr', 'noBreakHyphen', 'softHyphen', 'sym'}
 CATEGORIES = {'fields', 'comments', 'bookmarks', 'styles', 'revisions', 'consolidate', 'identity', 'tables', 'packages'}
 SCOPES = {'compare': {'redline', 'accepted', 'rejected'}, 'consolidate': {'redline', 'accepted', 'rejected'}, 'reject': {'output'}, 'table-widths': {'redline', 'accepted', 'rejected'}, 'column-edit': {'output'}, 'block-insert': {'output'}, 'replace-span': {'redline', 'accepted', 'rejected'}, 'replace-text': {'redline', 'accepted', 'rejected'}, 'revision-ownership': {'redline', 'accepted', 'rejected'}, 'revision-resolve': {'output'}, 'accept': {'output'}}
-CONTRACT = {'version': 40, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
+CONTRACT = {'version': 41, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
             'renumberedLabels': 'ordered before and after labels in retained body paragraphs, including shared text, without move markup',
             'caseScore': '100 when every applicable mandatory check passes, otherwise 0',
             'suiteScore': 'mean of category means over every required case',
@@ -65,7 +65,10 @@ CONTRACT = {'version': 40, 'view': revisions.VIEW_VERSION, 'engines': ['bench-ma
             'pictureBullets': 'declared picture-bullets assertions require every body list paragraph of an independently resolved endpoint to draw the declared bullet: the bytes of the image its level names through a picture bullet of the numbering part, or none',
             'noteCitations': 'declared note-citations assertions require every footnote and endnote reference of the raw redline to name one content note that no other reference names, since Word refuses a document in which two references share a note',
             'movePairs': 'declared move-pairs assertions require every move name in the raw redline to have as many source ranges as destination ranges, each holding the moved text of the range it pairs with in order, since Word rejects a move by carrying each destination range back to its source range',
-            'revisionCountDefinitions': 'revision-count v2 also counts the revision records of the styles and numbering parts the main document relates to, which v1 leaves out because they are not stories'}
+            'revisionCountDefinitions': 'revision-count v2 also counts the revision records of the styles and numbering parts the main document relates to, which v1 leaves out because they are not stories',
+            'fieldNesting': 'declared field-nesting assertions require the field characters of each story of the raw redline, inserted, deleted and untouched alike, in document order, to make whole fields: an end closes a field that has begun, a field holds at most one separate, and every field that begins ends',
+            'bookmarkNames': 'declared bookmark-names assertions require every bookmark of the raw redline outside mc:Fallback, inserted, deleted and untouched alike, to have a name no other bookmark of the document has and one start and one end of its id in its story, and every internal hyperlink anchor (a w:hyperlink with no r:id) and every complex field instruction starting REF, PAGEREF or NOTEREF of the raw redline, as either endpoint reads it, to name one of them',
+            'listStarts': 'declared list-starts assertions require every body list paragraph with text of an independently resolved endpoint, in order, to have the declared text, list and definition (numbered by first appearance), number format and start (the list\'s start override at the level, else the level\'s start), read from the numbering part of the package; a paragraph whose w:numId is 0 is not a list item'}
 HARNESS = ['bench/redline.py', 'bench/revisions.py', 'bench/lo_revisions.py', 'bench/redline_build.py', 'bench/revision_ownership.py']
 
 
@@ -304,6 +307,12 @@ def validate_registry(registry=None):
                              and (x[1] is None or isinstance(x[1], str) and re.fullmatch('[0-9a-f]{64}', x[1])) for x in a['items']),
                      'note-citations': lambda a: a['scope'] == 'redline',
                      'move-pairs': lambda a: a['scope'] == 'redline',
+                     'field-nesting': lambda a: a['scope'] == 'redline',
+                     'bookmark-names': lambda a: a['scope'] == 'redline',
+                     'list-starts': lambda a: a['scope'] in {'accepted', 'rejected'} and isinstance(a.get('items'), list)
+                         and all(isinstance(x, list) and len(x) == 5 and isinstance(x[0], str) and x[0]
+                             and type(x[1]) is int and type(x[2]) is int and all(v is None or isinstance(v, str) for v in x[3:])
+                             for x in a['items']),
                      'section-boundaries': lambda a: a['scope'] in {'accepted', 'rejected'}
                          and isinstance(a.get('afterParagraphs'), list)
                          and all(type(i) is int and i >= 0 for i in a['afterParagraphs'])
@@ -547,6 +556,73 @@ def unarchived_style_runs(package):
                   if style.get(w('type'), 'paragraph') == 'paragraph'
                   and style.find(w('pPr') + '/' + w('pPrChange')) is not None
                   and style.find(w('rPr') + '/' + w('rPrChange')) is None)
+
+
+def _one(parent, tag, attribute, value):
+    return next((e for e in parent.findall(revisions.w(tag)) if e.get(revisions.w(attribute)) == value), None)
+
+
+def _value(properties, name, default=None):
+    element = properties.find(revisions.w(name))
+    return default if element is None else element.get(revisions.w('val'), default)
+
+
+def numbering_part(package):
+    """The path and tree of the numbering part the main document relates to, or (None, None)."""
+    path = next((target for kind, target in package.main_rels.values() if kind == 'numbering' and target in package.members), None)
+    return path, None if path is None else package.xml(path)
+
+
+def list_level(numbering, properties):
+    """The w:num a paragraph's w:numPr names, its w:lvlOverride at the paragraph's level, and the level's definitions.
+
+    The definitions are the override's w:lvl, then the abstract definition's w:lvl of that level, either None when
+    absent; a reader takes the first present. The w:num is None when the numbering part has no such list."""
+    w = revisions.w
+    num = None if numbering is None else _one(numbering, 'num', 'numId', _value(properties, 'numId'))
+    if num is None:
+        return None, None, [None, None]
+    level = _value(properties, 'ilvl', '0')
+    reference = num.find(w('abstractNumId'))
+    abstract = None if reference is None else _one(numbering, 'abstractNum', 'abstractNumId', reference.get(w('val')))
+    override = next((o for o in num.findall(w('lvlOverride')) if o.get(w('ilvl')) == level), None)
+    return num, override, [None if override is None else override.find(w('lvl')),
+                           None if abstract is None else _one(abstract, 'lvl', 'ilvl', level)]
+
+
+def list_starts(package, root):
+    """[text, list, definition, format, start] for every body paragraph with text that is a list item, in order.
+
+    `list` and `definition` number the w:num and the w:abstractNum the paragraph's w:numPr reaches by first
+    appearance in this endpoint (1, 2, ...), so two documents compare whatever ids they give their lists;
+    `format` is the level's w:numFmt and `start` the number it starts at: the w:startOverride of the list's
+    w:lvlOverride at that level, else the w:start of the level's first definition, as a string, None when
+    unstated. A reviewer's restart of a list (a w:lvlOverride with a w:startOverride on its w:num) changes
+    neither round trip, which do not read the numbering part (Docxodus #1949). Labels are not computed: how a
+    list goes on across instances of one definition is left to the reader."""
+    w = revisions.w
+    _, numbering = numbering_part(package)
+    lists, definitions, items = {}, {}, []
+    for paragraph in root.find(w('body')).iter(w('p')):
+        properties = paragraph.find(w('pPr') + '/' + w('numPr'))
+        text = ''.join(e.text or '' for e in paragraph.iter() if e.tag in (w('t'), w('delText')))
+        # w:numId 0 removes the paragraph's numbering (ECMA-376 Part 1, the w:numId element): it is not a list item.
+        if properties is None or not text or _value(properties, 'numId') == '0':
+            continue
+        num, override, levels = list_level(numbering, properties)
+        if num is None:
+            items.append([text, 'unresolved: list ' + str(_value(properties, 'numId')), None, None, None])
+            continue
+        reference = num.find(w('abstractNumId'))
+        abstract = None if reference is None else reference.get(w('val'))
+        definition = next((e for e in levels if e is not None), None)
+        start = None if override is None else _value(override, 'startOverride')
+        if start is None and definition is not None:
+            start = _value(definition, 'start')
+        items.append([text, lists.setdefault(num.get(w('numId')), len(lists) + 1),
+                      definitions.setdefault(abstract, len(definitions) + 1),
+                      None if definition is None else _value(definition, 'numFmt'), start])
+    return items
 
 
 def picture_bullets(package, root):
@@ -1032,6 +1108,15 @@ def _assertion(assertion, package, resolved):
     elif kind == 'note-citations':
         findings = revisions.note_citation_findings(package)
         check.update(passed=not findings, findings=findings)
+    elif kind == 'field-nesting':
+        findings = revisions.field_nesting_findings(package)
+        check.update(passed=not findings, findings=findings)
+    elif kind == 'bookmark-names':
+        findings = revisions.bookmark_findings(package)
+        check.update(passed=not findings, findings=findings)
+    elif kind == 'list-starts':
+        observed = list_starts(package, parts[package.main])
+        check.update(passed=observed == assertion['items'], observed=observed)
     elif kind == 'move-pairs':
         observed = move_range_texts(package)
         check.update(passed=observed['moveFrom'] == observed['moveTo'], observed=observed)

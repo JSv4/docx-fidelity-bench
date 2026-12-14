@@ -793,6 +793,117 @@ def note_citation_findings(package):
     return findings
 
 
+def field_nesting_findings(package):
+    """Field characters of the raw redline that do not make whole fields, story by story.
+
+    Walking each story's w:fldChar elements in document order, inserted, deleted and untouched alike, as a
+    reader showing all markup lays them out: an end must close a field that has begun, a field holds at most
+    one separate, and every field that begins must end in its story. A comparison that replaces the paragraph
+    opening a field and gives its deleted and its inserted copy a begin each, sharing the one end, stores a
+    field that never ends (Docxodus #1952); Accept All and Reject All each drop one of the two begins, so
+    neither round trip sees it."""
+    findings = []
+    for name, root in package.story_parts().items():
+        stack = []
+        for index, mark in enumerate(root.iter(w('fldChar'))):
+            kind = mark.get(w('fldCharType'))
+            if kind == 'begin':
+                stack.append(False)
+            elif kind == 'separate':
+                if not stack or stack[-1]:
+                    findings.append({'part': name, 'index': index, 'problem': 'separate outside a field or a second one'})
+                else:
+                    stack[-1] = True
+            elif kind == 'end':
+                if stack:
+                    stack.pop()
+                else:
+                    findings.append({'part': name, 'index': index, 'problem': 'end closes no field'})
+        if stack:
+            findings.append({'part': name, 'problem': f'{len(stack)} fields never end'})
+    return findings
+
+
+def _without_fallback(root):
+    """Every element of `root` in document order except what lies in an mc:Fallback, which repeats its mc:Choice for
+    readers that cannot read it (a text box written in DrawingML and again in VML); a reader takes one of the two."""
+    for child in root:
+        if child.tag == FALLBACK:
+            continue
+        yield child
+        yield from _without_fallback(child)
+
+
+def _field_instructions(root):
+    """Each complex field's instruction as each endpoint reads it, in document order: the instruction text after
+    Accept All (w:instrText) and after Reject All (w:instrText outside a w:ins, and w:delInstrText), each read whole
+    across its runs; a tracked change of an instruction gives both. A text box's own paragraphs are read once."""
+    found = []
+    def close(field):
+        if field[2] is False:
+            found.extend(dict.fromkeys(x for x in field[:2] if x))
+            field[2] = True
+    def walk(element, inserted, fields):
+        for child in element:
+            if child.tag == FALLBACK:
+                continue
+            kind = child.get(w('fldCharType')) if child.tag == w('fldChar') else None
+            if kind == 'begin':
+                fields.append(['', '', False])
+            elif kind == 'separate' and fields:
+                close(fields[-1])
+            elif kind == 'end' and fields:
+                close(fields.pop())
+            elif child.tag in (w('instrText'), w('delInstrText')) and fields and not fields[-1][2]:
+                if child.tag == w('instrText'):
+                    fields[-1][0] += child.text or ''
+                if child.tag == w('delInstrText') or not inserted:
+                    fields[-1][1] += child.text or ''
+            walk(child, inserted or child.tag == w('ins'), fields)
+    walk(root, False, [])
+    return found
+
+
+BOOKMARK_REFERENCE = re.compile(r'^\s*(?:REF|PAGEREF|NOTEREF)\s+("?)([^\s"\\]+)\1', re.IGNORECASE)
+
+
+def bookmark_findings(package):
+    """Bookmarks of the raw redline that are not each named once and whole, and references naming none.
+
+    Across every story, inserted, deleted and untouched alike, outside mc:Fallback: each w:bookmarkStart name
+    occurs once (ECMA-376 Part 1, 17.13.6.2: of bookmarks sharing a name, the first in document order shall be
+    maintained and the later ones should be ignored), each start has one w:bookmarkEnd of its id in its story
+    and each end one start, and every internal hyperlink (a w:anchor with no r:id) and every complex field whose
+    instruction starts with REF, PAGEREF or NOTEREF names a bookmark the redline has. w:fldSimple,
+    HYPERLINK \\l and a bare-name REF are not read; names are compared as written. A bookmarked paragraph replaced
+    whole as a deleted and an inserted copy, each keeping the bookmark, names it twice (Docxodus #1951); a
+    rebuilt table of contents whose original bookmarks the comparison drops leaves its deleted entries naming
+    nothing (#1953). Accept All and Reject All each drop one copy, so neither round trip sees the first."""
+    findings, names = [], []
+    for part, root in package.story_parts().items():
+        elements = list(_without_fallback(root))
+        starts = [(e.get(w('id')), e.get(w('name')) or '') for e in elements if e.tag == w('bookmarkStart')]
+        ends = [e.get(w('id')) for e in elements if e.tag == w('bookmarkEnd')]
+        names.extend(name for _, name in starts)
+        for identifier in sorted({i for i, _ in starts} | set(ends), key=str):
+            opened = sum(1 for i, _ in starts if i == identifier)
+            if opened != 1 or ends.count(identifier) != 1:
+                findings.append({'part': part, 'id': identifier, 'problem': f'{opened} starts and {ends.count(identifier)} ends'})
+        for link in elements:
+            # A link with an r:id goes to its relationship's target, and its w:anchor is a location in that target.
+            if link.tag == w('hyperlink') and link.get(w('anchor')) is not None and link.get('{' + REL[:-1] + '}id') is None:
+                findings.append({'part': part, 'reference': link.get(w('anchor')), 'kind': 'hyperlink'})
+        for instruction in _field_instructions(root):
+            match = BOOKMARK_REFERENCE.match(instruction)
+            if match:
+                findings.append({'part': part, 'reference': match.group(2), 'kind': 'field'})
+    declared = set(names)
+    findings = [f for f in findings if 'reference' not in f or f['reference'] not in declared]
+    for name in sorted({n for n in names if names.count(n) > 1}):
+        findings.append({'name': name, 'problem': f'named by {names.count(name)} bookmarks'})
+    return findings
+
+
 def hyperlink_target_findings(package, targets):
     """Main-document hyperlinks whose relationship is not one external hyperlink, or whose targets differ.
 

@@ -2,7 +2,7 @@
 
 The redline track measures document comparison, not rendering. A candidate receives authored inputs and returns one package: a redline for a two-way comparison (`compare`) or an N-way consolidation (`consolidate`), or a resolved document for a revision operation (`reject`, `accept`). The benchmark then asks one question of that package: do its tracked changes reproduce the declared documents exactly, and is the package sound?
 
-The suite is `redline-v65`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
+The suite is `redline-v66`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
 
 ## Cases
 
@@ -53,7 +53,10 @@ A case scores **100** when every applicable check passes and **0** otherwise. Th
    - `mark-formatting` v1 (scope `accepted` or `rejected`): every body paragraph's mark (`w:pPr/w:rPr`), in document order, as the declared run `properties` it applies, read as `run-formatting` reads a run; the mark's revision markers are not properties, the number of paragraphs must match (an extra empty paragraph fails), text boxes are their own stories, and `mc:Fallback` is skipped. Neither round trip reads paragraph marks, so a redline that leaves a mark change untracked rejects to the revised mark unnoticed (Docxodus #1794). Metric contract 34 records this check.
    - `run-formatting` v1 (scope `accepted` or `rejected`): the resolved body's text as spans of consecutive characters carrying the same values of the declared run `properties`, whatever the run boundaries. Each span is the text and its sorted entries: a toggle's name when it is on, or `name=value` for any other property applied (a neutral value such as an underline of `none` is not applied); undeclared run properties are ignored. Text is `w:t` and restored `w:delText`, a symbol's character, and a tab, break or special hyphen as its character; text boxes are their own stories and an `mc:Fallback` is not read. Only supported properties may be declared: toggles, read as on or off, and properties read by their `w:val`. Neither round trip reads character formatting, so a redline that archives a run's original formatting on the wrong run rejects to the right text with the wrong words formatted (Docxodus #1784). Metric contract 33 records this check.
    - `section-change-values` v1 (scope `redline`, `accepted` or `rejected`): one entry per physical section of the raw redline or of the independently resolved endpoint, in body order (the property history in `w:sectPrChange` and text boxes excluded), maps each declared property to its literal value in the section and in the `w:sectPr` its `w:sectPrChange` archives: `name@attribute` reads the attribute as written, `name` reads a toggle as `on` or `off` (a missing `w:val` is on), and a value either side leaves out, or an archive the section lacks, is null. The number of sections must match. Docxodus #1775 reports, from a desktop word processor this bench has not captured, that it reads a value left out of one side of a section change as unchanged, not as its default: it rejects a portrait-to-landscape change whose archive leaves `w:orient` out to landscape, and does not see a final section's title page turned off by leaving `w:titlePg` out (an inline section break is read correctly). Neither round trip reads section properties. Metric contract 32 records this check.
-   - `move-pairs` v1 (scope `redline`): every move name in the main document has as many source ranges as destination ranges, and each source range holds the same moved text (`w:t` inside `w:moveFrom`) as the destination range (`w:t` inside `w:moveTo`) it pairs with in document order. Word 2024 rejects a move by carrying each destination range's moved text back to the source range it pairs with, and ignores what `w:moveFrom` holds, so a redline whose halves hold different text rejects to the destination's wording in Word while both round trips pass. A redline with no move passes. Metric contract 39 records this check.
+   - `move-pairs` v1 (scope `redline`): every move name in the main document has as many source ranges as destination ranges, and each source range holds the same moved text (`w:t` inside `w:moveFrom`) as the destination range (`w:t` inside `w:moveTo`) it pairs with in document order. Word 2024 rejects a move by carrying each destination range's moved text back to the source range it pairs with, and ignores what `w:moveFrom` holds, so a redline whose halves hold different text rejects to the destination's wording in Word while both round trips pass. A redline with no move passes. Metric contract 39 records this check;
+   - `field-nesting` v1 (scope `redline`): in each story of the raw redline, the field characters (`w:fldChar`), inserted, deleted and untouched alike, make whole fields in document order: an end closes a field that has begun, a field holds at most one separate, and every field that begins ends. A reader that shows all markup lays the document out from this form. A comparison that replaces the paragraph opening a field and gives its deleted and its inserted copy a begin each, sharing the one end, stores a field that never ends; Accept All and Reject All each drop one of the two begins, so neither round trip sees it (Docxodus #1952). Each version's whole copy of a field, stored after or around the other, passes, as the check asks only that the characters balance. Metric contract 41 records this check;
+   - `bookmark-names` v1 (scope `redline`): every `w:bookmarkStart` of the raw redline's stories, inserted, deleted and untouched alike and outside `mc:Fallback` (which repeats its `mc:Choice` for other readers), has a name no other bookmark of the document has, and each bookmark id one start and one end in its story; every internal hyperlink (a `w:anchor` on a `w:hyperlink` with no `r:id`; with one, the anchor is a location in the link's target) and every complex field whose instruction starts with REF, PAGEREF or NOTEREF, as either endpoint reads it (`w:instrText`, and outside insertions with `w:delInstrText`, so a tracked change of an instruction is read on both sides), names a bookmark the redline has. `w:fldSimple`, `HYPERLINK \l` and a REF field written as a bare bookmark name are not read, and names are compared as written, case and all. ECMA-376 Part 1, 17.13.6.2 (`bookmarkStart`): when bookmarks share a name, the first in document order shall be maintained and the later ones should be ignored. A paragraph replaced whole as a deleted and an inserted copy, each keeping its bookmark, names it twice, and each round trip drops one copy, so neither sees it (Docxodus #1951); a redline whose deleted entries name bookmarks it dropped breaks the last clause (#1953). Only the `redline-v66` stored-form cases declare it. The authored redline of `redline-reviewer-bookmark-move-and-remove` would not satisfy it: it holds `CedarRange` as a deleted and an inserted bookmark of one name. That inconsistency between the two cases is known and left for the owner to decide. Metric contract 41 records this check;
+   - `list-starts` v1 (scope `accepted` or `rejected`): every body paragraph with text that is a list item (a `w:numPr`) of the independently resolved endpoint, in order, has the declared `[text, list, definition, format, start]`: `list` and `definition` number the `w:num` and the `w:abstractNum` it reaches by first appearance in that endpoint (1, 2, …), so documents compare whatever ids they give their lists; `format` is the level's `w:numFmt`; `start` is the `w:startOverride` of the list's `w:lvlOverride` at that level, else the `w:start` of the override's `w:lvl` or the definition's level, as a string, `null` when unstated; a paragraph whose `w:numId` is 0 has its numbering removed and is not a list item. The numbering part is read from the package, as `picture-bullets` reads it. Neither round trip reads it, so a lost restart passes both (Docxodus #1949). Labels are not computed: how numbering goes on across instances of one definition differs between readers. Metric contract 41 records this check.
    - `section-boundaries` v1 (scope `accepted` or `rejected`): inline section breaks must occur after exactly the declared zero-based body paragraph indices in `afterParagraphs`. Paragraphs are enumerated in XML document order beneath the body, including nested containers; the trailing body section properties are excluded. This binds section and running-story changes to their carrier paragraphs even when the semantic view and section-story order match. Metric contract version 18 records this check.
    - `inline-trees` v1 (scope `accepted` or `rejected`): the complete ordered `m:oMath`, `w:drawing`, or `w:pict` subtrees in the resolved body match declared XML. It retains operators, properties, geometry and textbox content; image references resolve to the SHA-256 of their actual package bytes. Only engine addressing attributes and remappable `wp:docPr/@id` values are ignored. Surviving deleted text carriers normalize to ordinary text, empty run properties are discarded, and adjacent plain text runs with identical attributes and properties coalesce. Metric contract version 14 additionally includes VML pict carriers.
 
@@ -85,7 +88,7 @@ LibreOffice is an independent established engine, but it does not represent ever
 
 A LibreOffice comparison applies to a case only where the case declares it eligible. The authored redline is run through LibreOffice in the same session as the candidate. It must show LibreOffice seeing its revisions (`redlinesBefore` above zero when it has any), resolving all of them (`redlinesAfter` zero), and reproducing the expected text view. That calibration must match the declaration in both directions; any disagreement makes the case unmeasured rather than passed. A session that fails on a benchmark fixture is repeated once from a fresh profile before the case is left unmeasured. A candidate output LibreOffice cannot load, or whose revisions it leaves unresolved, fails the comparison.
 
-Bookmarks have no tracked-change form in Word or LibreOffice. A redline can still mark a bookmark as inserted or deleted with `w:ins`/`w:del` around its markers, which the schema allows; whether bookmark changes round-trip is judged by the benchmark's engine alone. A declared-ineligible comparison is reported as not applicable with its reason. In `redline-v1`, 19 of 70 LibreOffice comparisons are declared ineligible: the field-result and bookmark-only cases for the reasons above, and the cases whose wrapper the comparison replaces whole with comments inside, because LibreOffice keeps a comment whose markers lie in resolved revisions and leaves an empty paragraph where a replaced wrapper copy is removed.
+Bookmarks have no tracked-change form in Word or LibreOffice. A redline can still mark a bookmark as inserted or deleted with `w:ins`/`w:del` around its markers, which the schema allows; whether bookmark changes round-trip is judged by the benchmark's engine alone, and, where a case declares `bookmark-names`, by that check of the stored bookmarks too. A declared-ineligible comparison is reported as not applicable with its reason. In `redline-v1`, 19 of 70 LibreOffice comparisons are declared ineligible: the field-result and bookmark-only cases for the reasons above, and the cases whose wrapper the comparison replaces whole with comments inside, because LibreOffice keeps a comment whose markers lie in resolved revisions and leaves an empty paragraph where a replaced wrapper copy is removed.
 
 ## Suite score and comparisons
 
@@ -1452,3 +1455,77 @@ correct redline reads, after Reject All, as the original without that change. Sc
 an original holding Counsel's pending insertion `twelve ` gives `The berth fee is twelve crowns a night.`, and Reject
 All of a correct preserving redline `The berth fee is crowns a night.`: the comparison fails though the redline is right.
 Casing it needs a declared setting in the adapter and its own expected documents.
+
+## Stored fields and bookmarks, list restarts and rewritten definitions (Docxodus #1941, #1949, #1951, #1952, #1953, #1956)
+
+`redline-v66` adds eight reproducers and eight controls, and three checks of what the round trips cannot see (metric
+contract 41): `field-nesting` and `bookmark-names` read the redline as stored, every insertion and deletion still in it;
+`list-starts` reads the numbering part through each endpoint's list paragraphs. Measured on Docxodus `main` `99ed626e`
+and on `94150efa`, the head of the unmerged fix stack (re-measure if a head moves).
+
+| Case | Kind | The revision |
+| --- | --- | --- |
+| `redline-rewritten-definitions` | reproducer | edits one word and writes its numbering and styles parts with each element's attributes in reverse order and the namespace declared again on each definition (#1941) |
+| `redline-rewritten-definitions-control` | control | the same edit; both documents write their parts that way |
+| `redline-consolidate-list-restart` | reproducer | Consolidate: the first reviewer restarts the list at 5, the second rewords the closing paragraph (#1949) |
+| `redline-consolidate-list-restart-second-alike` | reproducer | the same over two lists on definitions alike but for their id; the second list is restarted |
+| `redline-consolidate-list-item-edit-control` | control | the first reviewer rewords a list item and restarts nothing |
+| `redline-consolidate-lists-alike-edit-control` | control | the same over the two lists alike |
+| `redline-contents-opener-first-entry` | reproducer | Word's table of contents, opened in its first entry; that entry is reworded whole (#1952) |
+| `redline-contents-opener-own-paragraph` | reproducer | contents opened in a paragraph of their own; the heading levels change from 1-3 to 1-2 |
+| `redline-contents-closer-last-entry` | reproducer | Word's contents ending in their last entry; that entry alone is reworded whole (#1956) |
+| `redline-contents-closer-in-place-control` | control | the same contents; the last entry is edited in place |
+| `redline-contents-opener-in-place-control` | control | contents opened in a paragraph of their own; the first entry is edited in place |
+| `redline-contents-both-ends-replaced-control` | control | Word's contents ending in their last entry; the levels change and the last entry is reworded, so the paragraphs opening and ending the field are both replaced |
+| `redline-bookmarked-heading-reworded` | reproducer | a heading whose bookmark covers its whole text is reworded whole; a later paragraph links to it (#1951) |
+| `redline-bookmarked-heading-edited-control` | control | one word of that heading is replaced |
+| `redline-contents-rebuilt-bookmark-names` | reproducer | Word rebuilds the contents: each unchanged heading carries a new `_Toc` bookmark its entry's PAGEREF names (#1953) |
+| `redline-contents-rebuilt-same-names-control` | control | the second heading is edited in place and the contents rebuilt with the same names |
+
+**#1941.** Attribute order and a repeated namespace declaration have no meaning, so a correct redline records the
+edit and nothing else; `revision-count` v2 bounds the stories, styles and numbering parts by the edit's two records.
+`99ed626e` stores 7. The shared pending change `PreserveInputRevisions` keeps (the issue's first item) is not cased,
+for the reason given under #1938 above: the adapter cannot turn the setting on.
+
+**#1949.** A restart is a `w:lvlOverride` with a `w:startOverride` on the list's `w:num`. The authored redline adds a
+`w:num` on the list's own definition with the restart and moves the list's paragraphs to it, each with a `w:pPrChange`
+by the reviewer. `list-starts` requires Accept All to number the restarted list from 5 on its own list and definition
+(the second list's, in the second reproducer), and Reject All from 1. `99ed626e` loses the restart in both reproducers
+and passes both controls. Not cased: a list numbered through its paragraph style, and a definition change such as
+numbers to bullets. Not checked: which reviewer the restart's `w:pPrChange` names, as the reviewer projections compare
+views that do not read numbering.
+
+**#1952.** Each reproducer's correct redline keeps one field with the entry's words or the instruction tracked in
+place. `99ed626e` stores a field that never ends in both opener reproducers. The both-ends control's authored redline
+replaces the opening and the last entry whole, so each version's copy of the field is whole and the stored field
+characters balance. LibreOffice is not compared on Reject All of `redline-contents-opener-own-paragraph`, which drops
+the contents' own opening paragraph when it rejects the authored instruction change, nor of the both-ends control,
+where it ends its index before the restored last entry. The #1952 and #1956 cases' entries link to bookmarks that no
+heading carries, as nothing here depends on the headings; when LibreOffice restores a field on Reject All it
+recomputes the PAGEREF and shows its error text.
+
+**#1956.** The closing side of #1952: in contents ending in their last entry, that entry alone reworded whole as a
+deleted and an inserted copy gives each copy an end for the one begin. The authored redline tracks the words in place.
+`99ed626e` stores the second end, which closes no field; the control edits the last entry in place.
+
+**#1951.** The authored redline keeps one bookmark around the deleted and the inserted words of one paragraph, so the
+name occurs once and each endpoint's bookmark covers exactly its heading; the round trips compare bookmark names and
+positions. `99ed626e` names `_RefClause` twice. A bookmark on part of a paragraph, or copies in different containers,
+are not cased.
+
+**#1953.** The authored redline deletes each original `_Toc` bookmark and inserts the new one in the heading, and
+tracks each PAGEREF instruction's name. `99ed626e` drops the originals: Reject All has no `_Toc100` or `_Toc101`, and
+the stored redline's deleted instructions name bookmarks it does not have. LibreOffice reads no revision in that
+authored redline (bookmarks and instruction text only), so it is not compared there. That exemption matters: both
+measured builds replace each contents entry whole, as a deleted and an inserted copy, where the authored redline
+tracks only the PAGEREF name, and LibreOffice's Reject All of either build's redline leaves an extra empty paragraph
+after the contents (visible in the case's sheet). Not cased: the entries carry no `w:hyperlink`, though a contents
+built with `\h` wraps each entry in one, so the rename of a link's `w:anchor`, which has no tracked form, is not
+exercised. Not checked: `untracked-text` declares the title, a section paragraph and the closing line, not the entry
+or heading text, so a redline that replaces the entries whole is not penalized for it.
+
+The OOXML rules these cases rest on are the issues' and ECMA-376's; where the notes above describe how Word writes a
+table of contents (opened in its first entry, ended in its last, `_Toc` bookmarks renamed when rebuilt) or a list (one
+definition per list), that is taken from the issues and the shapes Word documents are known to take; no Word output
+was captured for these cases.
+[Measured outcomes](results/stored-fields-bookmarks-and-list-restarts/README.md).
