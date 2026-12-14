@@ -185,7 +185,8 @@ try {
           } else throw new Error('Unknown gesture step: ' + kind);
         }
         await page.evaluate(() => document.activeElement?.blur());
-      } else if (Array.isArray(item.keys)) {
+      } else if (item.action === 'note-enter' || item.action === 'enter-before-deletion' || item.action === 'bold-collapsed-caret'
+          || item.action === 'tab-before-atom' || item.action === 'list-number-click' || item.action === 'list-citation-delete') {
         // v5: the declared steps, in order: a caret placed as a click would place it, a selection of the first
         // occurrence of some text, key presses, typing, and real mouse clicks; then the caret leaves the paragraph.
         for (const [kind, ...args] of item.keys) {
