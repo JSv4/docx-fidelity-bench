@@ -1,3 +1,34 @@
+`editor-ui-v5` adds twelve browser cases for five Docxodus editor defects, and `redline-v65` three comparison cases for
+one comparison defect; each reproducer has a control that differs only in the defect's trigger:
+- **Enter in a footnote** ([#1925](https://github.com/JSv4/Docxodus/issues/1925)): `note-enter` presses Enter after a
+  word of a note whose text starts with the space after its number, and requires the split after the whole word (control:
+  the same Enter in the body paragraph that cites it).
+- **Enter just before a tracked deletion** ([#1926](https://github.com/JSv4/Docxodus/issues/1926)):
+  `enter-before-deletion` types after Enter at the end of a paragraph's live text, before a deletion that ends it, and
+  requires the text before the deletion (control: End first, so the text goes after it).
+- **Ctrl+B with a collapsed caret** ([#1927](https://github.com/JSv4/Docxodus/issues/1927)): `bold-collapsed-caret` types
+  after Ctrl+B mid-paragraph and requires the text where the caret was (control: Ctrl+B over a selection).
+- **Tab before a field atom, and a click on a list number** ([#1928](https://github.com/JSv4/Docxodus/issues/1928)):
+  `tab-before-atom` requires the tab before the typed text (control: the field's word as plain text);
+  `list-number-click` requires text typed after a real click on a list item's number at the start of its text (control:
+  a click at the text's left edge). The click lands on the part of the number the ribbon's block handle leaves showing;
+  a click on the number's centre reaches the handle on every build measured. #1928's other items (Tab before a
+  deletion, Shift+Enter after typing into an empty paragraph, ArrowUp/ArrowDown) are not cased.
+- **A word deletion that takes a note citation in a list item** ([#1924](https://github.com/JSv4/Docxodus/issues/1924)):
+  `list-citation-delete` presses Ctrl+Backspace over a list item's word that holds citation 1, types after the next
+  paragraph's citation 2, and requires the page to show both numbers (control: a plain paragraph).
+- **Re-indented numbering and styles parts** ([#1939](https://github.com/JSv4/Docxodus/issues/1939)):
+  `redline-reindented-definitions` compares a revision that edits one word and lays both parts out with indentation;
+  the new `revision-count` v2 (metric contract 40) also counts the styles and numbering parts' revision records, and allows
+  only the edit's two (controls: compact parts; the same layout with a real defaults change, which must still be tracked).
+
+The editor gains a declared `keys` action, the saved-document facts `flow` and `shownParagraphs` (beside v4's note
+facts), and a page fact, `citations`. Docxodus `main` `be7ca737` fails all seven reproducers, each only on its own
+defect's checks, and passes every control; `main` `5eda2130`, with the fixes (JSv4/Docxodus#1943 to #1948) merged, passes
+all fifteen cases, as `718b19f9` (#1943) does the three comparison cases. The twenty-six earlier editor cases pass on both builds
+with unchanged observations. #1938 (`PreserveInputRevisions`) is not cased: see `docs/REDLINE.md`. See [the measured
+outcomes and labelled screenshots](docs/results/reindented-definitions-and-editor-keys/README.md).
+
 `redline-v64` adds two comparison cases, and `editor-ui-v4` twenty-six browser cases, for five Docxodus issues and one
 review. Each
 reproducer has a control that differs from it only in the defect's trigger:
@@ -668,7 +699,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
 reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
-line-break, list and paste inputs and `editor-ui-v4` twenty-six picture, field, link and citation inputs, above).
+line-break, list and paste inputs, `editor-ui-v4` twenty-six picture, field, link and citation inputs and
+`editor-ui-v5` twelve key and click inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.

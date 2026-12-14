@@ -71,6 +71,7 @@ def package_facts(path):
         walk(paragraph, out)
         return ''.join(out)
     markers = {'moveFromRangeStart', 'moveFromRangeEnd', 'customXmlInsRangeStart', 'customXmlInsRangeEnd'}
+    edits = edit_facts(document, targets)
     return {'text': ''.join(text), 'tabs': len(document.findall('.//' + W + 'tab')),
             'insertions': len(document.findall('.//' + W + 'ins')),
             'rangeMarkers': sum(node.tag.removeprefix(W) in markers for node in document.iter()),
@@ -78,7 +79,10 @@ def package_facts(path):
             'notes': notes[0], 'paragraphs': len(document.findall(W + 'body/' + W + 'p')),
             # v4: the footnotes' paragraphs, and their text, a line each.
             'noteParagraphs': len(note_paragraphs), 'noteText': '\n'.join(shown(paragraph) for paragraph in note_paragraphs),
-            **field_facts(document), **edit_facts(document, targets)}
+            # v5: the body's marked text run together across paragraph marks, so the order of typed text and a
+            # deletion reads the same whichever paragraph a split left the deletion in.
+            'flow': ''.join(edits['marked']),
+            **field_facts(document), **edits}
 
 
 def field_facts(document):
@@ -157,7 +161,7 @@ def edit_facts(document, targets):
     Revision marks on a paragraph mark or run properties are not text. `bold` holds each stretch of shown text whose runs
     set `w:b` in their own properties, and `links` each `w:hyperlink` outside deletions as [shown text, target]: the
     relationship's target, or `#` and the bookmark. Bold set by a style is not resolved, as hidden text is not."""
-    paragraphs, bold, links, stack = [], [], [], []
+    paragraphs, shown, bold, links, stack = [], [], [], [], []
 
     def hidden(run, name):
         flag = run.find(W + 'rPr/' + W + name)
@@ -202,6 +206,7 @@ def edit_facts(document, targets):
             else:
                 joined.append([mark, text])
         paragraphs.append(''.join(text if not mark else f'[{mark}{text}{mark}]' for mark, text in joined if text))
+        shown.append(''.join(text for mark, text, strong, link in out if mark != '-'))
         stretch = None
         for mark, text, strong, link in out:
             if mark == '-' or not text:
@@ -215,14 +220,16 @@ def edit_facts(document, targets):
                 stretch = None
         if stretch is not None:
             bold.append(stretch)
-    return {'marked': paragraphs, 'bold': bold, 'links': [[text or '', target] for text, target in links]}
+    # v5: `shownParagraphs`, each paragraph's text without its deletions, so a split shows wherever a deletion went.
+    return {'marked': paragraphs, 'shownParagraphs': shown, 'bold': bold,
+            'links': [[text or '', target] for text, target in links]}
 
 
 def checks(case, observation, facts, schema_findings):
     expected = case['expected']
     out = [{'name': key, 'passed': facts[key] == expected[key], 'actual': facts[key], 'expected': expected[key]}
            for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'fields', 'code', 'marked', 'bold', 'links',
-                       'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'sequence')
+                       'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'sequence', 'flow', 'shownParagraphs')
            if key in expected]
     out.append({'name': 'schema', 'passed': not schema_findings, 'findings': schema_findings})
     if case['action'] == 'review-count':
@@ -252,6 +259,10 @@ def checks(case, observation, facts, schema_findings):
                     'actual': observation.get('pageDeleted'), 'expected': expected['pageDeleted']})
         out.append({'name': 'focus-moved', 'passed': observation.get('focused') == case['click'],
                     'actual': observation.get('focused'), 'expected': case['click']})
+    if 'citations' in expected:
+        # v5: the number each note citation in the body shows on the page once focus has left, in order.
+        out.append({'name': 'page-citations', 'passed': observation.get('citations') == expected['citations'],
+                    'actual': observation.get('citations'), 'expected': expected['citations']})
     out.append({'name': 'browser-errors', 'passed': observation.get('pageErrors') == []})
     return out
 

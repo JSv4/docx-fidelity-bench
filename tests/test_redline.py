@@ -52,10 +52,10 @@ def identical_inputs(record):
 class RedlineRegistry(unittest.TestCase):
     def test_registry_is_valid_and_versioned(self):
         registry = redline.validate_registry()
-        self.assertEqual(registry['suite']['id'], 'redline-v64')
-        self.assertEqual(len(registry['cases']), 432)
+        self.assertEqual(registry['suite']['id'], 'redline-v65')
+        self.assertEqual(len(registry['cases']), 435)
         issues = {c['issue'] for c in registry['cases'] if c['issue']}
-        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1701, 1702, 1716, 1739, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1809, 1810, 1812, 1817, 1844, 1886, 1892, 1894)})
+        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1701, 1702, 1716, 1739, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1809, 1810, 1812, 1817, 1844, 1886, 1892, 1894, 1939)})
 
     def test_every_issue_has_a_reproducer_and_a_control(self):
         by_issue = {}
@@ -435,6 +435,116 @@ class AuthoredCalibration(unittest.TestCase):
         mutant = rewrite(record['authored'], spurious)
         self.assertEqual(views(mutant), views(authored))
         self.assertFalse(redline._assertion(assertion, mutant, {})['passed'])
+
+    def test_reindented_definitions_differ_only_in_layout_and_the_edit(self):
+        # The reproducer's revision lays its styles and numbering parts out with indentation; read without the whitespace
+        # between elements, they are the original's, as are the control's without any change. Only the body differs.
+        def parts(record, name):
+            with zipfile.ZipFile(common.ROOT / record['path']) as archive:
+                return archive.read(name).decode()
+        def compact(xml):
+            root = ET.fromstring(xml)
+            for element in root.iter():
+                if len(element):
+                    element.text = None
+                element.tail = None
+            return ET.tostring(root)
+        for case_id, laid_out in (('redline-reindented-definitions', True), ('redline-reindented-definitions-control', False)):
+            left, right = case(case_id)['inputs']
+            for name in ('word/styles.xml', 'word/numbering.xml'):
+                self.assertNotEqual(parts(left, name), parts(right, name)) if laid_out else self.assertEqual(parts(left, name), parts(right, name))
+                self.assertEqual(compact(parts(left, name)), compact(parts(right, name)))
+                self.assertEqual(laid_out, '\n  <' in parts(right, name))
+            self.assertNotEqual(parts(left, 'word/document.xml'), parts(right, 'word/document.xml'))
+        self.assertEqual(case('redline-reindented-definitions')['inputs'][0]['sha256'],
+                         case('redline-reindented-definitions-control')['inputs'][0]['sha256'])
+
+    def test_revision_count_v2_counts_definition_revisions_that_v1_leaves_out(self):
+        record = case('redline-reindented-definitions')
+        v2 = next(a for a in record['assertions'] if a['type'] == 'revision-count')
+        self.assertEqual((v2['version'], v2['max']), (2, 2))
+        v1 = dict(v2, version=1)
+        authored = load(record['authored'])
+        self.assertTrue(redline._assertion(v2, authored, {})['passed'])
+        def change(name, parent, tag):
+            # A property change in a style or list level archiving the same properties: no change at all.
+            parts = members(record['authored'])
+            root = ET.fromstring(parts[name])
+            properties = next(root.iter(W + parent))
+            archived = ET.Element(W + parent)
+            archived.extend(copy.deepcopy(child) for child in properties)
+            ET.SubElement(properties, W + tag, {W + 'id': '900', W + 'author': 'Bench'}).append(archived)
+            parts[name] = ET.tostring(root)
+            return revisions.Package(parts)
+        for mutant in (change('word/styles.xml', 'rPr', 'rPrChange'), change('word/numbering.xml', 'pPr', 'pPrChange')):
+            # Neither round trip, nor v1, reads a definition part.
+            self.assertEqual(views(mutant), views(authored))
+            self.assertTrue(redline._assertion(v1, mutant, {})['passed'])
+            check = redline._assertion(v2, mutant, {})
+            self.assertEqual((check['passed'], check['observed']), (False, 3))
+        # A part the document does not relate to as its styles or numbering is not read.
+        parts = members(record['authored'])
+        parts['word/settings.xml'] = parts['word/settings.xml'].replace(
+            b'</w:settings>', b'<w:rPrChange w:id="901" w:author="Bench"/></w:settings>')
+        self.assertEqual(redline._assertion(v2, revisions.Package(parts), {})['observed'], 2)
+
+    def test_list_paragraphs_moved_to_a_copied_definition_fail_the_bound(self):
+        # The shape a comparison that reads the indentation as a changed definition writes: each list paragraph moved to
+        # a second w:num of the same definition, tracked as a paragraph property change back to the first.
+        record = case('redline-reindented-definitions')
+        assertion = next(a for a in record['assertions'] if a['type'] == 'revision-count')
+        authored = load(record['authored'])
+        def renumbered(root):
+            for properties in list(root.iter(W + 'pPr')):
+                number = properties.find(W + 'numPr/' + W + 'numId')
+                if number is None:
+                    continue
+                archived = ET.Element(W + 'pPr')
+                archived.extend(copy.deepcopy(child) for child in properties)
+                number.set(W + 'val', str(int(number.get(W + 'val')) + 2))
+                ET.SubElement(properties, W + 'pPrChange', {W + 'id': '902', W + 'author': 'Bench'}).append(archived)
+        mutant = rewrite(record['authored'], renumbered)
+        self.assertEqual(views(mutant), views(authored))
+        self.assertEqual(redline._assertion(assertion, mutant, {})['observed'], 5)
+        self.assertFalse(redline._assertion(assertion, mutant, {})['passed'])
+
+    def test_defaults_control_requires_the_defaults_change_tracked(self):
+        # A redline that takes the revision's laid-out styles part whole, so its defaults change is in it untracked, accepts
+        # to the revision's spacing and rejects to it too; the authored redline rejects to the original's.
+        record = case('redline-reindented-definitions-defaults-control')
+        checks = [a for a in record['assertions'] if a['type'] == 'paragraph-spacing']
+        self.assertEqual([a['scope'] for a in checks], ['accepted', 'rejected'])
+        def outcome(package):
+            parts = package.story_parts()
+            resolved = {'accepted': revisions.resolve(parts, 'accept'), 'rejected': revisions.resolve(parts, 'reject')}
+            return [redline._assertion(a, package, resolved)['passed'] for a in checks]
+        authored = load(record['authored'])
+        self.assertEqual(outcome(authored), [True, True])
+        parts = members(record['authored'])
+        parts['word/styles.xml'] = members(record['inputs'][1])['word/styles.xml']
+        untracked = revisions.Package(parts)
+        self.assertEqual(views(untracked), views(authored))
+        self.assertEqual(outcome(untracked), [True, False])
+
+    def test_laid_out_indents_element_only_xml_and_refuses_text(self):
+        self.assertEqual(redline_fixtures.laid_out('<a x="1"><b/><c><d></d></c></a>'), '<a x="1">\n  <b/>\n  <c>\n    <d></d>\n  </c>\n</a>')
+        with self.assertRaisesRegex(ValueError, 'element-only'):
+            redline_fixtures.laid_out('<a><b>text</b></a>')
+
+    def test_revision_count_v2_reads_the_raw_package_only(self):
+        # v2 adds the raw package's definition parts, so it applies to the redline or the output, never to a resolved endpoint.
+        registry = copy.deepcopy(common.read_json(redline.MANIFEST))
+        target = next(c for c in registry['cases'] if c['id'] == 'redline-reindented-definitions')
+        next(a for a in target['assertions'] if a['type'] == 'revision-count')['scope'] = 'accepted'
+        with self.assertRaisesRegex(ValueError, 'Invalid assertion declaration'):
+            redline.validate_registry(registry)
+
+    def test_revision_count_v3_is_unknown(self):
+        registry = copy.deepcopy(common.read_json(redline.MANIFEST))
+        target = next(c for c in registry['cases'] if c['id'] == 'redline-reindented-definitions')
+        next(a for a in target['assertions'] if a['type'] == 'revision-count')['version'] = 3
+        with self.assertRaisesRegex(ValueError, 'Unknown assertion type, version or scope'):
+            redline.validate_registry(registry)
 
     def test_run_formatting_catches_formatting_restored_to_the_wrong_run(self):
         record = case('redline-format-only-symbol')

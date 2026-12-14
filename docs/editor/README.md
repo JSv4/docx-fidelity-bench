@@ -1,16 +1,18 @@
-# Editor browser diagnostic v4
+# Editor browser diagnostic v5
 
 This unweighted diagnostic exercises the shipped `mountRibbon` and `DocxEditor` surface.
 It is separate from the PDF and redline metrics. It does not claim Word layout parity or
 satisfy the standalone PDF export's browser-sandbox eligibility contract.
 
-Fifty-two original inputs form twenty-six reproducer/control pairs: empty move/custom-XML review counts,
+Sixty-four original inputs form thirty-two reproducer/control pairs: empty move/custom-XML review counts,
 unanchored revision lookup, ArrowRight across a tab, actual plain/rich clipboard copy
 with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, (v3, Docxodus
 #1911, #1912, #1914 and #1916) a line break before a deletion or an atom, a list item's tracked deletion on the page,
-and a rich paste into a paragraph that holds text, and (v4) thirteen gestures beside pictures, fields, links and note
-citations. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
-list numbering, clipboard markup, an 8 by 8 solid-colour PNG, identities, expected text and native carrier counts. No
+and a rich paste into a paragraph that holds text, (v4) thirteen gestures beside pictures, fields, links and note
+citations, and (v5, Docxodus #1924 to #1928) Enter in a footnote and before a tracked deletion, Ctrl+B with a collapsed
+caret, Tab before an atom, a click on a list item's number, and a word deletion that takes a note citation in a list
+item. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
+list numbering, footnotes, clipboard markup, an 8 by 8 solid-colour PNG, identities, expected text and native carrier counts. No
 product fixtures, test
 harness, private editor state, imported document, or generation helper is copied in.
 
@@ -101,6 +103,61 @@ The citation pairs check the saved document only: that it keeps the citation, an
 break beside it. What the page shows is not observed, so an editor that removed a citation's box from the page while
 the document kept the citation would still pass them.
 
+The v5 pairs (version 5) press keys and click where the caret has no plain text to stand in. Each case declares its
+`keys`, run in order: `caret` places the caret as a click would (the existing helper: `before`, `after` or `at` some
+text, in the first editable paragraph, body or note, that holds it), `select` selects the first occurrence of a text,
+`press` and `type` are real key presses and typing, and `click` is a real mouse click, on a list item's number
+(`number`) or at the left edge of a text's first letter (`start`). The caret then leaves the paragraph, and the page is
+given two frames to draw. The click first rests the pointer on its target, as a hand would, and lands on the point of
+the number nearest its centre that the page still shows once its hover chrome is drawn: the ribbon's block handle,
+shown on hover, covers the left of a hanging list number, and a click there opens the block's menu instead (each run
+records what the number's centre would have reached; it is not checked).
+
+| Pair | Issue | Keys | Control |
+| --- | --- | --- | --- |
+| `note-enter` | [#1925](https://github.com/JSv4/Docxodus/issues/1925) | Enter after `the boom` in the footnote ` Terns circle the boom at dusk.`, whose text starts with the space after the note's number, as a word processor writes a note | the same Enter after `the quay` in the body paragraph that cites the note, whose text starts with a word (the same input) |
+| `enter-before-deletion` | [#1926](https://github.com/JSv4/Docxodus/issues/1926) | caret at the end of `Flag raised`, just before a tracked deletion of ` at the pier` that ends the paragraph (shown inline); Enter, type `X` | End first, so the caret is after the deletion (the same input) |
+| `bold-collapsed-caret` | [#1927](https://github.com/JSv4/Docxodus/issues/1927) | caret after `Hull` in `Hull painted green`; Ctrl+B, type `X` | select `painted` first, which `X` replaces (the same input) |
+| `tab-before-atom` | [#1928](https://github.com/JSv4/Docxodus/issues/1928) | caret after `Halyard `, just before an IF atom (its code holds a merge field's result) that shows `ready`; Tab, type `X` | the paragraph holds `ready` as plain text |
+| `list-number-click` | [#1928](https://github.com/JSv4/Docxodus/issues/1928) | caret at the end of the first item `Lower the sail`; a real click on the part of the second item's number the block handle leaves showing, type `X` | the click lands at the left edge of the second item's first letter (the same input) |
+| `list-citation-delete` | [#1924](https://github.com/JSv4/Docxodus/issues/1924) | tracked changes hidden; caret after `pennant`, a list item's word that holds footnote citation 1 (`pen`, citation, `nant`); Ctrl+Backspace; caret at the end of the next paragraph, after its citation 2, type `X` | the first paragraph is not a list item |
+
+The expectations: the note splits after the whole word (` Terns circle the boom` and ` at dusk.`); the typed `X` goes
+before the deletion the new paragraph starts with, and after it once End has moved the caret past it; `X` goes where the
+caret was after Ctrl+B, and replaces the selection in the control, bold; the tab goes before `X`, which goes before the
+field; `X` goes at the start of the clicked item's text; and once focus has left after the word deletion, the page shows
+both citations, numbered `1` and `2`.
+
+Some expectations follow Docxodus's own rules, where a word processor may differ; none is a Word capture:
+
+- Ctrl+B with a collapsed caret bolds the whole paragraph, as Docxodus's `format()` documents. The issue reports that
+  Word bolds the word under the caret. So the reproducer declares no boldness, and does not check that Ctrl+B did
+  anything; only where `X` goes.
+- After End and Enter, Docxodus moves the deletion into the new paragraph. A word processor that inserts the paragraph
+  mark at the caret leaves it in the first. The control declares what both keep: `X` after the deletion (`flow`) and
+  each paragraph's text without it (`shownParagraphs`, `Flag raised` and `X`).
+- The citation pair's saved document, `Hoist the  at dawn` with both citations kept, is Chromium's word boundary across
+  the citation and Docxodus's rule that a word deletion keeps the citation; an editor that also deleted the note would
+  fail both cases. `citations` reads the numbers shown, not where each one links.
+
+`note-enter`'s control differs in where the caret is: a body paragraph, whose text starts with a word. The trigger is
+the leading space, in any paragraph; a fix that moved every note offset by one would pass both cases. Of #1928's
+reproduced items, only Tab before an atom and the click on a list number are cased: Tab before a tracked deletion,
+Shift+Enter after text typed into an empty paragraph, and ArrowUp/ArrowDown between paragraphs are not.
+
+The citation pair runs with tracked changes hidden (the host page's `revisions=hidden`), as the editor's default is: with
+them shown, a list item is drawn again from the session after every commit, which puts the citation back, so the
+defect does not show. Every other case keeps them shown.
+
+Version 5 adds two saved-document facts and one page fact, checked only where a case declares them, and uses v4's
+`notes`, `paragraphs`, `noteParagraphs` and `noteText`: `flow`, the body's `marked` strings run together, so the order
+of typed text and a deletion reads the same whichever paragraph a split left the deletion in; and `shownParagraphs`,
+one string per paragraph (`w:p`, in document order) of what `marked` reads outside deletions. The page fact,
+`citations`, is the number each note citation in the body shows once focus has left, in order (the converter's
+`a.footnote-ref` and `a.endnote-ref` marks, outside the notes). The fifty-two v1 to v4 inputs, gestures and checks are
+unchanged.
+[Measured outcomes and labelled screenshots](../results/reindented-definitions-and-editor-keys/README.md).
+
 The lookup case calls the public `revisionAt` on a detached copy of the actual rendered mark,
 then accepts that entry through the public API. The saved OOXML must have accepted the real
 insertion while preserving the unrelated empty markers. This deliberately tests the API's
@@ -117,7 +174,7 @@ Every run binds exact clean renderer source, the production build receipt and ru
 hashes, the additional ribbon build command/bundle hash, browser version/executable hash,
 input manifest, action scripts, saved DOCX and labeled screenshot hashes. All declarations
 and input hashes are checked before and after the run. Unsupported browser/runtime actions
-remain unmeasured; the summary is complete only when all fifty-two actions are observed and every
+remain unmeasured; the summary is complete only when all sixty-four actions are observed and every
 control passes. Individual failures remain visible. There is no weighted score.
 
 Provision .NET 10, the WASM workload, Node and Chromium as described in the main README.
