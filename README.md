@@ -1,3 +1,10 @@
+`core-v183` adds a display equation whose math text holds a plain-style run of two spaces, and a
+control with an operator in that run, for [Docxodus #1705](https://github.com/JSv4/Docxodus/issues/1705).
+Docxodus used to turn such an equation into a `[MATH]` placeholder, so its operands never reached the
+PDF; the reference layout draws the spaces at the font's space width. Both cases keep every token on
+one page and require the DejaVu Serif math face. All earlier DOCX files remain byte-identical.
+References are pending. See [the evidence and limits](docs/results/spaced-math/README.md).
+
 `redline-v61` adds a moved-and-edited paragraph for Docxodus #1716, compared and consolidated, each
 beside a control that moves the same paragraph unedited. A new `move-pairs` v1 assertion (metric
 contract 39) requires each move range to hold the same moved text in its source and destination:
