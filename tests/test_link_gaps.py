@@ -35,7 +35,7 @@ class LinkGapInputs(unittest.TestCase):
             return {name: package.read(name).decode() for name in package.namelist()}
 
     def test_the_suite_is_core_v180_with_twenty_one_new_cases(self):
-        self.assertEqual(self.registry['suite']['id'], 'core-v183')
+        self.assertEqual(self.registry['suite']['id'], 'core-v184')
         # The 21 link cases stay together and in order; later suites add their own cases after them.
         ids = self.registry['suite']['cases']
         start = ids.index('field-link-note-header')
