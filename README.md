@@ -1,3 +1,10 @@
+`redline-v61` adds a moved-and-edited paragraph for Docxodus #1716, compared and consolidated, each
+beside a control that moves the same paragraph unedited. A new `move-pairs` v1 assertion (metric
+contract 39) requires each move range to hold the same moved text in its source and destination:
+Word 2024 rejects a move by carrying the destination's text back, so a redline with the old text in
+`w:moveFrom` and the new text in `w:moveTo` rejects to the new wording while both round trips pass.
+See [the redline notes](docs/REDLINE.md#a-moved-and-edited-paragraph-docxodus-1716).
+
 `core-v182` adds an original Medlar table and a control for [Docxodus #1737](https://github.com/JSv4/Docxodus/issues/1737):
 40 bordered rows taller than a Letter page, each holding a tracked custom XML insertion range
 (`w:customXmlInsRangeStart`/`w:customXmlInsRangeEnd`) between its first and second cells, beside the
