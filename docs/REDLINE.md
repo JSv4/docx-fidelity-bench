@@ -2,7 +2,7 @@
 
 The redline track measures document comparison, not rendering. A candidate receives authored inputs and returns one package: a redline for a two-way comparison (`compare`) or an N-way consolidation (`consolidate`), or a resolved document for a revision operation (`reject`, `accept`). The benchmark then asks one question of that package: do its tracked changes reproduce the declared documents exactly, and is the package sound?
 
-The suite is `redline-v63`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
+The suite is `redline-v64`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
 
 ## Cases
 
@@ -1389,3 +1389,22 @@ the last reproducer the control moves to the head of the table. The fixes are
 a merge of `e0904977` and `4752f093`, made only for scoring; its tree, `197c6715`, is what `git merge-tree` gives for
 the two heads. It passes all twenty-six cases and writes exactly the authored redlines' revision records in each. The
 authored redlines pass every check. See [the evidence and labelled review sheets](results/break-paragraphs-controls-and-reviewer-markers/README.md).
+
+## Byte-identical inputs that carry pending changes (Docxodus #1894)
+
+`redline-v64` adds an identity reproducer and its control (fix JSv4/Docxodus#1908, unmerged when measured at its head
+`c50c6938`; re-measure if its head moves). Both inputs carry another author's pending changes: an insertion and a
+deletion in the body and an insertion in the header. A comparison resolves its inputs' own pending changes as accepted
+before it compares them, so the redline's Accept All and Reject All are each input as accepted.
+
+| Case | Kind | The inputs |
+| --- | --- | --- |
+| `redline-identity-pending` | reproducer | the same package twice, byte for byte |
+| `redline-identity-pending-control` | control | the right input changes one unrelated word, `east` to `west` |
+
+Byte-identical inputs took a shortcut that returned the input with its pending changes intact. Reject All then took
+out the other author's insertions and restored the deletion, in the body and in the header, and the redline reported
+those changes as the comparison's own. The reproducer requires no revision at all (`revision-count` v1, `max` 0) and,
+in both cases, the pending changes' text outside any revision (`untracked-text`, in the body and the header). The
+control's one-word edit already took the general path, which accepts the inputs first.
+[Measured outcomes](results/identity-pictures-and-links/README.md).
