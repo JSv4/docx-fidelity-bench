@@ -13,7 +13,8 @@
   const config = runtime.getConfig();
   const exports = (await runtime.getAssemblyExports(config.mainAssemblyName)).DocxodusWasm;
   window.editorDiagnostic = { exports, ribbon: window.DocxodusEditor.mountRibbon(document.getElementById('host'), {
-    exports, loader: false, rail: false, showRevisions: true, paginated: false,
+    exports, loader: false, rail: false, showRevisions: true,
+    paginated: new URLSearchParams(location.search).get('paginated') === '1',
     fabricateClasses: new URLSearchParams(location.search).get('classes') === '1'
   }) };
 </script>

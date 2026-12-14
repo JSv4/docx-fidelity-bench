@@ -4,6 +4,24 @@ from pathlib import Path
 from bench import editor, editor_fixtures
 from bench.common import read_json, write_json
 from bench.fixtures import package, para
+from zipfile import ZipFile
+
+
+def document(case):
+    with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+        return archive.read('word/document.xml').decode()
+
+
+def undispatched(adapter, registry):
+    """The registry's actions the adapter has no branch for. `review-count` reads only the badge every case reads; the
+    copy actions share a `startsWith('copy')` branch; a page-view case needs the `?paginated=1` load."""
+    def dispatched(action):
+        return (action == 'review-count' or f"item.action === '{action}'" in adapter
+                or (action.startswith('copy') and "item.action.startsWith('copy')" in adapter))
+    missing = sorted({c['action'] for c in registry['cases'] if not dispatched(c['action'])})
+    if any(c.get('view') == 'page' for c in registry['cases']) and "item.view === 'page' ? '/?paginated=1'" not in adapter:
+        missing.append('view: page')
+    return missing
 
 
 class EditorDiagnosticContractTests(unittest.TestCase):
@@ -12,12 +30,21 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(13, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(26, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
             with self.assertRaisesRegex(ValueError, 'declarations differ'):
                 editor_fixtures.validate(root)
+
+    def test_the_adapter_dispatches_every_declared_action(self):
+        # A merge or edit that drops a branch is otherwise found only after a browser run, and a dropped gesture leaves
+        # some reproducers' inputs, saved unedited, exactly what they expect.
+        adapter = (editor_fixtures.ROOT / 'adapters/editor-diagnostic.mjs').read_text()
+        registry = read_json(editor_fixtures.ROOT / 'fixtures/editor/manifest.json')
+        self.assertEqual([], undispatched(adapter, registry))
+        self.assertEqual(['gesture'], undispatched(adapter.replace("item.action === 'gesture'", 'false'), registry))
+        self.assertEqual(['view: page'], undispatched(adapter.replace("item.view === 'page'", 'false'), registry))
 
     def test_input_mutation_cannot_be_selected_away(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -206,6 +233,219 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         self.assertFalse(page('list-deletion-shown-control', markerAfter=None)['page-number-before'])
         # An unrecorded number is not the control's absent one.
         self.assertFalse(page('list-deletion-shown-control', missing=('markerAfter',), markerBefore=None)['page-number-after'])
+
+
+    def test_sequence_places_pictures_and_fields_that_add_no_text(self):
+        # Text saved after a picture or an empty page field reads the same as text saved before it; only the sequence
+        # tells them apart. A picture in a field's code, in a run with direct w:vanish or in a deletion is not shown; a VML
+        # picture is; and a field nested in another, complex or simple, is bracketed with its outer one.
+        e = editor_fixtures
+        shapes = {
+            'after-picture': (e.run('Lamp ') + e.PICTURE + e.run('X post'), 'Lamp \ufffcX post'),
+            'before-picture': (e.run('Lamp X') + e.PICTURE + e.run(' post'), 'Lamp X\ufffc post'),
+            'after-field': (e.run('Page ') + e.PAGE_EMPTY + e.run('X'), 'Page \u27e6\u27e7X'),
+            'nested': (e.run('Signal ') + e.BERTH_IF, 'Signal \u27e6moored\u27e7'),
+            'simple': (e.run('Page ') + '<w:fldSimple w:instr=" PAGE "><w:r><w:t>4</w:t></w:r></w:fldSimple>', 'Page \u27e64\u27e7'),
+            'in-simple': (e.run('Page ') + '<w:fldSimple w:instr=" QUOTE ">' + e._field(e._code(' PAGE '), e.run('4'))
+                          + '</w:fldSimple>', 'Page \u27e64\u27e7'),
+            'in-code': (e.run('Lamp ') + e._field(e._code(' INCLUDEPICTURE "lamp.png" ') + e.PICTURE, '') + e.run(' post'),
+                        'Lamp \u27e6\u27e7 post'),
+            'hidden': (e.run('Lamp ') + e.PICTURE.replace('<w:r>', '<w:r><w:rPr><w:vanish/></w:rPr>', 1) + e.run(' post'),
+                       'Lamp  post'),
+            'deleted': (e.run('Lamp ') + f'<w:del w:id="1" {e.STAMP}>' + e.PICTURE + '</w:del>' + e.run(' post'), 'Lamp  post'),
+            'vml': (e.run('Lamp ') + '<w:r><w:pict/></w:r>' + e.run(' post'), 'Lamp \ufffc post'),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            facts = {}
+            for name, (runs, _) in shapes.items():
+                path = Path(folder) / (name + '.docx')
+                package(path, para(runs=runs), styles_xml=e.STYLES, **(e.PICTURE_PARTS if e.PICTURE in runs else {}))
+                facts[name] = editor.package_facts(path)
+        for name, (_, sequence) in shapes.items():
+            self.assertEqual(facts[name]['sequence'], sequence, name)
+        self.assertEqual(facts['after-picture']['text'], facts['before-picture']['text'])
+        case = next(c for c in editor_fixtures.validate()['cases'] if c['id'] == 'picture-typing')
+        def sequence_passed(name):
+            return next(c for c in editor.checks(case, {'pageErrors': []}, facts[name], []) if c['name'] == 'sequence')['passed']
+        self.assertTrue(sequence_passed('after-picture'))
+        self.assertFalse(sequence_passed('before-picture'))
+
+    def test_a_copy_from_the_host_page_must_write_html_without_hidden_text(self):
+        case = next(c for c in editor_fixtures.validate()['cases'] if c['id'] == 'host-copy')
+        facts = dict(case['expected'], sequence='', code='', fields=2)
+        def passed(html):
+            observed = {'clipboardPlain': 'anything', 'clipboardHtml': html, 'pageErrors': []}
+            checks = {c['name']: c['passed'] for c in editor.checks(case, observed, facts, [])}
+            self.assertNotIn('clipboard-plain', checks)
+            return checks['clipboard-html-hidden-text']
+        self.assertTrue(passed('<h1>Editor</h1><p><span>Vessel moored at dusk</span></p>'))
+        self.assertFalse(passed('<p data-committed-text="Vessel Kestrelmoored at dusk">Vessel moored at dusk</p>'))
+        self.assertFalse(passed(None))
+
+    def test_v4_gestures_are_declared_steps_for_every_new_pair(self):
+        cases = [c for c in editor_fixtures.validate()['cases'] if c['action'] == 'gesture']
+        self.assertEqual(26, len(cases))
+        kinds = {'caret', 'press', 'type', 'copy-from-label'}
+        for case in cases:
+            self.assertTrue(case['steps'] and all(step[0] in kinds for step in case['steps']), case['id'])
+            self.assertIn(case['view'], {'flow', 'page'})
+            self.assertRegex(case['issue'], r'^JSv4/Docxodus#(1898|1899|1906|1907|1923)$')
+        pairs = {c['pair'] for c in cases}
+        self.assertEqual(13, len(pairs))
+        for pair in pairs:
+            self.assertEqual(sorted(c['control'] for c in cases if c['pair'] == pair), [False, True])
+
+    def test_citation_pair_inputs_hold_the_cited_footnote(self):
+        from zipfile import ZipFile
+        from xml.etree import ElementTree as ET
+        cases = [c for c in editor_fixtures.validate()['cases'] if c.get('pair') == 'backspace-beside-citation']
+        self.assertEqual(2, len(cases))
+        for case in cases:
+            with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+                document = ET.fromstring(archive.read('word/document.xml'))
+                notes = archive.read('word/footnotes.xml').decode()
+            self.assertIn('<w:footnote w:id="1">', notes)
+            facts = editor.package_facts(editor_fixtures.ROOT / case['input'])
+            # The document holds the citation the cases expect it to keep, as the cited link's whole display text: the
+            # link's result is the citation's run and nothing else.
+            self.assertEqual(case['expected']['notes'], facts['notes'], case['id'])
+            reference = document.find('.//' + editor.W + 'footnoteReference')
+            runs = [r for r in document.iter(editor.W + 'r') if r.find(editor.W + 'footnoteReference') is not None]
+            self.assertEqual(1, len(runs), case['id'])
+            self.assertEqual('1', reference.get(editor.W + 'id'))
+            # The reproducer's document must come back as it was; the control's loses the space between the links.
+            between = editor_fixtures.BERTH_URL + (' ' if case['control'] else '') + editor_fixtures.CHART_URL
+            self.assertEqual(case['expected']['text'].replace(editor_fixtures.BERTH_URL + editor_fixtures.CHART_URL, between),
+                             facts['text'], case['id'])
+            self.assertEqual(case['expected']['fields'], facts['fields'], case['id'])
+            if not case['control']:
+                self.assertEqual(case['expected']['shown'], facts['shown'], case['id'])
+
+    def test_delete_before_citation_pairs_differ_only_by_the_citation(self):
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases']
+                 if c.get('pair') in {'delete-before-citation-tab', 'delete-before-citation-join'}}
+        self.assertEqual(4, len(cases))
+        for pair, kept in (('delete-before-citation-tab', 'tabs'), ('delete-before-citation-join', 'paragraphs')):
+            reproducer = editor.package_facts(editor_fixtures.ROOT / cases[pair]['input'])
+            control = editor.package_facts(editor_fixtures.ROOT / cases[pair + '-control']['input'])
+            # The same text, the tab or paragraph break the key must not take beyond the citation, and one note apart.
+            self.assertEqual((reproducer['text'], reproducer[kept], reproducer['notes']),
+                             (control['text'], control[kept], control['notes'] + 1), pair)
+            self.assertEqual(cases[pair]['steps'], cases[pair + '-control']['steps'])
+            # The reproducer's document is the control's with the citation put just after `Berth 4`.
+            self.assertEqual(document(cases[pair + '-control']).replace('Berth 4</w:t></w:r>', 'Berth 4</w:t></w:r>' + editor_fixtures.CITATION),
+                             document(cases[pair]), pair)
+            # The reproducer's expectation is its input as it was; the control's has the tab or break taken.
+            self.assertEqual(reproducer[kept], cases[pair]['expected'][kept])
+            self.assertEqual(reproducer[kept] - 1, cases[pair + '-control']['expected'].get(kept, 0))
+
+    def test_deletion_step_pair_differs_only_by_the_citation(self):
+        from zipfile import ZipFile
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases']
+                 if c.get('pair') == 'backspace-over-deletion-to-citation'}
+        self.assertEqual(2, len(cases))
+        reproducer, control = (editor.package_facts(editor_fixtures.ROOT / cases[cid]['input'])
+                               for cid in ('backspace-over-deletion-to-citation', 'backspace-over-deletion-to-citation-control'))
+        # The same text around the same deleted word, one citation apart; the key is pressed after the deletion.
+        self.assertEqual((reproducer['text'], reproducer['notes']), (control['text'], control['notes'] + 1))
+        # The reproducer's document is the control's with the citation put just after `Berth 4`, before the deletion.
+        self.assertEqual(document(cases['backspace-over-deletion-to-citation-control'])
+                         .replace('Berth 4</w:t></w:r>', 'Berth 4</w:t></w:r>' + editor_fixtures.CITATION),
+                         document(cases['backspace-over-deletion-to-citation']))
+        for case in cases.values():
+            with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+                document_xml = archive.read('word/document.xml').decode()
+            self.assertIn('<w:delText xml:space="preserve"> east</w:delText>', document_xml)
+            self.assertLess(document_xml.index('Berth 4'), document_xml.index('<w:del '))
+            if not case['control']:
+                self.assertLess(document_xml.index('w:footnoteReference'), document_xml.index('<w:del '))
+            self.assertEqual([['caret', 'after', ' high water 06:40'], ['press', 'Backspace']], case['steps'])
+        # The reproducer's expectation is its input as it was; the control's loses the 4 before the deletion.
+        self.assertEqual(reproducer['text'], cases['backspace-over-deletion-to-citation']['expected']['text'])
+        self.assertEqual(control['text'].replace('Berth 4', 'Berth '),
+                         cases['backspace-over-deletion-to-citation-control']['expected']['text'])
+
+    def test_split_note_pair_differs_only_by_the_length_of_the_note(self):
+        from zipfile import ZipFile
+        from xml.etree import ElementTree as ET
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if c.get('pair') == 'delete-end-of-split-note-part'}
+        self.assertEqual(2, len(cases))
+        words = {}
+        for cid, case in cases.items():
+            facts = editor.package_facts(editor_fixtures.ROOT / case['input'])
+            with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+                notes = ET.fromstring(archive.read('word/footnotes.xml'))
+            note = next(n for n in notes.findall(editor.W + 'footnote') if n.get(editor.W + 'type') is None)
+            first = ''.join(t.text or '' for t in note.find(editor.W + 'p').iter(editor.W + 't'))
+            words[cid] = len(first.split())
+            # One note of two paragraphs, cited at the end of the body's last paragraph, in the page view.
+            self.assertEqual((1, 35, 2), (facts['notes'], facts['paragraphs'], facts['noteParagraphs']), cid)
+            self.assertEqual('page', case['view'])
+            # The diagnostic checks the declared layout before the key: the long note split, the short one whole.
+            layout = 'whole' if case['control'] else 'split'
+            self.assertEqual([['caret', 'note-end', layout], ['press', 'Delete']], case['steps'])
+            # The reproducer's expectation keeps both paragraphs and their text; the control's joins them.
+            self.assertEqual(facts['noteParagraphs'] - int(case['control']), case['expected']['noteParagraphs'], cid)
+            if not case['control']:
+                self.assertEqual(facts['noteText'], case['expected']['noteText'])
+        # Taller than a page (about 75 lines), so the page view splits it wherever the citing line lands.
+        self.assertEqual(1200, words['delete-end-of-split-note-part'])
+        self.assertEqual(3, words['delete-end-of-split-note-part-control'])
+        # The two packages differ only by the first paragraph's text: the body, and the note's second paragraph, are the same.
+        parts = {}
+        for cid, case in cases.items():
+            with ZipFile(editor_fixtures.ROOT / case['input']) as archive:
+                parts[cid] = {name: archive.read(name) for name in archive.namelist()}
+        reproducer, control = parts['delete-end-of-split-note-part'], parts['delete-end-of-split-note-part-control']
+        self.assertEqual(reproducer.keys(), control.keys())
+        for name in reproducer:
+            expected = control[name]
+            if name == 'word/footnotes.xml':
+                expected = expected.replace(b' Mooring lines checked.', editor_fixtures.LONG_NOTE_TEXT.encode())
+            self.assertEqual(expected, reproducer[name], name)
+
+    def test_note_facts_count_live_citations_body_paragraphs_and_shown_note_text(self):
+        # A citation inside a deletion is not counted, a paragraph in a table cell is not one of the body's, and the
+        # note's text leaves out its number and its deleted words, a line per paragraph.
+        deleted = f'<w:del w:id="9" {editor_fixtures.STAMP}>' + editor_fixtures.CITATION.replace('w:id="1"', 'w:id="2"') + '</w:del>'
+        table = ('<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:tc><w:p>'
+                 + editor_fixtures.run('Cell') + '</w:p></w:tc></w:tr></w:tbl>')
+        note = (para(runs='<w:r><w:footnoteRef/></w:r>' + editor_fixtures.run(' One.'))
+                + para(runs=editor_fixtures.run('Two') + f'<w:del w:id="8" {editor_fixtures.STAMP}><w:r><w:delText> gone</w:delText></w:r></w:del>'))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'notes.docx'
+            package(path, para(runs=editor_fixtures.run('Berth') + editor_fixtures.CITATION + deleted) + table
+                    + para(runs=editor_fixtures.run('Tide')), notes=('footnote', ''), notes_xml=note)
+            facts = editor.package_facts(path)
+            self.assertEqual((1, 2, 2, ' One.\nTwo'),
+                             (facts['notes'], facts['paragraphs'], facts['noteParagraphs'], facts['noteText']))
+            # A note that names its type `normal` is one a reader sees, as one that names none is.
+            typed = Path(folder) / 'typed.docx'
+            with ZipFile(path) as source, ZipFile(typed, 'w') as target:
+                for name in source.namelist():
+                    data = source.read(name)
+                    if name == 'word/footnotes.xml':
+                        data = data.replace(b'<w:footnote w:id="1">', b'<w:footnote w:type="normal" w:id="1">')
+                    target.writestr(name, data)
+            self.assertEqual((2, ' One.\nTwo'), (editor.package_facts(typed)['noteParagraphs'], editor.package_facts(typed)['noteText']))
+
+    def test_note_facts_are_checked_when_a_case_expects_them(self):
+        expected = {'notes': 1, 'paragraphs': 2, 'noteParagraphs': 2, 'noteText': ' One.\nTwo'}
+        case = {'action': 'gesture', 'expected': expected}
+        def failed(facts):
+            return [c['name'] for c in editor.checks(case, {'pageErrors': []}, facts, []) if not c['passed']]
+        self.assertEqual([], failed(dict(expected)))
+        for key, wrong in (('notes', 0), ('paragraphs', 1), ('noteParagraphs', 1), ('noteText', ' One. Two')):
+            self.assertEqual([key], failed({**expected, key: wrong}), key)
+
+    def test_note_paragraphs_leave_the_separators_out(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'note.docx'
+            editor_fixtures.package(path, editor_fixtures.para(runs=editor_fixtures.CITATION), notes=('footnote', 'One.'))
+            self.assertEqual(1, editor.package_facts(path)['noteParagraphs'])
+            plain = Path(folder) / 'plain.docx'
+            editor_fixtures.package(plain, editor_fixtures.para(runs=editor_fixtures.run('No note')))
+            self.assertEqual(0, editor.package_facts(plain)['noteParagraphs'])
 
 
 if __name__ == '__main__':
