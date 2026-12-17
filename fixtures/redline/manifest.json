@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "suite": {
-    "id": "redline-v65",
-    "version": 65,
+    "id": "redline-v66",
+    "version": 66,
     "cases": [
       "redline-field-result-beside-edit",
       "redline-field-result-end-control",
@@ -438,7 +438,23 @@
       "redline-identity-pending-control",
       "redline-reindented-definitions",
       "redline-reindented-definitions-control",
-      "redline-reindented-definitions-defaults-control"
+      "redline-reindented-definitions-defaults-control",
+      "redline-rewritten-definitions",
+      "redline-rewritten-definitions-control",
+      "redline-consolidate-list-restart",
+      "redline-consolidate-list-restart-second-alike",
+      "redline-consolidate-list-item-edit-control",
+      "redline-consolidate-lists-alike-edit-control",
+      "redline-contents-opener-first-entry",
+      "redline-contents-opener-own-paragraph",
+      "redline-contents-closer-last-entry",
+      "redline-contents-closer-in-place-control",
+      "redline-contents-opener-in-place-control",
+      "redline-contents-both-ends-replaced-control",
+      "redline-bookmarked-heading-reworded",
+      "redline-bookmarked-heading-edited-control",
+      "redline-contents-rebuilt-bookmark-names",
+      "redline-contents-rebuilt-same-names-control"
     ]
   },
   "cases": [
@@ -502,7 +518,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -565,7 +581,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -628,7 +644,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -690,7 +706,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -752,7 +768,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -814,7 +830,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -875,7 +891,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -936,7 +952,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -997,7 +1013,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1060,7 +1076,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1123,7 +1139,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1186,7 +1202,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1248,7 +1264,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1309,7 +1325,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1371,7 +1387,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1432,7 +1448,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1499,7 +1515,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1566,7 +1582,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1633,7 +1649,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1695,7 +1711,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1757,7 +1773,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1819,7 +1835,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1881,7 +1897,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1939,7 +1955,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -1997,7 +2013,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2055,7 +2071,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2113,7 +2129,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2180,7 +2196,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2247,7 +2263,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2294,7 +2310,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2341,7 +2357,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2388,7 +2404,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2435,7 +2451,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2504,7 +2520,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2573,7 +2589,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2636,7 +2652,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2699,7 +2715,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2761,7 +2777,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2830,7 +2846,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2899,7 +2915,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -2968,7 +2984,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3036,7 +3052,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3104,7 +3120,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3166,7 +3182,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3228,7 +3244,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3279,7 +3295,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3330,7 +3346,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3380,7 +3396,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3438,7 +3454,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3495,7 +3511,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3546,7 +3562,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3597,7 +3613,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3648,7 +3664,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3699,7 +3715,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3767,7 +3783,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3835,7 +3851,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3903,7 +3919,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -3971,7 +3987,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4022,7 +4038,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4073,7 +4089,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4124,7 +4140,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4182,7 +4198,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4240,7 +4256,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4298,7 +4314,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4349,7 +4365,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4400,7 +4416,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4458,7 +4474,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4515,7 +4531,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4572,7 +4588,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4629,7 +4645,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4686,7 +4702,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4743,7 +4759,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4800,7 +4816,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4857,7 +4873,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4915,7 +4931,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -4973,7 +4989,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -5030,7 +5046,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Reviewer1": {
@@ -5097,7 +5113,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Reviewer1": {
@@ -5164,7 +5180,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Reviewer1": {
@@ -5231,7 +5247,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Reviewer1": {
@@ -5320,7 +5336,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -5399,7 +5415,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -5478,7 +5494,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -5546,7 +5562,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "semanticPreflight": {
         "version": 1,
@@ -5619,7 +5635,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "semanticPreflight": {
         "version": 1,
@@ -5725,7 +5741,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "tableWidths": {
         "version": 1,
@@ -5837,7 +5853,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "tableWidths": {
         "version": 1,
@@ -5950,7 +5966,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "tableWidths": {
         "version": 1,
@@ -6062,7 +6078,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "tableWidths": {
         "version": 1,
@@ -6185,7 +6201,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6307,7 +6323,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6403,7 +6419,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6499,7 +6515,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6621,7 +6637,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6743,7 +6759,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6839,7 +6855,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -6935,7 +6951,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7045,7 +7061,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7155,7 +7171,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7251,7 +7267,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7347,7 +7363,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7470,7 +7486,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7593,7 +7609,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7702,7 +7718,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7811,7 +7827,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -7927,7 +7943,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -8043,7 +8059,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -8159,7 +8175,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -8275,7 +8291,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 1,
@@ -8365,7 +8381,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8432,7 +8448,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8524,7 +8540,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8591,7 +8607,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8683,7 +8699,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8750,7 +8766,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "blockInsert": {
         "version": 1,
@@ -8823,7 +8839,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -8891,7 +8907,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -8959,7 +8975,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9027,7 +9043,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9095,7 +9111,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9163,7 +9179,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9231,7 +9247,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9299,7 +9315,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9367,7 +9383,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9435,7 +9451,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9503,7 +9519,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9571,7 +9587,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9639,7 +9655,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9707,7 +9723,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9775,7 +9791,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9843,7 +9859,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -9962,7 +9978,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10104,7 +10120,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10246,7 +10262,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10388,7 +10404,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10543,7 +10559,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10711,7 +10727,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -10879,7 +10895,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -11047,7 +11063,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "columnEdit": {
         "version": 2,
@@ -11149,7 +11165,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11248,7 +11264,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11349,7 +11365,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11450,7 +11466,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11551,7 +11567,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11626,7 +11642,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11711,7 +11727,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionOwnership": {
         "version": 1,
@@ -11778,7 +11794,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -11825,7 +11841,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -11872,7 +11888,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -11919,7 +11935,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -11966,7 +11982,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12013,7 +12029,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12083,7 +12099,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12152,7 +12168,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12222,7 +12238,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12291,7 +12307,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12361,7 +12377,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12431,7 +12447,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12501,7 +12517,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12571,7 +12587,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -12634,7 +12650,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -12700,7 +12716,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -12771,7 +12787,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -12837,7 +12853,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -12908,7 +12924,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -12974,7 +12990,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13049,7 +13065,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13115,7 +13131,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13189,7 +13205,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13255,7 +13271,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13330,7 +13346,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13396,7 +13412,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13467,7 +13483,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13533,7 +13549,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13604,7 +13620,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13670,7 +13686,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13745,7 +13761,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13811,7 +13827,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13864,7 +13880,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13917,7 +13933,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -13993,7 +14009,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14062,7 +14078,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14135,7 +14151,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14204,7 +14220,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14277,7 +14293,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14346,7 +14362,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14419,7 +14435,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14488,7 +14504,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14561,7 +14577,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14630,7 +14646,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14703,7 +14719,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14772,7 +14788,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14845,7 +14861,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14914,7 +14930,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "paragraphRewrite": {
         "version": 1,
@@ -14987,7 +15003,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15055,7 +15071,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15130,7 +15146,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15205,7 +15221,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15288,7 +15304,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15378,7 +15394,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15461,7 +15477,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15551,7 +15567,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15632,7 +15648,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15713,7 +15729,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15774,7 +15790,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15834,7 +15850,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -15919,7 +15935,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16003,7 +16019,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16084,7 +16100,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16165,7 +16181,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16233,7 +16249,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Alice": {
@@ -16311,7 +16327,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Alice": {
@@ -16389,7 +16405,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Alice": {
@@ -16467,7 +16483,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "Alice": {
@@ -16559,7 +16575,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16641,7 +16657,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16713,7 +16729,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16785,7 +16801,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16857,7 +16873,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -16929,7 +16945,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17001,7 +17017,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17073,7 +17089,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17141,7 +17157,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17208,7 +17224,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17284,7 +17300,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17360,7 +17376,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17471,7 +17487,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17582,7 +17598,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17693,7 +17709,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17761,7 +17777,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17817,7 +17833,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17885,7 +17901,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -17941,7 +17957,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18009,7 +18025,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18065,7 +18081,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18133,7 +18149,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18189,7 +18205,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18253,7 +18269,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18309,7 +18325,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18365,7 +18381,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18436,7 +18452,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "reviewerExpected": {
         "First": {
@@ -18518,7 +18534,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18590,7 +18606,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18661,7 +18677,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18745,7 +18761,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18829,7 +18845,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -18923,7 +18939,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19037,7 +19053,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19151,7 +19167,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19265,7 +19281,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19379,7 +19395,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19493,7 +19509,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -19579,7 +19595,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -19669,7 +19685,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -19763,7 +19779,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 2,
@@ -19851,7 +19867,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 2,
@@ -19939,7 +19955,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -20022,7 +20038,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -20138,7 +20154,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -20254,7 +20270,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -20364,7 +20380,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -20495,7 +20511,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -20626,7 +20642,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -20757,7 +20773,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -20881,7 +20897,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21012,7 +21028,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21136,7 +21152,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21267,7 +21283,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21398,7 +21414,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21529,7 +21545,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21660,7 +21676,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21791,7 +21807,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -21915,7 +21931,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22046,7 +22062,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22170,7 +22186,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22301,7 +22317,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22425,7 +22441,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22556,7 +22572,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22659,7 +22675,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22776,7 +22792,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -22879,7 +22895,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23010,7 +23026,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23113,7 +23129,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23230,7 +23246,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23291,7 +23307,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23394,7 +23410,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -23518,7 +23534,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -23628,7 +23644,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -23738,7 +23754,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -23848,7 +23864,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -23958,7 +23974,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -24075,7 +24091,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -24185,7 +24201,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -24309,7 +24325,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -24433,7 +24449,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -24557,7 +24573,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "revisionResolve": {
         "version": 1,
@@ -24681,7 +24697,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -24791,7 +24807,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -24901,7 +24917,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25011,7 +25027,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25058,7 +25074,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25105,7 +25121,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25152,7 +25168,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25268,7 +25284,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25384,7 +25400,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25431,7 +25447,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25478,7 +25494,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25544,7 +25560,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25610,7 +25626,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25675,7 +25691,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25740,7 +25756,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25822,7 +25838,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25904,7 +25920,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -25995,7 +26011,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26076,7 +26092,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26154,7 +26170,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26220,7 +26236,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26286,7 +26302,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26353,7 +26369,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26420,7 +26436,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26487,7 +26503,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26554,7 +26570,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26621,7 +26637,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26690,7 +26706,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26759,7 +26775,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26825,7 +26841,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26891,7 +26907,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -26952,7 +26968,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27014,7 +27030,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27088,7 +27104,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27162,7 +27178,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27223,7 +27239,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27285,7 +27301,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27347,7 +27363,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27436,7 +27452,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27525,7 +27541,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27640,7 +27656,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27755,7 +27771,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27873,7 +27889,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -27978,7 +27994,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28083,7 +28099,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28187,7 +28203,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28290,7 +28306,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28398,7 +28414,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28512,7 +28528,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28620,7 +28636,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28728,7 +28744,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28823,7 +28839,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -28926,7 +28942,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29020,7 +29036,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29115,7 +29131,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29182,7 +29198,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29249,7 +29265,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29518,7 +29534,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -29782,7 +29798,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30045,7 +30061,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30324,7 +30340,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30593,7 +30609,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30671,7 +30687,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30749,7 +30765,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30826,7 +30842,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -30903,7 +30919,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -31087,7 +31103,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -31269,7 +31285,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -31453,7 +31469,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -31739,7 +31755,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32025,7 +32041,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32209,7 +32225,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32391,7 +32407,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32575,7 +32591,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32861,7 +32877,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -32939,7 +32955,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33017,7 +33033,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33095,7 +33111,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33173,7 +33189,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33256,7 +33272,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -33340,7 +33356,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -33411,7 +33427,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33480,7 +33496,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33549,7 +33565,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33618,7 +33634,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33687,7 +33703,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -33775,7 +33791,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -33865,7 +33881,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -33949,7 +33965,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -34027,7 +34043,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "minimumAnchorWordCount": 2
     },
@@ -34083,7 +34099,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 3,
@@ -34146,7 +34162,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 3,
@@ -34209,7 +34225,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 3,
@@ -34272,7 +34288,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 3,
@@ -34335,7 +34351,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -34398,7 +34414,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -34461,7 +34477,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -34525,7 +34541,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       },
       "spanEdit": {
         "version": 1,
@@ -34598,7 +34614,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34665,7 +34681,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34731,7 +34747,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34804,7 +34820,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34870,7 +34886,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34943,7 +34959,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -34999,7 +35015,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35055,7 +35071,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35117,7 +35133,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35178,7 +35194,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35297,7 +35313,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35415,7 +35431,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35535,7 +35551,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35654,7 +35670,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35773,7 +35789,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -35891,7 +35907,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -36073,7 +36089,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -36255,7 +36271,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -36439,7 +36455,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -36714,7 +36730,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -36990,7 +37006,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -37172,7 +37188,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -37356,7 +37372,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -37547,7 +37563,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -37738,7 +37754,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -37929,7 +37945,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38120,7 +38136,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38198,7 +38214,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38276,7 +38292,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38355,7 +38371,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38434,7 +38450,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38512,7 +38528,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38590,7 +38606,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38668,7 +38684,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38761,7 +38777,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38838,7 +38854,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38915,7 +38931,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -38986,7 +39002,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -39057,7 +39073,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -39128,7 +39144,7 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     },
     {
@@ -39279,7 +39295,1375 @@
       },
       "generator": {
         "path": "bench/redline_fixtures.py",
-        "sha256": "aa8f535883c46512438cf612100934de4c9a275eb9b4df676385631c51d830c7"
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-rewritten-definitions",
+      "version": 1,
+      "category": "styles",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1941",
+      "description": "The revision changes one word in the last paragraph and writes its numbering and styles parts with each element's attributes in reverse order and the namespace declared again on each definition; a correct redline records the edit and nothing else",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-rewritten-definitions/left.docx",
+          "sha256": "a932ae91c6b9f2296fba226decfb96f6d7fb1d2c2b4baeea6601c6fa69cd2255",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-rewritten-definitions/right.docx",
+          "sha256": "658ae1860d575179a8456cf2397bece2a7cb964082f879e1e34e367e7073543a",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-rewritten-definitions/right.docx",
+          "sha256": "658ae1860d575179a8456cf2397bece2a7cb964082f879e1e34e367e7073543a"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-rewritten-definitions/left.docx",
+          "sha256": "a932ae91c6b9f2296fba226decfb96f6d7fb1d2c2b4baeea6601c6fa69cd2255"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-rewritten-definitions/authored-redline.docx",
+        "sha256": "5a861e030bd560f310ac800dd12bd7f7b1c0d46e9822970a06f74559e8620e55"
+      },
+      "assertions": [
+        {
+          "type": "revision-count",
+          "version": 2,
+          "scope": "redline",
+          "max": 2
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Pilot boarding",
+            "Hail the pilot boat on channel twelve.",
+            "Rig the ladder on the lee side.",
+            "Light the ladder after dusk.",
+            "The officer of the watch meets the pilot ",
+            " the ladder."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-rewritten-definitions-control",
+      "version": 1,
+      "category": "styles",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1941",
+      "description": "The revision changes one word in the last paragraph, and both documents write their numbering and styles parts with each element's attributes in reverse order and the namespace declared again on each definition; a correct redline records the edit and nothing else",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-rewritten-definitions-control/left.docx",
+          "sha256": "bdddb0e3a426d46339acd6782ad547d5d6b0d26abfe04e719057e2afdea6334a",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-rewritten-definitions-control/right.docx",
+          "sha256": "658ae1860d575179a8456cf2397bece2a7cb964082f879e1e34e367e7073543a",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-rewritten-definitions-control/right.docx",
+          "sha256": "658ae1860d575179a8456cf2397bece2a7cb964082f879e1e34e367e7073543a"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-rewritten-definitions-control/left.docx",
+          "sha256": "bdddb0e3a426d46339acd6782ad547d5d6b0d26abfe04e719057e2afdea6334a"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-rewritten-definitions-control/authored-redline.docx",
+        "sha256": "e5c1cd9ba88f975f682749d3dbc9aaab4e3e6b0f0d0f50b3892e6ca0bfc9a46f"
+      },
+      "assertions": [
+        {
+          "type": "revision-count",
+          "version": 2,
+          "scope": "redline",
+          "max": 2
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Pilot boarding",
+            "Hail the pilot boat on channel twelve.",
+            "Rig the ladder on the lee side.",
+            "Light the ladder after dusk.",
+            "The officer of the watch meets the pilot ",
+            " the ladder."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-consolidate-list-restart",
+      "version": 1,
+      "category": "consolidate",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1949",
+      "description": "The first reviewer restarts the list at 5 and the second rewords the last paragraph; Accept All numbers the list from 5 and Reject All from 1",
+      "operation": "consolidate",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart/base.docx",
+          "sha256": "4180bfd3f782f40de65bfc2d93ac4e34c42162319cc2684dc866c910beda54fc",
+          "role": "base"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart/reviewer1.docx",
+          "sha256": "694b8bbd0a915881a9e0a1a12208459daba896a8e0a31c5d02e983aa63f220ee",
+          "role": "reviewer",
+          "author": "Reviewer1"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart/reviewer2.docx",
+          "sha256": "2ec06b303a44f70afa7ca01d03c536a0813ddbd4086ee726456fa78a6cadd775",
+          "role": "reviewer",
+          "author": "Reviewer2"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-consolidate-list-restart/merged.docx",
+          "sha256": "2b22731cd68c82aaf1dd7586c953f4b2852ae9f2f8be90e18c74c2d8e000e4f8"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-consolidate-list-restart/base.docx",
+          "sha256": "4180bfd3f782f40de65bfc2d93ac4e34c42162319cc2684dc866c910beda54fc"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-consolidate-list-restart/authored-redline.docx",
+        "sha256": "70af65935ee5be90739959153cc5e446591def951b56b7c4ece2dbd838331f57"
+      },
+      "assertions": [
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Weekly safety drill",
+            "Check the bilge alarm.",
+            "Test the steering gear.",
+            "Sound the whistle."
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "accepted",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "5"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "5"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "rejected",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-consolidate-list-restart-second-alike",
+      "version": 1,
+      "category": "consolidate",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1949",
+      "description": "Two lists on definitions alike but for their id: the first reviewer restarts the second list at 5 and the second reviewer rewords the last paragraph; the restart stays on the second list's own definition",
+      "operation": "consolidate",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/base.docx",
+          "sha256": "ed2d22b3f6a1866f409d1d2702862422d3540f7c858a3d1a13d21c7dee04a30a",
+          "role": "base"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/reviewer1.docx",
+          "sha256": "d9edc195cbced1a354410d1e236ad749beae090d8ef0d04a9c72ccdfc1c86844",
+          "role": "reviewer",
+          "author": "Reviewer1"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/reviewer2.docx",
+          "sha256": "1bba11fdc3344b69ba362ed7956c789c8bc1470dda09fba711a77cee1786261a",
+          "role": "reviewer",
+          "author": "Reviewer2"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/merged.docx",
+          "sha256": "69086c3f73b2ae70232fb6c41069c1a3249ed2a0c388f82d427f68ac8a563d0f"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/base.docx",
+          "sha256": "ed2d22b3f6a1866f409d1d2702862422d3540f7c858a3d1a13d21c7dee04a30a"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-consolidate-list-restart-second-alike/authored-redline.docx",
+        "sha256": "89585c59f471902e404d9792344419afc702c321b1ceae598607cab549773ac9"
+      },
+      "assertions": [
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Weekly safety drill",
+            "Check the bilge alarm.",
+            "Test the steering gear.",
+            "Sound the whistle."
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "accepted",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Muster the passengers.",
+              2,
+              2,
+              "decimal",
+              "5"
+            ],
+            [
+              "Count the life jackets.",
+              2,
+              2,
+              "decimal",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "rejected",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Muster the passengers.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ],
+            [
+              "Count the life jackets.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-consolidate-list-item-edit-control",
+      "version": 1,
+      "category": "consolidate",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1949",
+      "description": "The first reviewer rewords a list item and restarts nothing; the second rewords the last paragraph",
+      "operation": "consolidate",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-consolidate-list-item-edit-control/base.docx",
+          "sha256": "4180bfd3f782f40de65bfc2d93ac4e34c42162319cc2684dc866c910beda54fc",
+          "role": "base"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-item-edit-control/reviewer1.docx",
+          "sha256": "e40dc7d4ea3a16afc2277465f70639eb731d47e39e545a1fa808760d2d5c68af",
+          "role": "reviewer",
+          "author": "Reviewer1"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-list-item-edit-control/reviewer2.docx",
+          "sha256": "2ec06b303a44f70afa7ca01d03c536a0813ddbd4086ee726456fa78a6cadd775",
+          "role": "reviewer",
+          "author": "Reviewer2"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-consolidate-list-item-edit-control/merged.docx",
+          "sha256": "e0245b11ba4e03a4ef3b065ce9c4251d56bca2b251ece205b2222b676d4ef09d"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-consolidate-list-item-edit-control/base.docx",
+          "sha256": "4180bfd3f782f40de65bfc2d93ac4e34c42162319cc2684dc866c910beda54fc"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-consolidate-list-item-edit-control/authored-redline.docx",
+        "sha256": "02eef94b9ae7db18892be8bc1071c8c009305963562adf8e315ce3c59249b042"
+      },
+      "assertions": [
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Weekly safety drill",
+            "Test the steering gear.",
+            "Sound the whistle."
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "accepted",
+          "items": [
+            [
+              "Inspect the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "rejected",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-consolidate-lists-alike-edit-control",
+      "version": 1,
+      "category": "consolidate",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1949",
+      "description": "Two lists on definitions alike but for their id: the first reviewer rewords an item of the second and restarts nothing; the second rewords the last paragraph",
+      "operation": "consolidate",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/base.docx",
+          "sha256": "ed2d22b3f6a1866f409d1d2702862422d3540f7c858a3d1a13d21c7dee04a30a",
+          "role": "base"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/reviewer1.docx",
+          "sha256": "b71d1ba902a919ecb8b54e29fa8ec28a89d083756cb115feb4d8f5d26b394705",
+          "role": "reviewer",
+          "author": "Reviewer1"
+        },
+        {
+          "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/reviewer2.docx",
+          "sha256": "1bba11fdc3344b69ba362ed7956c789c8bc1470dda09fba711a77cee1786261a",
+          "role": "reviewer",
+          "author": "Reviewer2"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/merged.docx",
+          "sha256": "466cb1c591de2050db57f2dea030aabc3d127a45a98c8102fe867d58ebd3363e"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/base.docx",
+          "sha256": "ed2d22b3f6a1866f409d1d2702862422d3540f7c858a3d1a13d21c7dee04a30a"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-consolidate-lists-alike-edit-control/authored-redline.docx",
+        "sha256": "cebb6bdb4de4182295d5c138e25937ab14d06fd5d352863a0b23acab703bf587"
+      },
+      "assertions": [
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Weekly safety drill",
+            "Check the bilge alarm.",
+            "Test the steering gear.",
+            "Sound the whistle."
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "accepted",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Assemble the passengers.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ],
+            [
+              "Count the life jackets.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "list-starts",
+          "version": 1,
+          "scope": "rejected",
+          "items": [
+            [
+              "Check the bilge alarm.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Test the steering gear.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Sound the whistle.",
+              1,
+              1,
+              "decimal",
+              "1"
+            ],
+            [
+              "Muster the passengers.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ],
+            [
+              "Count the life jackets.",
+              2,
+              2,
+              "decimal",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-opener-first-entry",
+      "version": 1,
+      "category": "fields",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1952",
+      "description": "Word's table of contents, opened in its first entry and ended in a paragraph of its own; the first entry is reworded whole",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-opener-first-entry/left.docx",
+          "sha256": "450b9832d4892ed4355e644c03baa63287207a94d9650eb0e0aa5917bfcccf2a",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-opener-first-entry/right.docx",
+          "sha256": "f7ea2e729d4b0a6bf1be1a8f4bd808896547896a3e48af3aa01d14ad80212f3b",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-opener-first-entry/right.docx",
+          "sha256": "f7ea2e729d4b0a6bf1be1a8f4bd808896547896a3e48af3aa01d14ad80212f3b"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-opener-first-entry/left.docx",
+          "sha256": "450b9832d4892ed4355e644c03baa63287207a94d9650eb0e0aa5917bfcccf2a"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-opener-first-entry/authored-redline.docx",
+        "sha256": "9f9d6b0c0356c833407e275eadb6e73201958e5823eb9d0182b44bc6c7f5c0d7"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-opener-own-paragraph",
+      "version": 1,
+      "category": "fields",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1952",
+      "description": "A table of contents opened in a paragraph of its own before its first entry; its heading levels change from 1-3 to 1-2",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-opener-own-paragraph/left.docx",
+          "sha256": "4372361288a43e4cb482c1cea9e15e01737abdcc35d16e6d935e77524fec7513",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-opener-own-paragraph/right.docx",
+          "sha256": "f24e719882466ea5632c920c1dd63fa892f085d8e1cb118e9d42a515c04cec52",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-opener-own-paragraph/right.docx",
+          "sha256": "f24e719882466ea5632c920c1dd63fa892f085d8e1cb118e9d42a515c04cec52"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-opener-own-paragraph/left.docx",
+          "sha256": "4372361288a43e4cb482c1cea9e15e01737abdcc35d16e6d935e77524fec7513"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-opener-own-paragraph/authored-redline.docx",
+        "sha256": "350103faa881efe24b52868264fe26bcf9f9edd3e6854363437b019c18d65c93"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": false,
+        "note": "LibreOffice 25.8.7.3 drops the contents' own opening paragraph when it rejects the authored change of the field instruction; independent markup endpoints, the stored-field check and SDK validity remain mandatory"
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-closer-last-entry",
+      "version": 1,
+      "category": "fields",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1956",
+      "description": "Word's table of contents, ended in its last entry; the last entry is reworded whole",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-closer-last-entry/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-closer-last-entry/right.docx",
+          "sha256": "019fd6a08e3df9f1dd5a3cd1db8000d24a212285dcc58148267b0363112009d4",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-closer-last-entry/right.docx",
+          "sha256": "019fd6a08e3df9f1dd5a3cd1db8000d24a212285dcc58148267b0363112009d4"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-closer-last-entry/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-closer-last-entry/authored-redline.docx",
+        "sha256": "09ebf932091ba5b930e292aef91a7d1a1ef193709717c5cc6f4cab62b2ed7bee"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-closer-in-place-control",
+      "version": 1,
+      "category": "fields",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1956",
+      "description": "Word's table of contents, ended in its last entry; the last entry is edited in place",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-closer-in-place-control/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-closer-in-place-control/right.docx",
+          "sha256": "b08ffd99892d012f0cc7f116ee90a611b3642bec7c856d36f0da38a50dfe9004",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-closer-in-place-control/right.docx",
+          "sha256": "b08ffd99892d012f0cc7f116ee90a611b3642bec7c856d36f0da38a50dfe9004"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-closer-in-place-control/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-closer-in-place-control/authored-redline.docx",
+        "sha256": "622091e531502402901f4d8fc26646d9ec2b3cab414891911ffb0ed8d478a019"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-opener-in-place-control",
+      "version": 1,
+      "category": "fields",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1952",
+      "description": "A table of contents opened in a paragraph of its own; the first entry is edited in place",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-opener-in-place-control/left.docx",
+          "sha256": "4372361288a43e4cb482c1cea9e15e01737abdcc35d16e6d935e77524fec7513",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-opener-in-place-control/right.docx",
+          "sha256": "77bc5124fc4e3576b9b29daa7dcb1cf74894f57dd3b0e3e21bdd64c5cd0b2a66",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-opener-in-place-control/right.docx",
+          "sha256": "77bc5124fc4e3576b9b29daa7dcb1cf74894f57dd3b0e3e21bdd64c5cd0b2a66"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-opener-in-place-control/left.docx",
+          "sha256": "4372361288a43e4cb482c1cea9e15e01737abdcc35d16e6d935e77524fec7513"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-opener-in-place-control/authored-redline.docx",
+        "sha256": "b7b581f7c41dbf547267c4eaff184045b232d89b43ac7cd9ba172222303fe282"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-both-ends-replaced-control",
+      "version": 1,
+      "category": "fields",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1952",
+      "description": "Word's table of contents, ended in its last entry; its heading levels change from 1-3 to 1-2 and the last entry is reworded whole, so the paragraphs that open and end the field are both replaced",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-both-ends-replaced-control/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-both-ends-replaced-control/right.docx",
+          "sha256": "c40a1be98779785689cac148b3210dafbdddbd0a325f59fe70d6742cfd227ba7",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-both-ends-replaced-control/right.docx",
+          "sha256": "c40a1be98779785689cac148b3210dafbdddbd0a325f59fe70d6742cfd227ba7"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-both-ends-replaced-control/left.docx",
+          "sha256": "8975b30ec10b7e7fcb318308b0d5410619ed6160936b8cb95fb7d3a73901abc0"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-both-ends-replaced-control/authored-redline.docx",
+        "sha256": "40b9b59a3a06de1096a0b4a31c89b71668573b6e18a5cec72ce77027bc1e51a8"
+      },
+      "assertions": [
+        {
+          "type": "field-nesting",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "The services begin on the first working day."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": false,
+        "note": "LibreOffice 25.8.7.3 ends its index before the restored last entry when it rejects the authored whole replacement of the paragraph holding the field's end, leaves an empty paragraph in the index and recomputes that entry's PAGEREF; independent markup endpoints, the stored-field check and SDK validity remain mandatory"
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-bookmarked-heading-reworded",
+      "version": 1,
+      "category": "bookmarks",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1951",
+      "description": "A heading whose bookmark covers its whole text is reworded whole; a later paragraph links to it",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-bookmarked-heading-reworded/left.docx",
+          "sha256": "d215f741a3cdd0c65c9198afda7972afc95ed4c5e74addb9d8e621fe80e9b681",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-bookmarked-heading-reworded/right.docx",
+          "sha256": "4ab28b9ddb9acba4c700c46aea774a5d54f6bc077c490b250c8682361c4e137c",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-bookmarked-heading-reworded/right.docx",
+          "sha256": "4ab28b9ddb9acba4c700c46aea774a5d54f6bc077c490b250c8682361c4e137c"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-bookmarked-heading-reworded/left.docx",
+          "sha256": "d215f741a3cdd0c65c9198afda7972afc95ed4c5e74addb9d8e621fe80e9b681"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-bookmarked-heading-reworded/authored-redline.docx",
+        "sha256": "7f0c26562be83fd0d5339d795ed54d64c36c7dab658b835b08fbc36acbf992e3"
+      },
+      "assertions": [
+        {
+          "type": "bookmark-names",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Supply agreement",
+            "The supplier delivers the order to the buyer's yard.",
+            "the delivery clause"
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-bookmarked-heading-edited-control",
+      "version": 1,
+      "category": "bookmarks",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1951",
+      "description": "One word of a heading whose bookmark covers its whole text is replaced; a later paragraph links to it",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-bookmarked-heading-edited-control/left.docx",
+          "sha256": "d215f741a3cdd0c65c9198afda7972afc95ed4c5e74addb9d8e621fe80e9b681",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-bookmarked-heading-edited-control/right.docx",
+          "sha256": "aa8489d0268d65e6f71902268d7cc360db71ebf7831e606176c10d0943ba39e9",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-bookmarked-heading-edited-control/right.docx",
+          "sha256": "aa8489d0268d65e6f71902268d7cc360db71ebf7831e606176c10d0943ba39e9"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-bookmarked-heading-edited-control/left.docx",
+          "sha256": "d215f741a3cdd0c65c9198afda7972afc95ed4c5e74addb9d8e621fe80e9b681"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-bookmarked-heading-edited-control/authored-redline.docx",
+        "sha256": "e6edca25a454729104bc4841ee8197207d101c854a4f0e2ab05be69a7f8756cd"
+      },
+      "assertions": [
+        {
+          "type": "bookmark-names",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Supply agreement",
+            "The supplier delivers the order to the buyer's yard.",
+            "the delivery clause"
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-rebuilt-bookmark-names",
+      "version": 1,
+      "category": "bookmarks",
+      "kind": "reproducer",
+      "issue": "JSv4/Docxodus#1953",
+      "description": "The table of contents is rebuilt and each unchanged heading carries a new _Toc bookmark its entry refers to",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-rebuilt-bookmark-names/left.docx",
+          "sha256": "e4fc67abad379669e35c2dde636ac2c88542a349cba2d19b19161d7474562e94",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-rebuilt-bookmark-names/right.docx",
+          "sha256": "ec99d84adb19a3d51fcf6e28724ebcf41f83848443f14e363590547027d688ad",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-rebuilt-bookmark-names/right.docx",
+          "sha256": "ec99d84adb19a3d51fcf6e28724ebcf41f83848443f14e363590547027d688ad"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-rebuilt-bookmark-names/left.docx",
+          "sha256": "e4fc67abad379669e35c2dde636ac2c88542a349cba2d19b19161d7474562e94"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-rebuilt-bookmark-names/authored-redline.docx",
+        "sha256": "09a07ec04b192b37ccefaf687e385761558acd44b1b4ad36dcd6f4753d97d198"
+      },
+      "assertions": [
+        {
+          "type": "bookmark-names",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "Section 1 sets out the scope.",
+            "Closing line remains unchanged."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": false,
+        "rejected": false,
+        "note": "LibreOffice 25.8.7.3 reads no revision in the authored redline, whose only changes are deleted and inserted bookmarks and PAGEREF instruction text, and its text view has no bookmarks; independent markup endpoints, the stored-bookmark check and SDK validity remain mandatory. Docxodus 99ed626e and the #1941-#1953 fix head 94150efa both replace each contents entry whole where the authored redline tracks only the PAGEREF name, and LibreOffice Reject All of either leaves an extra empty paragraph after the contents, so a candidate passing this case does so with LibreOffice not compared"
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
+      }
+    },
+    {
+      "id": "redline-contents-rebuilt-same-names-control",
+      "version": 1,
+      "category": "bookmarks",
+      "kind": "control",
+      "issue": "JSv4/Docxodus#1953",
+      "description": "The second heading is edited in place and the table of contents rebuilt with the same _Toc bookmarks",
+      "operation": "compare",
+      "inputs": [
+        {
+          "path": "fixtures/redline/redline-contents-rebuilt-same-names-control/left.docx",
+          "sha256": "e4fc67abad379669e35c2dde636ac2c88542a349cba2d19b19161d7474562e94",
+          "role": "left"
+        },
+        {
+          "path": "fixtures/redline/redline-contents-rebuilt-same-names-control/right.docx",
+          "sha256": "5b0a0e7a1e0256a31d0cb3cc3d5d240218d4ea7e400e2c78f1c4e1b590d821fa",
+          "role": "right"
+        }
+      ],
+      "expected": {
+        "accepted": {
+          "path": "fixtures/redline/redline-contents-rebuilt-same-names-control/right.docx",
+          "sha256": "5b0a0e7a1e0256a31d0cb3cc3d5d240218d4ea7e400e2c78f1c4e1b590d821fa"
+        },
+        "rejected": {
+          "path": "fixtures/redline/redline-contents-rebuilt-same-names-control/left.docx",
+          "sha256": "e4fc67abad379669e35c2dde636ac2c88542a349cba2d19b19161d7474562e94"
+        }
+      },
+      "authored": {
+        "path": "fixtures/redline/redline-contents-rebuilt-same-names-control/authored-redline.docx",
+        "sha256": "c1c4dd0585d5cc9a029c1c895ce3038537013f1ce094f8dc487f378398b72304"
+      },
+      "assertions": [
+        {
+          "type": "bookmark-names",
+          "version": 1,
+          "scope": "redline"
+        },
+        {
+          "type": "untracked-text",
+          "version": 1,
+          "scope": "redline",
+          "story": "body",
+          "texts": [
+            "Contents",
+            "Section 1 sets out the scope.",
+            "Closing line remains unchanged."
+          ]
+        }
+      ],
+      "libreoffice": {
+        "accepted": true,
+        "rejected": true
+      },
+      "rights": {
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Authored by bench/redline_fixtures.py in this repository",
+        "assets": "All text is generated here; no images or embedded font files"
+      },
+      "generator": {
+        "path": "bench/redline_fixtures.py",
+        "sha256": "623f69be1273c2d6437e68a7be8d1eb5904110932d292207c3ed2bb12076bd9d"
       }
     }
   ]

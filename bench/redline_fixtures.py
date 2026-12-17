@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v65', 'version': 65}
+SUITE = {'id': 'redline-v66', 'version': 66}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -284,6 +284,19 @@ LIBREOFFICE_INELIGIBLE['redline-textbox-marker-gap'] = (('accepted', 'rejected')
     'LibreOffice 25.8.7.3 retains an extra empty paragraph after resolving the independently authored whole textbox-carrier replacement')
 LIBREOFFICE_INELIGIBLE['redline-shared-drawing-source'] = (('accepted', 'rejected'),
     'LibreOffice 25.8.7.3 retains an extra empty paragraph after resolving the authored whole drawing-carrier replacement')
+LIBREOFFICE_INELIGIBLE['redline-contents-rebuilt-bookmark-names'] = (('accepted', 'rejected'),
+    'LibreOffice 25.8.7.3 reads no revision in the authored redline, whose only changes are deleted and inserted bookmarks and '
+    'PAGEREF instruction text, and its text view has no bookmarks; independent markup endpoints, the stored-bookmark check and '
+    'SDK validity remain mandatory. Docxodus 99ed626e and the #1941-#1953 fix head 94150efa both replace each contents entry '
+    'whole where the authored redline tracks only the PAGEREF name, and LibreOffice Reject All of either leaves an extra '
+    'empty paragraph after the contents, so a candidate passing this case does so with LibreOffice not compared')
+LIBREOFFICE_INELIGIBLE['redline-contents-opener-own-paragraph'] = (('rejected',),
+    'LibreOffice 25.8.7.3 drops the contents\' own opening paragraph when it rejects the authored change of the field '
+    'instruction; independent markup endpoints, the stored-field check and SDK validity remain mandatory')
+LIBREOFFICE_INELIGIBLE['redline-contents-both-ends-replaced-control'] = (('rejected',),
+    'LibreOffice 25.8.7.3 ends its index before the restored last entry when it rejects the authored whole replacement of '
+    'the paragraph holding the field\'s end, leaves an empty paragraph in the index and recomputes that entry\'s PAGEREF; '
+    'independent markup endpoints, the stored-field check and SDK validity remain mandatory')
 LIBREOFFICE_INELIGIBLE['redline-field-part-delete-tracked-control'] = (('accepted', 'rejected'),
     'LibreOffice 25.8.7.3 ignores revisions inside a field result, so it exposes zero revisions in the authored deletion of the '
     'REF result\'s last word; independent markup endpoints and SDK checks remain mandatory')
@@ -417,6 +430,11 @@ def generate():
     reviewer_markers(corpus)
     identical_pending_inputs(corpus)
     reindented_definitions(corpus)
+    rewritten_definitions(corpus)
+    consolidated_list_restarts(corpus)
+    contents_openers(corpus)
+    reworded_bookmarked_headings(corpus)
+    rebuilt_contents_bookmarks(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -4830,3 +4848,389 @@ def reindented_definitions(corpus):
                + [{'type': 'paragraph-spacing', 'version': 1, 'scope': scope,
                    'values': [heading] + [dict(before='0', after=after, line='240', lineRule='auto')] * 5}
                   for scope, after in (('accepted', '240'), ('rejected', '120'))])
+
+
+# ---------------------------------------------------------------------------------------------
+# Docxodus #1941, #1949, #1951, #1952, #1953
+# ---------------------------------------------------------------------------------------------
+
+def rewritten_markup(xml):
+    """Element-only XML written as another serializer may save it: each element's attributes in reverse order,
+    and the w namespace declared again on every child of the root.
+
+    Neither changes what the XML means (XML 1.0, 3.1: attribute order is not significant; Namespaces in XML 1.0,
+    6.1: a declaration repeated in scope binds the prefix to the same name), so a correct comparison reads both
+    writings as the same definitions."""
+    tags = re.findall(r'<[^>]+>', xml)
+    if ''.join(tags) != xml:
+        raise ValueError('Only element-only XML can be rewritten')
+    out, depth = [], 0
+    for tag in tags:
+        if tag.startswith('</'):
+            depth -= 1
+            out.append(tag)
+            continue
+        closed = tag.endswith('/>')
+        name, _, rest = tag[1:-2 if closed else -1].partition(' ')
+        attributes = re.findall(r'[^\s=]+="[^"]*"', rest)
+        if ' '.join(attributes) != rest:
+            raise ValueError('Unexpected attribute syntax: ' + tag)
+        declarations = [a for a in attributes if a.startswith('xmlns')]
+        values = [a for a in attributes if not a.startswith('xmlns')][::-1]
+        if depth == 1:
+            declarations = [f'xmlns:w="{W}"']
+        out.append('<' + ' '.join([name] + declarations + values) + ('/>' if closed else '>'))
+        depth += not closed
+    return ''.join(out)
+
+
+DEFINITION_STEPS = ['Hail the pilot boat on channel twelve.', 'Rig the ladder on the lee side.', 'Light the ladder after dusk.']
+
+
+def rewritten_definitions(corpus):
+    """The revision edits one word, and its numbering and styles parts are written in another attribute order with the
+    w namespace declared again on each definition (Docxodus #1941).
+
+    A namespace-aware writer that saves each element's attributes in its own order and declares the namespace on every
+    element it writes saves the same definitions as one that does neither. Docxodus `99ed626e` compared list and style
+    definitions as written, found no match, copied the list definition under a new `w:num`, moved the list's paragraphs
+    to it with a `w:pPrChange`, and tracked a style change that changes nothing. `revision-count` v2 counts the revision
+    records of the styles and numbering parts as well as the stories, bounded here by the edit's deletion and
+    insertion. The control writes both documents' parts the other way and makes the same edit."""
+    numbering = (f'<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>'
+                 '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/>'
+                 '<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl>'
+                 '<w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="lowerLetter"/><w:lvlText w:val="%2)"/><w:lvlJc w:val="left"/>'
+                 '<w:pPr><w:ind w:left="1440" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+                 '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>')
+    styles = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" '
+              f'w:eastAsia="{FONT}" w:cs="{FONT}"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>'
+              '<w:spacing w:after="120" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+              '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
+              '<w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/>'
+              '<w:qFormat/><w:pPr><w:ind w:left="720"/><w:contextualSpacing/></w:pPr></w:style>'
+              '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>'
+              '<w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="0"/></w:pPr>'
+              '<w:rPr><w:b/><w:color w:val="1F3864"/><w:sz w:val="28"/></w:rPr></w:style>'
+              '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont"><w:name w:val="Default Paragraph Font"/>'
+              '<w:uiPriority w:val="1"/><w:semiHidden/></w:style></w:styles>')
+    parts = {'relations_extra': [('rNumbering', 'numbering', 'numbering.xml')],
+             'content_types_extra': '<Override PartName="/word/numbering.xml" '
+                                    'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'}
+
+    def document(edited, write=lambda xml: xml):
+        item = lambda text, level=0: p(t(text), props=f'<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="{level}"/>'
+                                                       '<w:numId w:val="1"/></w:numPr>')
+        body = (p(t('Pilot boarding'), props='<w:pStyle w:val="Heading1"/>')
+                + p(t('Before the pilot comes aboard the deck crew works through these steps.'))
+                + item(DEFINITION_STEPS[0]) + item(DEFINITION_STEPS[1]) + item(DEFINITION_STEPS[2], 1)
+                + p(t('The officer of the watch meets the pilot ') + edited + t(' the ladder.')))
+        return dict(body=body, styles=write(styles), extra_parts={'word/numbering.xml': write(numbering)}, **parts)
+
+    for control in (False, True):
+        case_id = 'redline-rewritten-definitions' + ('-control' if control else '')
+        rev = Revisions()
+        left = corpus.file(case_id, 'left', **document(t('at'), rewritten_markup if control else (lambda xml: xml)))
+        right = corpus.file(case_id, 'right', **document(t('beside'), rewritten_markup))
+        authored = corpus.file(case_id, 'authored-redline', **document(rev.dele(t('at')) + rev.ins(t('beside')),
+                                                                         rewritten_markup if control else (lambda xml: xml)))
+        corpus.add(case_id, 'styles', 'control' if control else 'reproducer', 'JSv4/Docxodus#1941',
+                   'The revision changes one word in the last paragraph'
+                   + (', and both documents write their numbering and styles parts with each element\'s attributes in reverse order '
+                      'and the namespace declared again on each definition' if control else
+                      ' and writes its numbering and styles parts with each element\'s attributes in reverse order and the namespace '
+                      'declared again on each definition') + '; a correct redline records the edit and nothing else', 'compare',
+                   [dict(left, role='left'), dict(right, role='right')], {'accepted': right, 'rejected': left}, authored,
+                   [{'type': 'revision-count', 'version': 2, 'scope': 'redline', 'max': 2},
+                    untracked('Pilot boarding', *DEFINITION_STEPS, 'The officer of the watch meets the pilot ', ' the ladder.')])
+
+
+LIST_NUMBERING_PARTS = {'relations_extra': [('rNumbering', 'numbering', 'numbering.xml')],
+                        'content_types_extra': '<Override PartName="/word/numbering.xml" '
+                                               'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'}
+
+
+def list_numbering(definitions, nums):
+    """A numbering part: `definitions` decimal one-level definitions alike but for their id, then the given w:num
+    elements, each (numId, abstractNumId, startOverride or None)."""
+    abstract = ''.join(f'<w:abstractNum w:abstractNumId="{i}"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0">'
+                       '<w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/>'
+                       '<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>' for i in range(definitions))
+    instances = ''.join(f'<w:num w:numId="{n}"><w:abstractNumId w:val="{a}"/>'
+                        + (f'<w:lvlOverride w:ilvl="0"><w:startOverride w:val="{s}"/></w:lvlOverride>' if s else '') + '</w:num>'
+                        for n, a, s in nums)
+    return f'<w:numbering xmlns:w="{W}">{abstract}{instances}</w:numbering>'
+
+
+def consolidated_list_restarts(corpus):
+    """A reviewer restarts a list at 5 and Consolidate must keep the restart (Docxodus #1949).
+
+    A restart is a `w:lvlOverride` with a `w:startOverride` on the list's `w:num`; the list's definition does not
+    change. The correct redline adds a `w:num` on the list's own definition holding the restart and moves the list's
+    paragraphs to it, each with a `w:pPrChange` naming the reviewer: Accept All numbers the list from 5, Reject All from 1.
+    Docxodus `99ed626e` copied the reviewer's numbering but moved no paragraph, so the restart was lost with no change
+    recorded. Neither round trip reads the numbering part; `list-starts` reads, for each list paragraph of either
+    endpoint, its list and definition by first appearance, its format and its start. The second reproducer has two
+    lists on definitions alike but for their id (one definition per list), and restarts the second: the restart
+    belongs on the second list's own definition, not the first one alike, from whose list its numbers would go on.
+    The first control edits an item's text and restarts nothing; the second does the same to the two lists alike,
+    which a comparison must not take for one list's copy."""
+    alpha = ['Check the bilge alarm.', 'Test the steering gear.', 'Sound the whistle.']
+    beta = ['Muster the passengers.', 'Count the life jackets.']
+    second_reviewer = ('The drill log is kept in the wheelhouse.', 'The drill log is kept on the bridge.')
+
+    def document(lists, numbers, edits=(), rev=None, moved=(), change_author='Reviewer1'):
+        """`lists`: one or two item lists, numbered 1 and 2; `moved` lists move to numId 3 under `rev`."""
+        def item(text, list_id):
+            props = f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{3 if list_id in moved else list_id}"/></w:numPr>'
+            if list_id in moved:
+                props += (f'<w:pPrChange {rev.attrs(change_author)}><w:pPr><w:numPr><w:ilvl w:val="0"/>'
+                          f'<w:numId w:val="{list_id}"/></w:numPr></w:pPr></w:pPrChange>')
+            return p(text, props=props)
+        body = p(t('Weekly safety drill'))
+        for list_id, items in enumerate(lists, 1):
+            if list_id == 2:
+                body += p(t('Then the passenger checks.'))
+            body += ''.join(item(dict(edits).get(text, t(text)), list_id) for text in items)
+        return dict(body=body + p(dict(edits).get(second_reviewer[0], t(second_reviewer[0]))),
+                    extra_parts={'word/numbering.xml': numbers}, **LIST_NUMBERING_PARTS)
+
+    def starts(lists, restarted=None):
+        return [[text, list_id, list_id, 'decimal', '5' if list_id == restarted else '1']
+                for list_id, items in enumerate(lists, 1) for text in items]
+
+    log = lambda rev: t('The drill log is kept ') + rev.dele(t('in the wheelhouse'), 'Reviewer2') + rev.ins(t('on the bridge'), 'Reviewer2') + t('.')
+    plain_log = t(second_reviewer[1])
+    for case_id, kind, lists, restarted in [
+            ('redline-consolidate-list-restart', 'reproducer', [alpha], 1),
+            ('redline-consolidate-list-restart-second-alike', 'reproducer', [alpha, beta], 2),
+            ('redline-consolidate-list-item-edit-control', 'control', [alpha], None),
+            ('redline-consolidate-lists-alike-edit-control', 'control', [alpha, beta], None)]:
+        definitions = len(lists)
+        base_nums = [(n, n - 1, None) for n in range(1, definitions + 1)]
+        restart_nums = [(n, n - 1, '5' if n == restarted else None) for n in range(1, definitions + 1)]
+        edited = lists[-1][0]
+        replaced = edited.replace('Muster', 'Assemble').replace('Check', 'Inspect')
+        item_edit = [] if restarted else [(edited, t(replaced))]
+        reviewer1 = dict(numbers=list_numbering(definitions, restart_nums if restarted else base_nums), edits=item_edit)
+        files = {'base': corpus.file(case_id, 'base', **document(lists, list_numbering(definitions, base_nums))),
+                 'reviewer1': corpus.file(case_id, 'reviewer1', **document(lists, reviewer1['numbers'], reviewer1['edits'])),
+                 'reviewer2': corpus.file(case_id, 'reviewer2', **document(lists, list_numbering(definitions, base_nums),
+                                                                          [(second_reviewer[0], plain_log)])),
+                 'merged': corpus.file(case_id, 'merged', **document(lists, reviewer1['numbers'],
+                                                                     reviewer1['edits'] + [(second_reviewer[0], plain_log)]))}
+        rev = Revisions()
+        word = edited.split(' ')[0]
+        authored_edits = [(second_reviewer[0], log(rev))]
+        if not restarted:
+            authored_edits.append((edited, rev.dele(t(word), 'Reviewer1') + rev.ins(t(replaced.split(' ')[0]), 'Reviewer1')
+                                   + t(edited[len(word):])))
+        nums = base_nums + ([(3, restarted - 1, '5')] if restarted else [])
+        authored = corpus.file(case_id, 'authored-redline', **document(lists, list_numbering(definitions, nums), authored_edits,
+                                                                        rev, moved=(restarted,) if restarted else ()))
+        accepted_lists = [[replaced if text == edited and not restarted else text for text in items] for items in lists]
+        description = {
+            'redline-consolidate-list-restart': 'The first reviewer restarts the list at 5 and the second rewords the last paragraph; '
+                                                'Accept All numbers the list from 5 and Reject All from 1',
+            'redline-consolidate-list-restart-second-alike': 'Two lists on definitions alike but for their id: the first reviewer restarts '
+                                                             'the second list at 5 and the second reviewer rewords the last paragraph; '
+                                                             'the restart stays on the second list\'s own definition',
+            'redline-consolidate-list-item-edit-control': 'The first reviewer rewords a list item and restarts nothing; the second rewords '
+                                                          'the last paragraph',
+            'redline-consolidate-lists-alike-edit-control': 'Two lists on definitions alike but for their id: the first reviewer rewords an '
+                                                            'item of the second and restarts nothing; the second rewords the last paragraph'}[case_id]
+        corpus.add(case_id, 'consolidate', kind, 'JSv4/Docxodus#1949', description, 'consolidate',
+                   [dict(files['base'], role='base'), dict(files['reviewer1'], role='reviewer', author='Reviewer1'),
+                    dict(files['reviewer2'], role='reviewer', author='Reviewer2')],
+                   {'accepted': files['merged'], 'rejected': files['base']}, authored,
+                   [untracked('Weekly safety drill', *[x for x in alpha if x != edited or restarted]),
+                    {'type': 'list-starts', 'version': 1, 'scope': 'accepted', 'items': starts(accepted_lists, restarted)},
+                    {'type': 'list-starts', 'version': 1, 'scope': 'rejected', 'items': starts(lists)}])
+
+
+CONTENTS_ENTRY = '<w:pStyle w:val="TOC1"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9350"/></w:tabs>'
+CONTENTS_INSTRUCTION = ' TOC \\o "1-3" \\h \\z \\u '
+
+
+def contents_openers(corpus):
+    """The paragraph that opens or ends a table of contents is replaced, and the stored redline must still hold whole
+    fields (Docxodus #1952, and #1956 for the paragraph that ends the field).
+
+    Word opens its table of contents in the first entry: the field's begin, instruction and separate characters lead
+    that paragraph, each entry links to its heading's bookmark and ends in a PAGEREF field, and the contents' end sits
+    in a paragraph of its own after the last entry or ends the last entry (the headings are left out, as nothing here
+    depends on them). Some tools give the opener a paragraph of its own. When the first entry is reworded whole, or the
+    opener's own paragraph has its instruction changed, Docxodus `99ed626e` drew that paragraph as a deleted and an
+    inserted copy, each with a begin and a separate, sharing the one end: the redline as stored holds a field that never
+    ends, which a reader showing all markup lays out from. Accept All and Reject All each drop one copy, so neither round
+    trip sees it; `field-nesting` walks the stored field characters. The #1952 controls: the first entry edited in place,
+    so nothing is copied; and Word's shape ending in its last entry with the paragraphs that open and end the field both
+    replaced, whose authored redline replaces both paragraphs whole, so each version's copy of the field is whole and the
+    stored field characters nest. The closing side is the same defect the other way (#1956): in Word's shape ending in
+    its last entry, that entry alone reworded whole, as a deleted and an inserted copy, gives two ends to the one begin;
+    its control edits the last entry in place."""
+    entries = ['Scope of the services', 'Term of the agreement', 'Fees and expenses']
+    tab = '<w:r><w:tab/></w:r>'
+    styles = styles_part(STYLE_TOC)
+
+    def document(titles, shape, levels='1-3', rev=None, edits=(), revised_levels=None):
+        """`shape`: 'first-entry' (Word's), 'own-paragraph' or 'last-entry' (Word's, ending in its last entry). With `rev`,
+        `edits` are the entries whose label it tracks, (index, old, new), and `revised_levels` the heading levels the
+        instruction is changed to, tracked in place."""
+        changed = {i: (old, new) for i, old, new in edits}
+        instruction = lambda value: CONTENTS_INSTRUCTION.replace('1-3', value)
+        if rev is not None and revised_levels and revised_levels != levels:
+            opener = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                      + rev.dele(f'<w:r><w:instrText xml:space="preserve">{escape(instruction(levels))}</w:instrText></w:r>')
+                      + rev.ins(f'<w:r><w:instrText xml:space="preserve">{escape(instruction(revised_levels))}</w:instrText></w:r>')
+                      + '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
+        else:
+            opener = field(instruction(levels), '', end=False)
+        body = p(t('Contents'))
+        if shape == 'own-paragraph':
+            body += p(opener)
+        for index, title in enumerate(titles):
+            label = t(title)
+            if rev is not None and index in changed:
+                old, new = changed[index]
+                head = next(i for i in range(min(len(old), len(new)) + 1) if i == min(len(old), len(new)) or old[i] != new[i])
+                head = old.rfind(' ', 0, head) + 1
+                label = (t(old[:head]) if head else '') + rev.dele(t(old[head:])) + rev.ins(t(new[head:]))
+            anchor = f'_Toc{301 + index}'
+            content = ((opener if index == 0 and shape != 'own-paragraph' else '')
+                       + f'<w:hyperlink w:anchor="{anchor}" w:history="1">' + label + tab
+                       + field(f' PAGEREF {anchor} \\h ', t(str(index + 1))) + '</w:hyperlink>')
+            if index == len(titles) - 1 and shape == 'last-entry':
+                content += field('', '', begin=False)
+            body += p(content, CONTENTS_ENTRY)
+        if shape != 'last-entry':
+            body += p(field('', '', begin=False))
+        return dict(body=body + p(t('The services begin on the first working day.')), styles=styles)
+
+    def copies(left, right, shape, levels):
+        """The redline that replaces each changed entry paragraph whole: the revised paragraph inserted, then the
+        original deleted, every run of each tracked and the paragraph's mark with it, so each version's paragraphs
+        hold the field whole. The other entries are kept as they are."""
+        rev = Revisions()
+        old_paragraphs = re.findall(r'<w:p>.*?</w:p>', document(left, shape)['body'])
+        new_paragraphs = re.findall(r'<w:p>.*?</w:p>', document(right, shape, levels)['body'])
+        def tracked(paragraph, kind):
+            wrap = rev.ins if kind == 'ins' else rev.dele
+            paragraph = paragraph.replace('</w:tabs></w:pPr>', f'</w:tabs><w:rPr>{rev.mark(kind)}</w:rPr></w:pPr>', 1)
+            return re.sub(r'<w:r>.*?</w:r>', lambda m: wrap(m.group(0)), paragraph)
+        body = ''.join(a if a == b else tracked(b, 'ins') + tracked(a, 'del') for a, b in zip(old_paragraphs, new_paragraphs))
+        return dict(body=body, styles=styles)
+
+    reworded, last = 'Definitions and interpretation', 'Payment of the purchase price'
+    for issue, case_id, kind, shape, left, right, levels, description in [(1952,) + c if len(c) == 7 else c for c in [
+            ('redline-contents-opener-first-entry', 'reproducer', 'first-entry', entries, [reworded] + entries[1:], '1-3',
+             'Word\'s table of contents, opened in its first entry and ended in a paragraph of its own; the first entry is reworded whole'),
+            ('redline-contents-opener-own-paragraph', 'reproducer', 'own-paragraph', entries, entries, '1-2',
+             'A table of contents opened in a paragraph of its own before its first entry; its heading levels change from 1-3 to 1-2'),
+            (1956, 'redline-contents-closer-last-entry', 'reproducer', 'last-entry', entries, entries[:2] + [last], '1-3',
+             'Word\'s table of contents, ended in its last entry; the last entry is reworded whole'),
+            (1956, 'redline-contents-closer-in-place-control', 'control', 'last-entry', entries, entries[:2] + ['Fees and costs'], '1-3',
+             'Word\'s table of contents, ended in its last entry; the last entry is edited in place'),
+            ('redline-contents-opener-in-place-control', 'control', 'own-paragraph', entries, ['Scope of the works'] + entries[1:], '1-3',
+             'A table of contents opened in a paragraph of its own; the first entry is edited in place'),
+            ('redline-contents-both-ends-replaced-control', 'control', 'last-entry', entries, entries[:2] + [last], '1-2',
+             'Word\'s table of contents, ended in its last entry; its heading levels change from 1-3 to 1-2 and the last entry is '
+             'reworded whole, so the paragraphs that open and end the field are both replaced')]]:
+        edits = [(i, a, b) for i, (a, b) in enumerate(zip(left, right)) if a != b]
+        authored = (copies(left, right, shape, levels) if case_id == 'redline-contents-both-ends-replaced-control'
+                    else document(left, shape, '1-3', Revisions(), edits, levels))
+        corpus.compare(case_id, 'fields', kind, f'JSv4/Docxodus#{issue}', description,
+                       document(left, shape), document(right, shape, levels), authored,
+                       [{'type': 'field-nesting', 'version': 1, 'scope': 'redline'},
+                        untracked('Contents', 'The services begin on the first working day.')])
+
+
+def reworded_bookmarked_headings(corpus):
+    """A bookmarked heading is reworded whole, and the stored redline must name its bookmark once (Docxodus #1951).
+
+    The heading's bookmark covers its whole text, and a paragraph later links to it (an internal hyperlink, whose text
+    does not change with the heading's; LibreOffice recomputes a REF field's result on saving). Docxodus `99ed626e`
+    drew the heading as a deleted and an inserted copy, each keeping the bookmark, so the redline as stored named it twice; of bookmarks sharing a name, the
+    first in document order shall be maintained and the later ones should be ignored (ECMA-376 Part 1, 17.13.6.2). Accept All and Reject All each drop one copy, so neither round trip sees it;
+    `bookmark-names` reads the stored bookmarks. A correct redline keeps one bookmark around the deleted and the inserted
+    words, so each endpoint's bookmark covers exactly its heading. The control edits one word of the heading in place."""
+    def document(heading):
+        return dict(body=p(t('Supply agreement')) + p(bookmark(True, 7, '_RefClause') + heading + bookmark(False, 7),
+                                                         '<w:pStyle w:val="Heading1"/>')
+                    + p(t('The supplier delivers the order to the buyer\'s yard.'))
+                    + p(t('As set out in ') + '<w:hyperlink w:anchor="_RefClause" w:history="1">' + t('the delivery clause') + '</w:hyperlink>'
+                        + t(', the buyer inspects each delivery.')),
+                    styles=styles_part('<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/>'
+                                       '<w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr>'
+                                       '<w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style>'))
+    for case_id, kind, old, new, description in [
+            ('redline-bookmarked-heading-reworded', 'reproducer', 'Delivery of the widgets', 'Acceptance testing',
+             'A heading whose bookmark covers its whole text is reworded whole; a later paragraph links to it'),
+            ('redline-bookmarked-heading-edited-control', 'control', 'Delivery of the widgets', 'Delivery of the gadgets',
+             'One word of a heading whose bookmark covers its whole text is replaced; a later paragraph links to it')]:
+        rev = Revisions()
+        head = 'Delivery of the ' if new.startswith('Delivery of the ') else ''
+        tracked = (t(head) if head else '') + rev.dele(t(old[len(head):])) + rev.ins(t(new[len(head):]))
+        corpus.compare(case_id, 'bookmarks', kind, 'JSv4/Docxodus#1951', description,
+                       document(t(old)), document(t(new)), document(tracked),
+                       [{'type': 'bookmark-names', 'version': 1, 'scope': 'redline'},
+                        untracked('Supply agreement', 'The supplier delivers the order to the buyer\'s yard.', 'the delivery clause')])
+
+
+def rebuilt_contents_bookmarks(corpus):
+    """Word rebuilds a table of contents and gives each heading a new `_Toc` bookmark, the headings unchanged (Docxodus #1953).
+
+    As the issue reports, Word names a heading's contents bookmark afresh when it rebuilds the table (not captured
+    here): the revised document's entries refer
+    to `_Toc200` and `_Toc201` (PAGEREF) and its headings carry those bookmarks where the original's carried `_Toc100`
+    and `_Toc101`. A bookmark takes no room in the text, so a comparison may find the headings equal; Docxodus
+    `99ed626e` then kept only the revised headings' bookmarks, and Reject All of its redline, and the redline's own
+    deleted entries, named bookmarks it no longer had. A correct redline records each instruction's change and each
+    heading's bookmark change: the original's bookmark deleted, the revised one inserted. The round trips read bookmark
+    names and positions; `bookmark-names` also requires the stored redline to have every bookmark its entries name.
+    The control rebuilds the table with the same names after the second heading is edited in place."""
+    headings = ['Scope of the services', 'Term of the agreement']
+    tab = '<w:r><w:tab/></w:r>'
+    styles = styles_part(STYLE_TOC)
+
+    def document(names, titles, rev=None, renamed=None, edit=None):
+        """`renamed`: the original names, whose change `rev` tracks; `edit`: the second heading's (old, new) words."""
+        def label(title, index):
+            if rev is not None and edit and index == 1:
+                return t('Term of ') + rev.dele(t(edit[0])) + rev.ins(t(edit[1])) + t(' agreement')
+            return t(title)
+        body = p(t('Contents'))
+        for index, (name, title) in enumerate(zip(names, titles)):
+            instruction = f' PAGEREF {name} \\h '
+            if rev is not None and renamed:
+                old = f' PAGEREF {renamed[index]} \\h '
+                pageref = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                           + rev.dele(f'<w:r><w:instrText xml:space="preserve">{escape(old)}</w:instrText></w:r>')
+                           + rev.ins(f'<w:r><w:instrText xml:space="preserve">{escape(instruction)}</w:instrText></w:r>')
+                           + '<w:r><w:fldChar w:fldCharType="separate"/></w:r>' + t('1') + '<w:r><w:fldChar w:fldCharType="end"/></w:r>')
+            else:
+                pageref = field(instruction, t('1'))
+            body += p((field(CONTENTS_INSTRUCTION, '', end=False) if index == 0 else '') + label(title, index) + tab + pageref,
+                      CONTENTS_ENTRY)
+        body += p(field('', '', begin=False))
+        for index, (name, title) in enumerate(zip(names, titles)):
+            start, end = bookmark(True, 10 + index, name), bookmark(False, 10 + index)
+            if rev is not None and renamed:
+                start = rev.dele(bookmark(True, 20 + index, renamed[index])) + rev.ins(start)
+                end = rev.dele(bookmark(False, 20 + index)) + rev.ins(end)
+            body += p(start + label(title, index) + end) + p(t(f'Section {index + 1} sets out the {title.split(" ")[0].lower()}.'))
+        return dict(body=body + p(t(CLOSING)), styles=styles)
+
+    original, rebuilt = ['_Toc100', '_Toc101'], ['_Toc200', '_Toc201']
+    edited = [headings[0], 'Term of this agreement']
+    for case_id, kind, right_names, right_titles, description in [
+            ('redline-contents-rebuilt-bookmark-names', 'reproducer', rebuilt, headings,
+             'The table of contents is rebuilt and each unchanged heading carries a new _Toc bookmark its entry refers to'),
+            ('redline-contents-rebuilt-same-names-control', 'control', original, edited,
+             'The second heading is edited in place and the table of contents rebuilt with the same _Toc bookmarks')]:
+        renamed = original if right_names != original else None
+        redline = document(right_names, right_titles, Revisions(), renamed, ('the', 'this') if right_titles != headings else None)
+        corpus.compare(case_id, 'bookmarks', kind, 'JSv4/Docxodus#1953', description,
+                       document(original, headings), document(right_names, right_titles), redline,
+                       [{'type': 'bookmark-names', 'version': 1, 'scope': 'redline'},
+                        untracked('Contents', 'Section 1 sets out the scope.', CLOSING)])

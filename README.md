@@ -1,3 +1,36 @@
+`redline-v66` adds sixteen comparison cases, eight reproducers and eight controls, for six Docxodus comparison
+defects, and three checks of what neither round trip sees (metric contract 41): `field-nesting` and `bookmark-names`
+read the redline as stored, every insertion and deletion still in it, and `list-starts` reads each endpoint's list
+paragraphs through the numbering part.
+- **Definitions written another way** ([#1941](https://github.com/JSv4/Docxodus/issues/1941)):
+  `redline-rewritten-definitions` edits one word and writes its numbering and styles parts with attributes in reverse
+  order and the namespace declared on each definition; `revision-count` v2 allows only the edit's two records (control:
+  both documents written that way). The issue's shared pending change kept with `PreserveInputRevisions` is not cased,
+  as for #1938.
+- **A reviewer's list restart in Consolidate** ([#1949](https://github.com/JSv4/Docxodus/issues/1949)):
+  `redline-consolidate-list-restart` and `-second-alike` (the second of two lists on definitions alike) require Accept
+  All to number the restarted list from 5 on its own definition and Reject All from 1 (controls: an item reworded, no
+  restart, over one list and over the two).
+- **A table of contents whose opening paragraph is replaced** ([#1952](https://github.com/JSv4/Docxodus/issues/1952)):
+  `redline-contents-opener-first-entry` (Word's shape) and `-opener-own-paragraph` require whole fields in the stored
+  redline (controls: the first entry edited in place; both the opening and the ending paragraph replaced, each
+  version's field whole).
+- **The paragraph that ends it replaced** ([#1956](https://github.com/JSv4/Docxodus/issues/1956)):
+  `redline-contents-closer-last-entry` rewords alone the last entry, which ends Word's contents, and requires one end
+  for the one begin (control: the last entry edited in place).
+- **A bookmarked heading reworded whole** ([#1951](https://github.com/JSv4/Docxodus/issues/1951)):
+  `redline-bookmarked-heading-reworded` requires one bookmark of that name in the stored redline, with the round trips'
+  exact positions (control: one word replaced).
+- **A rebuilt table of contents with new `_Toc` names** ([#1953](https://github.com/JSv4/Docxodus/issues/1953)):
+  `redline-contents-rebuilt-bookmark-names` requires Reject All to restore the original bookmarks and the stored redline
+  to have every bookmark its PAGEREFs name (control: the same names, a heading edited in place).
+
+Docxodus `main` `99ed626e` fails all eight reproducers and passes all eight controls. `94150efa`, the head of the
+unmerged fix stack for #1941 to #1953, passes seven reproducers and all eight controls; it fails
+`redline-contents-closer-last-entry` (#1956, which that stack does not address) as `main` does. All earlier redline
+packages remain byte-identical. See [the measured outcomes and labelled
+screenshots](docs/results/stored-fields-bookmarks-and-list-restarts/README.md).
+
 `editor-ui-v5` adds twelve browser cases for five Docxodus editor defects, and `redline-v65` three comparison cases for
 one comparison defect; each reproducer has a control that differs only in the defect's trigger:
 - **Enter in a footnote** ([#1925](https://github.com/JSv4/Docxodus/issues/1925)): `note-enter` presses Enter after a

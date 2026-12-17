@@ -1,0 +1,2058 @@
+{
+  "builds": {
+    "Authored calibration": "authored-calibration",
+    "Before": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+    "Fixed": "94150efa4c884cb2291d151699c4cbf20afda203"
+  },
+  "cases": {
+    "redline-bookmarked-heading-edited-control": {
+      "issue": "JSv4/Docxodus#1951",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "e6edca25a454729104bc4841ee8197207d101c854a4f0e2ab05be69a7f8756cd",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "d2a7f9f0ddc8f5a8797a84bd38a76fdcb78ce2bf8ca15062aa62108a4091e45d",
+              "pdfSha256": "faa219f20d8a07ce1a6f1c24aea234d6b4fc91cb85a2cc7bf3682ed16f56b745"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "b0de19ffa1f19fb8c4c9ef1c00fe9a1d067143a57b9c62800dcfa20391ce49db",
+              "pdfSha256": "4bae507d578909d11aa84f359c544d1e73c12bac9623ead2dfa79b575f40d299"
+            },
+            "Redline as opened": {
+              "docxSha256": "e6edca25a454729104bc4841ee8197207d101c854a4f0e2ab05be69a7f8756cd",
+              "pdfSha256": "455bd87b0a0487ea8c63f8f27038decccd0ac2c43263670ce96fdbb9f1795955"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "be581a8625afcc65b5e5f9849d5af3aa47cb958b410405ff568ee7d2eaf7846b",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "51c3dd62ab5e00d7db83ab4721a509019c55861cb6cab80bc985775856463dce",
+              "pdfSha256": "19ca9687925bca6f12eff462d9660869f446325fe37aa442004dc85080e502c9"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "9a92b147a434223bdcffdb644d9524e2ca2087a6e52c53955b093c9fec23de84",
+              "pdfSha256": "156191e3ea245a0b2c77888f12409cce7a12a725f1aea93fac85c19c0c0c45f5"
+            },
+            "Redline as opened": {
+              "docxSha256": "be581a8625afcc65b5e5f9849d5af3aa47cb958b410405ff568ee7d2eaf7846b",
+              "pdfSha256": "3600d729e5811debfbfbe1077bbace4fcd66f6f65ead9cebb61bd166d8750eeb"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "be581a8625afcc65b5e5f9849d5af3aa47cb958b410405ff568ee7d2eaf7846b",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "8c11ee648edda1737e531c8719854cc98e3fc6c34daf2495c8c7ad6e5f7b5648",
+              "pdfSha256": "73a89b410e62385413e3ff0205a14cd9b442fdf626d01d9bacb72dc3070c12be"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "f13fa304fa5ce4b5da2a85626812db7b29daa4beae18a6b2f03f7516e4ee2b79",
+              "pdfSha256": "cbf337d24980c2622652815f25305ad8416ea0bc6626675f9070bfc804df7777"
+            },
+            "Redline as opened": {
+              "docxSha256": "be581a8625afcc65b5e5f9849d5af3aa47cb958b410405ff568ee7d2eaf7846b",
+              "pdfSha256": "2679016fd394cc55499997f979006f4f495909a194d9acc1e8dfb139c6ea5f42"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-bookmarked-heading-edited-control.png",
+      "screenshotSha256": "85992073298b0316550bbdd99912166d129a7750c641c38d83a80325da6e2867"
+    },
+    "redline-bookmarked-heading-reworded": {
+      "issue": "JSv4/Docxodus#1951",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "7f0c26562be83fd0d5339d795ed54d64c36c7dab658b835b08fbc36acbf992e3",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "a0ad007b193889b5b033627cc6e7a4ee4941be780132bc3295d0a98a34e80088",
+              "pdfSha256": "ff264db479c3c25aec41dbaf6a77d373be52773e918c9e8ca8c0c2f6e1ce4c67"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "bd68cd4bbde01768adee5864eb97238f33dce42532e2d57612841fc36ea97130",
+              "pdfSha256": "5e4ff631f292facc123d51886094d3ecca02f678745e18d8b21b8d40d008369f"
+            },
+            "Redline as opened": {
+              "docxSha256": "7f0c26562be83fd0d5339d795ed54d64c36c7dab658b835b08fbc36acbf992e3",
+              "pdfSha256": "ea7292121d99a9176c87519f9b241a875371eea73e7628c4cce55ad142016c87"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-bookmark-names"
+          ],
+          "observed": {
+            "assertion-bookmark-names:redline": [
+              {
+                "name": "_RefClause",
+                "problem": "named by 2 bookmarks"
+              }
+            ]
+          },
+          "outputSha256": "278f2ae77b518965becf8b634c783a6429514245041fa4ef82b21b305cc97296",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "041b0dbaf300307d684b6b8db091c7af2ad65e4a526c72635f6830e4a8d7c3e3",
+              "pdfSha256": "13b744a4b3097910435920561ef56d10b9f850f0f0cff460b9d10777a776da60"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "e18b92922ad6cbca010dfaf3275dffcf6a0299548732f17753239ec57f014f22",
+              "pdfSha256": "7cf2614fbc3922031441bb888c45912ae443a586211e3f7530fb71414397ad95"
+            },
+            "Redline as opened": {
+              "docxSha256": "278f2ae77b518965becf8b634c783a6429514245041fa4ef82b21b305cc97296",
+              "pdfSha256": "e06ef5141a4a10cb3576c2f6071f7203e73b0b2d88821ffc845ff606bc9ae948"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "7750a2fda052bd64348fe5d362b4f9448e27ac0ee94eed4d3db0ed00d74d3954",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "94fd5c50f569e715062eaeb76d3ea2c1baa2fc86f76c4e739af38f696846205d",
+              "pdfSha256": "139ef55d66a5ad19bcf5f8cc406b9e5c66f4b8c378d09e37e474c4d6caef43ea"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "a017220d7af9aabc9c390275a9ccbd298b6e9503c7edb0ef1ce7eb6bb22d5121",
+              "pdfSha256": "15666c7a0e0cc0b5e3cecf97b79d7b230dc7e94ef5f83aabeed4cd6b9c86cc3d"
+            },
+            "Redline as opened": {
+              "docxSha256": "7750a2fda052bd64348fe5d362b4f9448e27ac0ee94eed4d3db0ed00d74d3954",
+              "pdfSha256": "aaaa4d0e12c6832e84e560d8f3be7a5c60c21afaf6a704e6bcce3b2318ef5fdb"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-bookmarked-heading-reworded.png",
+      "screenshotSha256": "79716623c1ebae57f2194505f03cd2c0fddf9450e9261083bc915502dc48fa5b"
+    },
+    "redline-consolidate-list-item-edit-control": {
+      "issue": "JSv4/Docxodus#1949",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Inspect the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "02eef94b9ae7db18892be8bc1071c8c009305963562adf8e315ce3c59249b042",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "3ef53b9e629648438eef03ccd5cbd5ce3eba1568b9eabbf9d63a78000b78bcbe",
+              "pdfSha256": "206054f5dc37f24d3d3d3286c3f367638b8ededccb52cc83c35b86976decd428"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "9c69024d83dc92d7d1b6e3bd8f45ffdb177c32e20dbc3997b1c47f6809f6841f",
+              "pdfSha256": "b9ef1b96846b4ae33e5ad238a704871054e7796852f07730d08201b76fddb5c2"
+            },
+            "Redline as opened": {
+              "docxSha256": "02eef94b9ae7db18892be8bc1071c8c009305963562adf8e315ce3c59249b042",
+              "pdfSha256": "932e67c10cab57e32814dc576be28c42c245dae643635955b250aff0c8d5bd4d"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Inspect the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "2024c6e0ca178566b56355c78fafeabe8c0a7171bd4b58ec0dd10c8c160a7bf2",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "829a8c3f9d47444a5c6471325978b5c0d898269ae9d7adad96377b223dbd27d9",
+              "pdfSha256": "5ecde8516733db75d6e3f860cd17dd92142a42d3b08e07c040329876c029933e"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "0ab62e43023d10fae3eb33902b10bb31b91f77d446971bd28909ec0a1a76cfbd",
+              "pdfSha256": "5f8a63ea673d8d7e0c10391a030e651d2c7bf0185f464d1d77f9b217c005af11"
+            },
+            "Redline as opened": {
+              "docxSha256": "2024c6e0ca178566b56355c78fafeabe8c0a7171bd4b58ec0dd10c8c160a7bf2",
+              "pdfSha256": "43b9efd508162cae003fe02689da271e4579cf2a59e9022ee06ff36b5327803a"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Inspect the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "2024c6e0ca178566b56355c78fafeabe8c0a7171bd4b58ec0dd10c8c160a7bf2",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "770a1466458706a8b4b8f7c65eaad8ca6693fc690283b63e39d2170b777812bb",
+              "pdfSha256": "ed36407ec9c14fe1a9a57c35334274855289e7c96193608b82b0d74433849f89"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "395f1200c8ad96b5a3bf6740a304602bc6b9f36f91b7b6c5c599d4d9b2aea9a2",
+              "pdfSha256": "6e4b9231c4cb736fb90e9ee10f8f54d4ceae715a251080fcba27d816e70348b4"
+            },
+            "Redline as opened": {
+              "docxSha256": "2024c6e0ca178566b56355c78fafeabe8c0a7171bd4b58ec0dd10c8c160a7bf2",
+              "pdfSha256": "56e7593377089db95ab52bb5ba63161cd37fa45a99fe2175bdb050222e134f2b"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-consolidate-list-item-edit-control.png",
+      "screenshotSha256": "ed002c8ad9d95e59b5e07f29337572cd3042e2b25fa9aad2266e5c349a3872a3"
+    },
+    "redline-consolidate-list-restart": {
+      "issue": "JSv4/Docxodus#1949",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "70af65935ee5be90739959153cc5e446591def951b56b7c4ece2dbd838331f57",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e013babe274114339dfb3b35cfc1d9bc9759969853f0f9aab40f54e7cd15b403",
+              "pdfSha256": "26abb9a19fa09cf8e1ece1d2b2bad561e99bbb8167229a9d98fa4cb6bdbfc5b9"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "4aa401f8fdd689a6cc4c4d70f22fa016476d60dc2bdbac86acff030b9f1c56c7",
+              "pdfSha256": "3e77ae42c5076ec77e882b4f3b6fca231c536896fec06459a347b48894161241"
+            },
+            "Redline as opened": {
+              "docxSha256": "70af65935ee5be90739959153cc5e446591def951b56b7c4ece2dbd838331f57",
+              "pdfSha256": "5b45bdf2c9f9897abcef9ad5f8b98a3e10b4cb2d6dfad606041a40edee226be3"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-list-starts"
+          ],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "4b036a7d55948179f00483681c9e75d12648af5ad129e61857c24796ef3f7110",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "9917aeb0aee34b25391cf1c409480ce026c05051f71868338c592a053fea8bfb",
+              "pdfSha256": "b6b2305c286287a1bbee87a043e10f0c859dc8f2e15dfec16570c7931d75e7ca"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "dcb527627968f07ff7889a17dee225cd0bd27d552c44a745fea221aa130367a7",
+              "pdfSha256": "27c619bd2a51d2ce3d0f060b35ae3854f6f24e16603744f7bde615a791edfd41"
+            },
+            "Redline as opened": {
+              "docxSha256": "4b036a7d55948179f00483681c9e75d12648af5ad129e61857c24796ef3f7110",
+              "pdfSha256": "b4e2f834c956278d7e5b5665b82cde809d5c0ce4bd09bc1d968ad361b0759155"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "5"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "a163b0f0e31ce8139319e23ad5c74a3c85d6901e19f324c880d5ccb3f2429a2f",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "24dacb24c12cb78e88a1acd404f5645c1654d7cb44e8d73ca4f049712d1c072c",
+              "pdfSha256": "379208b1b676caedebe359d41d010d8cd8b20f7a4bb2a92481f4ada853bca1ee"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "42a2ace34a7431ca7f6d350be0e14933d5a1aa57ee7b22ac0c31b70d0ad27e01",
+              "pdfSha256": "14b3e45ec82839bc550407f6fc889af108cc6473e4aec56407de3a8a30ca007d"
+            },
+            "Redline as opened": {
+              "docxSha256": "a163b0f0e31ce8139319e23ad5c74a3c85d6901e19f324c880d5ccb3f2429a2f",
+              "pdfSha256": "268688c97397697f41de190a6ff8cacf29f836706d24766fc9a91a13f8c28f40"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-consolidate-list-restart.png",
+      "screenshotSha256": "390a7338f4a1c3f2192b26c97efd9f051db7ab3e91d929d26b393e1f1ab4a4ca"
+    },
+    "redline-consolidate-list-restart-second-alike": {
+      "issue": "JSv4/Docxodus#1949",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "5"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "5"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "89585c59f471902e404d9792344419afc702c321b1ceae598607cab549773ac9",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "98f6e0c00c9dd867ba3d53caa0518cce8417b0c476aa90bc8e3b60e3b6ed96d1",
+              "pdfSha256": "6beb8572d5e66693c5fdb926277ae42ddc48611b7393f63eeacfd0da33c1f8e0"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "57ec070dcf7cd90bc3ba067d16f30943fef1d18f88e102875d791f966c1bb49c",
+              "pdfSha256": "38043709ceb9ab660bc39054fcf09bf30b7a4ba71ae1278ba1b9465ba9e59d87"
+            },
+            "Redline as opened": {
+              "docxSha256": "89585c59f471902e404d9792344419afc702c321b1ceae598607cab549773ac9",
+              "pdfSha256": "7bc6209251b89f54e5824ac92b91fbde2974eedd0fb122d7f4c9843791a49a89"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-list-starts"
+          ],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "e144faac3c6dfdcfb5e0ab5d0cda5fc21422be43022a44dcfee3dae710befd19",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "2c037036041ad695e787d07df6fc81564eb3492393ec5318e02dda9a7e5d6b83",
+              "pdfSha256": "1ae41ef55ad8844a55240e2503d831c70450984b6de2e5b18571f0528e92e4a1"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "8a7360dc347d98703dd1cebd9c99919b7fadd73cd7bb5da8cc071e8d31dffc98",
+              "pdfSha256": "eb3ca3eae28ce6592df368eddc20d198809402acc2e1f4ca453fd629bc82d2ba"
+            },
+            "Redline as opened": {
+              "docxSha256": "e144faac3c6dfdcfb5e0ab5d0cda5fc21422be43022a44dcfee3dae710befd19",
+              "pdfSha256": "b4e0b2d21dd291aa0c5d6529df1006778d5cfac6f08714aa169c00893cddadcd"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "5"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "5"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "29d45e6cab7e7b01537a6a31e78a2ef95bd41ccc1a60fd4aad8612ae57a7975d",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "06e479902069e3c6c3f5033ea85df040a644dd0b68189123d315b5c457b50078",
+              "pdfSha256": "e67ce63bce15e58cb28d87d71477dc64718cff06b21dfbfa91d10cd1470b9f12"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "95b022c7d48e7f5e33e548b93212bedd1df7ceb2c13ab7770215e61054ffc0d1",
+              "pdfSha256": "e91c6018e7ad13d7ceb51f907ad3c647062e01ce59699c16fb8212a82663a12c"
+            },
+            "Redline as opened": {
+              "docxSha256": "29d45e6cab7e7b01537a6a31e78a2ef95bd41ccc1a60fd4aad8612ae57a7975d",
+              "pdfSha256": "cda8498d411ef585ec5e01e6bd007912ee6d5bfb14137f8ccff66272fe60344c"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-consolidate-list-restart-second-alike.png",
+      "screenshotSha256": "2ac877fbb12fffc63f41756a7fd8b334729ad53ba3cedb6fa1130ebf97c2215b"
+    },
+    "redline-consolidate-lists-alike-edit-control": {
+      "issue": "JSv4/Docxodus#1949",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Assemble the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "cebb6bdb4de4182295d5c138e25937ab14d06fd5d352863a0b23acab703bf587",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "a30474e0ea22666b356ed55f95cb03f3c1b69607541f324620cd78def0843c69",
+              "pdfSha256": "c32affe1f862cea65bc0d04a158849b70a8d656925c74c334fdee17e473e1ee4"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "2de3eb6069f522744d5a3f071123ef249f1ac1bc25439e0c7912ed62b120c2ab",
+              "pdfSha256": "a36d62248c2d27b2dba69765fb0825500786bad35ac76cf864a92dad6be48846"
+            },
+            "Redline as opened": {
+              "docxSha256": "cebb6bdb4de4182295d5c138e25937ab14d06fd5d352863a0b23acab703bf587",
+              "pdfSha256": "082752c1aa4cf067aa8cbfc3bf8dd17b537846dbb114a8deb7295c05ec87cfdb"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Assemble the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "84f5ec709bab8ad09e445615ee09569d1616bcbc0b1bab813ac33e42fe4d6141",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "deb2db80d56efc1676718d847664281f4f6e9f59d729040f3b939d72ca182f07",
+              "pdfSha256": "fe97c1358d1599736f33c6fedbe92cfc971be41dcd12078995d02fdd1d46ef09"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "936427f7f764a2d9e15b9340c86db3ae366aa5409784cd5b007bf61fd0fd5859",
+              "pdfSha256": "6bb70935a807bb70956909e8f4d32c0741c474c666162d2bf782c90b5d901951"
+            },
+            "Redline as opened": {
+              "docxSha256": "84f5ec709bab8ad09e445615ee09569d1616bcbc0b1bab813ac33e42fe4d6141",
+              "pdfSha256": "8c1c959404068c4a31c0c1160aff7e71de648e7a7472a0945b22ffb42691c976"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-list-starts:accepted": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Assemble the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ],
+            "assertion-list-starts:rejected": [
+              [
+                "Check the bilge alarm.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Test the steering gear.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Sound the whistle.",
+                1,
+                1,
+                "decimal",
+                "1"
+              ],
+              [
+                "Muster the passengers.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ],
+              [
+                "Count the life jackets.",
+                2,
+                2,
+                "decimal",
+                "1"
+              ]
+            ]
+          },
+          "outputSha256": "503dbf9f0137d6d9e3a8849c9d8bbced342861acd45d46ac6ed0baa49cec1cf9",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "6a125d9a920ff1371057684fd8010908d404c5528093b59bddb42c9276f0896f",
+              "pdfSha256": "c0a2234e7d5805cd02c4b26f07afbfa470b2502852becb146bafd01078c8cb6a"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "79ca6fa6b89d273cd14abcd46caa01f3d59911a06f5fea439752c3efe97cc030",
+              "pdfSha256": "bb5a773dbaf6fc5d3a144edd0e95496d84ac30e27c863d6a37584a64dbcfeb19"
+            },
+            "Redline as opened": {
+              "docxSha256": "503dbf9f0137d6d9e3a8849c9d8bbced342861acd45d46ac6ed0baa49cec1cf9",
+              "pdfSha256": "c4f78c2f20dd511737791b9d488cfe7d3de6f1e3d2ae2c5ec807dc59e5ec75e7"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-consolidate-lists-alike-edit-control.png",
+      "screenshotSha256": "c87f27c61cb146dc4702756d84de4413d9d1da43eae922a5366163a7915e884f"
+    },
+    "redline-contents-both-ends-replaced-control": {
+      "issue": "JSv4/Docxodus#1952",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "40b9b59a3a06de1096a0b4a31c89b71668573b6e18a5cec72ce77027bc1e51a8",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "a00af8f73bf0f9cd94cb80fc6185f78a96c024432cc88f8e3dfcdf29c8cb64af",
+              "pdfSha256": "a0c8a911d36ef096e771ee95c5eb17808bbe5bed3b93b8116464a9c2cdcfef2c"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "f3007f59db08081aa0f140e4a257e9f799a105f35ac117261b71367bc2052458",
+              "pdfSha256": "219d187b7d3b1aad6488ae28f3e50b0d01d3ba8af810c0df6adb6e5d3d8ab948"
+            },
+            "Redline as opened": {
+              "docxSha256": "40b9b59a3a06de1096a0b4a31c89b71668573b6e18a5cec72ce77027bc1e51a8",
+              "pdfSha256": "dae7d68f6f2bcdf99691e308d3fa934f5e8c40a550010e984c6bb61e1104b6f4"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "880bf111bd74f93c7c4246e368b673d36cc7ea33e3f0a1ede5dded84dddba8ae",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "b2009a17799863f498e6b2d74e69b9185551faa809c4acb34faa62f2db6fccc4",
+              "pdfSha256": "421013084a3712047c7868c215186fc60fda4dd79f5538f7e87927d821fd8143"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "e8f6b129376f07c091b613cb13be4f7b6a4990e7d4e446b568d6c75d68e900aa",
+              "pdfSha256": "a616b0514e338ae346fbe5edeaec6dbe2bb1921dffe35554653801ddc81e0605"
+            },
+            "Redline as opened": {
+              "docxSha256": "880bf111bd74f93c7c4246e368b673d36cc7ea33e3f0a1ede5dded84dddba8ae",
+              "pdfSha256": "669aaca2a105d0584cd4dd01d1e7bee824a766428333ee2a365be230af0dcddb"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "880bf111bd74f93c7c4246e368b673d36cc7ea33e3f0a1ede5dded84dddba8ae",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "252b42677516388df679097b54121e363e46b48d91192c802551cef6e1807f68",
+              "pdfSha256": "54399fd4166139cd65392d5bde1426605f4ef05040d21c58827b8fd3ab4aad49"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "41e9a64b7916a28f73d734aeba9a8a7478b13b52187f81497cd802897e384088",
+              "pdfSha256": "ffc756fe033ee2876638a808afc8c29ec4091e2fe327b8fc5b648b8d54ea5c8d"
+            },
+            "Redline as opened": {
+              "docxSha256": "880bf111bd74f93c7c4246e368b673d36cc7ea33e3f0a1ede5dded84dddba8ae",
+              "pdfSha256": "f78d8a632539a2d790aa6833b7e8daf0b87e5dfaca4737b3277298ad9a642832"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-both-ends-replaced-control.png",
+      "screenshotSha256": "964184dc8edab32f82ddd86edd5966f43440056d4c3ef2334d5e62c7a66bffdb"
+    },
+    "redline-contents-closer-in-place-control": {
+      "issue": "JSv4/Docxodus#1956",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "622091e531502402901f4d8fc26646d9ec2b3cab414891911ffb0ed8d478a019",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "7099ea6d43ab08b396471b8f36a504b7528c6776c382d7aadf3806d31f384cc0",
+              "pdfSha256": "7d3cf3f95d101f99a619c9d347d5f9a91551e2eb2ba13272e7ff986e62b46121"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "a21b2c4bd59fe7e88d4b408b3caaadb972732aa5e37585fa84f7e5369d284b15",
+              "pdfSha256": "8fc6c9bec45735f369ccd3bf47c3486ce38b090a8106a22571263bb6390253b3"
+            },
+            "Redline as opened": {
+              "docxSha256": "622091e531502402901f4d8fc26646d9ec2b3cab414891911ffb0ed8d478a019",
+              "pdfSha256": "a8fce6f02e2f665c86143595500d7a1193400ef92cdc99ca63afa5a25f3f5478"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "02d73d7d11fe8936e1dc49eef73c5d6cce368520fedaf88a3de3186227ebc38d",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "4b8660a7e590821ea79b7b499237a9213202fbfa54c3bd25c1ad4476198d2577",
+              "pdfSha256": "7a5d2dadb21e0046009beec388e053091415c5f1bcb720f09730e3fdf3a052d1"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "8e5ac07d11da6933e93c850fd75aa0d29642e71363aeba9ebb96b0ab2c73f46d",
+              "pdfSha256": "480dae506c703d24ee1bd43d8ca71b5b0f722a197a39747635cc07131c80677c"
+            },
+            "Redline as opened": {
+              "docxSha256": "02d73d7d11fe8936e1dc49eef73c5d6cce368520fedaf88a3de3186227ebc38d",
+              "pdfSha256": "142e7bc41c8af99d5304f34a8ce625694ab70e204596e5e7ffc7d82d7027936c"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "02d73d7d11fe8936e1dc49eef73c5d6cce368520fedaf88a3de3186227ebc38d",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "9e88f44bf029ee16b32353dc69411564cd4d081eb120d6df286949d7314a7c10",
+              "pdfSha256": "4f60022741395625c4ff5e3c074f977c180e877e9719eef3403821a2ba853a8e"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "d7593776bb33fba31cdff7796b9a748e3a25c88c1f754793a2a46e278ae3858f",
+              "pdfSha256": "934cfc6f0d2b4e649d0a6a4663a01fbfb64db940e045549531c9ad1ba7b1ac74"
+            },
+            "Redline as opened": {
+              "docxSha256": "02d73d7d11fe8936e1dc49eef73c5d6cce368520fedaf88a3de3186227ebc38d",
+              "pdfSha256": "2d88bc15bb5f8d43647ef9f07af27af5851cb82a36db4e6a8e820ef890821f50"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-closer-in-place-control.png",
+      "screenshotSha256": "f00d5d623beb845b87d1ab1afd70ddf58e8e1d7cb7597a17a7efdcaf73dc4d39"
+    },
+    "redline-contents-closer-last-entry": {
+      "issue": "JSv4/Docxodus#1956",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "09ebf932091ba5b930e292aef91a7d1a1ef193709717c5cc6f4cab62b2ed7bee",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "d90df0f9c43a0d835eec3e00ad940a7ed9375eb9d1c7730443ae183db886be07",
+              "pdfSha256": "373e69f780b151ffd09ee0039f9ff8ceb680f25156674f2ed8f63a4e0514471b"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "0ed872ac35d58adbb7957b7069c60e7e9dcc80f18258d890b4057ad1b553efd8",
+              "pdfSha256": "5092b1dd1b16b1644f622c1839a9ebb4531bc9b2e227896178d49b951c61f8f8"
+            },
+            "Redline as opened": {
+              "docxSha256": "09ebf932091ba5b930e292aef91a7d1a1ef193709717c5cc6f4cab62b2ed7bee",
+              "pdfSha256": "2ae4432cc31585557af8ef1fe373f5086e7d7d0bb326e314d806b82a235ad8c7"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "diffs": {
+            "libreoffice-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -8,3 +8,5 @@",
+              " p|body/sdt0",
+              "-t|Fees and expenses\t3",
+              "+t|",
+              "+p|body",
+              "+t|Fees and expenses\tError: Reference source not found",
+              " p|body"
+            ]
+          },
+          "failedChecks": [
+            "libreoffice-rejected",
+            "assertion-field-nesting"
+          ],
+          "observed": {
+            "assertion-field-nesting:redline": [
+              {
+                "index": 15,
+                "part": "word/document.xml",
+                "problem": "end closes no field"
+              }
+            ]
+          },
+          "outputSha256": "33f4b0a80969463e36c83606e47c33d205d8e62dd2e6ba3e42c44c36aea71170",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "a5dedb9376ea3a6a359c026336fb82022d30ac4b747ad91c9d4386009dcd1e25",
+              "pdfSha256": "3a00e925b2327a1bb822efe55410250e17c12ddb77c8fc8956cda6eb0572e95d"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "5c3b31371c0a354c34e3d82e05d130259c04178bb59c143372edf13c2178e0b0",
+              "pdfSha256": "6fd5f7f66ce3afb7db88f08f1973fcd0ba829007a518b87559f70ba69c823466"
+            },
+            "Redline as opened": {
+              "docxSha256": "33f4b0a80969463e36c83606e47c33d205d8e62dd2e6ba3e42c44c36aea71170",
+              "pdfSha256": "f1e77f9b40f521ced88ec6bbe126a544e1a14c54540d550922ff793c0ad36f4e"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "diffs": {
+            "libreoffice-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -8,3 +8,5 @@",
+              " p|body/sdt0",
+              "-t|Fees and expenses\t3",
+              "+t|",
+              "+p|body",
+              "+t|Fees and expenses\tError: Reference source not found",
+              " p|body"
+            ]
+          },
+          "failedChecks": [
+            "libreoffice-rejected",
+            "assertion-field-nesting"
+          ],
+          "observed": {
+            "assertion-field-nesting:redline": [
+              {
+                "index": 15,
+                "part": "word/document.xml",
+                "problem": "end closes no field"
+              }
+            ]
+          },
+          "outputSha256": "33f4b0a80969463e36c83606e47c33d205d8e62dd2e6ba3e42c44c36aea71170",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "4525922783b2aa3d6e13d58b084d63a2f395a54221c467f95072c33ad30bebd9",
+              "pdfSha256": "fe6fac0670f9a1e6bf63f0dabaf72feac056aecf31331a6bd484160d70268d6b"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "081515c0b089ef99d84febf5971f4a8c35aceb3a3c5cf47583c09a7c7e200659",
+              "pdfSha256": "2a431e9c0cc1e334dafac8e49070c834142ce9778f20e2a796f29be054f0cadc"
+            },
+            "Redline as opened": {
+              "docxSha256": "33f4b0a80969463e36c83606e47c33d205d8e62dd2e6ba3e42c44c36aea71170",
+              "pdfSha256": "b1d6e259c73e236a168655b41ebfee78e853ecfd0f22adac38983323196dd4b6"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-closer-last-entry.png",
+      "screenshotSha256": "cc157fbbf1c1be3e6fe65a127320e02641a0451d43e6575777593fb0f5a39d58"
+    },
+    "redline-contents-opener-first-entry": {
+      "issue": "JSv4/Docxodus#1952",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "9f9d6b0c0356c833407e275eadb6e73201958e5823eb9d0182b44bc6c7f5c0d7",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "6b3f7ff085f9f46213fb548a27db20455d0124f4f14dcea4c373fd65d4d37096",
+              "pdfSha256": "f416202be4883c54a02ca5e8d962080136814532832021d56ed840c33535b4a1"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "6eaccfb2db7615328f61afae39031789f39aba983437d3ee73755b6250836c16",
+              "pdfSha256": "d166d0a76f11bca79762f784f16fe0b0ba73d6c119b2ddf0f4a22a527016c5b1"
+            },
+            "Redline as opened": {
+              "docxSha256": "9f9d6b0c0356c833407e275eadb6e73201958e5823eb9d0182b44bc6c7f5c0d7",
+              "pdfSha256": "a8d1473e2172614e5eea9f775b89307484683a02669518ef6ff524b12d4748a9"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-field-nesting"
+          ],
+          "observed": {
+            "assertion-field-nesting:redline": [
+              {
+                "part": "word/document.xml",
+                "problem": "1 fields never end"
+              }
+            ]
+          },
+          "outputSha256": "d97b4b5be9e898ae264014f3724584afd0e32c48b822efca82e8ae08d6e037a9",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "c3be6128a77be2ede271a0d2edbe61b9c5a0939d64abd4d38c43d71fd23d69ce",
+              "pdfSha256": "17e503976a9f2a4e71414d468f1e29990d5d3b5e807633c08f5d762045c4e49b"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "93f6adc74a57a51c37bd1fe65c714444f9b5d70732c61ceae5ac5ce4e5236c97",
+              "pdfSha256": "bb80a13ce08a3f917ee61d3aa1f28e051290934cde48441497078faf7688167f"
+            },
+            "Redline as opened": {
+              "docxSha256": "d97b4b5be9e898ae264014f3724584afd0e32c48b822efca82e8ae08d6e037a9",
+              "pdfSha256": "4d36a857f678b3cebd60fdf45411dd34dff35f2af43762ec98f914336c881446"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "88993962fe1fd118906e91ad9b17ac71cc9bef48986f063e1c7730f3fa26fa00",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "9dce9578297228e5fa09cc3af29869bfd73605fcf2e73ecb82e4ee85a047a9ea",
+              "pdfSha256": "acb780ca0ec5187f7450f9f1605bbf41b3bc8846835e5dd828973d48dc83d77d"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "2383aea4c61a856dc46d9940282a6268610a9e4a18e2427523f0f1ec1f3ac494",
+              "pdfSha256": "ede4ad6ac44f92fd52f860a099b681e32c3c187319276a545f76a5ff92d778f4"
+            },
+            "Redline as opened": {
+              "docxSha256": "88993962fe1fd118906e91ad9b17ac71cc9bef48986f063e1c7730f3fa26fa00",
+              "pdfSha256": "7811b9bd417163a8f591e405f343dcb4537e74f00e3bdb1b05a1132f3fea8e0e"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-opener-first-entry.png",
+      "screenshotSha256": "e4f38cd1a512605147d717647ba449e223b99e2b148ee357fa5e63ee7765e850"
+    },
+    "redline-contents-opener-in-place-control": {
+      "issue": "JSv4/Docxodus#1952",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "b7b581f7c41dbf547267c4eaff184045b232d89b43ac7cd9ba172222303fe282",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "db118b934eac3cf387228eea39d7f49111e6befe80dac6ea329e6902bb2e8092",
+              "pdfSha256": "4da24af8fe5dc05d566b25aa48ea0086c289c12f05081cbe449e72bc5b75238f"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "59590f0aae87d2857bdc93abca184fe0b38b608a4cdda113f82c6d61bbc2d6ec",
+              "pdfSha256": "3bada4c48058411f73b8b2ef7312c0573716fd429cc8b5c82811e312f1d4026d"
+            },
+            "Redline as opened": {
+              "docxSha256": "b7b581f7c41dbf547267c4eaff184045b232d89b43ac7cd9ba172222303fe282",
+              "pdfSha256": "880e7e618c5735128236116fda06458ecacff842551c20aabc787034ff6d2f8a"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "c837a6ca36d82c6acfe269958a8f977be19882625f1ca76026db663ef1dd7007",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "94013468156854e00111e430a18ca3afbb9524e075800081dad542c0540ec45e",
+              "pdfSha256": "068c3b56e10fb6f61672131d40754514148f697554e1207c93be44abbce2a0a8"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "8520de488bfe1c59c97d136015f6cf98264d36f3a58570e0eda343b0886425c6",
+              "pdfSha256": "92ad2eb0badc65ccc0cf712ab69059c88f8d0add79e6030b249f427e5ac0cb4b"
+            },
+            "Redline as opened": {
+              "docxSha256": "c837a6ca36d82c6acfe269958a8f977be19882625f1ca76026db663ef1dd7007",
+              "pdfSha256": "ef4f3174f4093196979de91bcc7961533bd2b3b2eb8bbb8906fc62ca5da659dd"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "c837a6ca36d82c6acfe269958a8f977be19882625f1ca76026db663ef1dd7007",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "855a353e3a294a180e4833f4ffa94e978f853c076fdf7ecdbd41633c0dc2e553",
+              "pdfSha256": "f47142d56481e7074ed6b8044882751bac602dfd76ffd03728fa243b56456410"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "5f1a9d906e416fdbca84063e0b958d639c7c818101cb77fde6801b37255f90d1",
+              "pdfSha256": "4beb8e67f4eecc9d59a62c0e2e80d14f248ba54367ee2569c704423cb2f386d1"
+            },
+            "Redline as opened": {
+              "docxSha256": "c837a6ca36d82c6acfe269958a8f977be19882625f1ca76026db663ef1dd7007",
+              "pdfSha256": "64fc355a1a9467efafa19ba1cc206e5d4d2b2659a42e7a1d77f78a616ad6eba4"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-opener-in-place-control.png",
+      "screenshotSha256": "02322425751c6ab7456de8af3ba802ef8b65ac2a44fc1b72618edfdf294eb7b4"
+    },
+    "redline-contents-opener-own-paragraph": {
+      "issue": "JSv4/Docxodus#1952",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "350103faa881efe24b52868264fe26bcf9f9edd3e6854363437b019c18d65c93",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "8b15bbab8dccfcdf56236a9ae1d7972c86fb6aa5833b46a5f4fe04c67a2a666f",
+              "pdfSha256": "7e22e470fed33fca22de1c6119dd143167a6a97dee68b92e423073e9b4665afb"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "537efe6f09c36ad863cb74d66221e047e0619ac6a71a6df949655c6e0645c77f",
+              "pdfSha256": "c42aae22d13ea838fa0f2d0c24d7aabce77f5790a2068d2f12cdbe4f297251e3"
+            },
+            "Redline as opened": {
+              "docxSha256": "350103faa881efe24b52868264fe26bcf9f9edd3e6854363437b019c18d65c93",
+              "pdfSha256": "261afa3f7be454f2d4cd4102ba32e277516ca303a2176111024ee2d559d9088b"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-field-nesting"
+          ],
+          "observed": {
+            "assertion-field-nesting:redline": [
+              {
+                "part": "word/document.xml",
+                "problem": "1 fields never end"
+              }
+            ]
+          },
+          "outputSha256": "b95bb3b613e8d9480a17e960ef8df8b8b2ccfbd7f9b4baa78ee6b42cb0270d0d",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e7ddaf600604e1f75603856ea781b22ba320224014add98fa851524ea385b236",
+              "pdfSha256": "da556b1a8d22c14a5582f931a42622bf1d3e55731eb69320bfeb4667ab2c0834"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "e7ddaf600604e1f75603856ea781b22ba320224014add98fa851524ea385b236",
+              "pdfSha256": "9d0c8435adfec394603ca1a6fec04412620addb9f895d3beecaef1d35d72481f"
+            },
+            "Redline as opened": {
+              "docxSha256": "b95bb3b613e8d9480a17e960ef8df8b8b2ccfbd7f9b4baa78ee6b42cb0270d0d",
+              "pdfSha256": "045265079025cb900b8a97dec03c21540c25cd99f07c2e360d399f81987b7769"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-field-nesting:redline": []
+          },
+          "outputSha256": "7abf2d11bc44520451250b734320582066e931a5961f3e0e1efb8f97cb679dbb",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e7dfd0db15611abd5405a47cfc4b5d5c145290236bd01b6bfbcbf9a48c0a66d0",
+              "pdfSha256": "53621e93973b8b8b918709299e0068af5702acfa491c84b2bf67ab15c298b8ee"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "806376bb89d0e202a90c2bc29a0d33a249dd97b845ee27611bc132d446566b1e",
+              "pdfSha256": "2ab6830617245e1a443f8eea24baaf7c33baa730342874d2be63d291e4d7e7ba"
+            },
+            "Redline as opened": {
+              "docxSha256": "7abf2d11bc44520451250b734320582066e931a5961f3e0e1efb8f97cb679dbb",
+              "pdfSha256": "ac7c92a536dbffe8ce4626929956f818a3018d04e3cd80fb8026dad63b59c792"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-opener-own-paragraph.png",
+      "screenshotSha256": "cd0bc0b03d8cd899312f9108819593a4cf64b14cb5e276f095a320649c336a83"
+    },
+    "redline-contents-rebuilt-bookmark-names": {
+      "issue": "JSv4/Docxodus#1953",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "09a07ec04b192b37ccefaf687e385761558acd44b1b4ad36dcd6f4753d97d198",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "8f57986b723cb8400c6b0bff04b0a85a054911db4d32a5412919a2b63c7e9c36",
+              "pdfSha256": "dd7e20710c320dc19927967b8d7831e9f2b6b41afd9d56efd44dec03381177f2"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "8f57986b723cb8400c6b0bff04b0a85a054911db4d32a5412919a2b63c7e9c36",
+              "pdfSha256": "d84255537b3696f3751a09c826d779e4e28e6a702a579fcc1d263b7958503780"
+            },
+            "Redline as opened": {
+              "docxSha256": "09a07ec04b192b37ccefaf687e385761558acd44b1b4ad36dcd6f4753d97d198",
+              "pdfSha256": "bcbd56322681eb5e4a63fa15135977571809d2e6427e54d24ecfed090596653b"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "diffs": {
+            "markup-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -23,5 +23,3 @@",
+              " p|body|",
+              "-m|bookmark-start:_Toc100",
+              " t|Scope of the services",
+              "-m|bookmark-end:_Toc100",
+              " p|body|",
+              "@@ -29,5 +27,3 @@",
+              " p|body|",
+              "-m|bookmark-start:_Toc101",
+              " t|Term of the agreement",
+              "-m|bookmark-end:_Toc101",
+              " p|body|"
+            ]
+          },
+          "failedChecks": [
+            "markup-rejected",
+            "assertion-bookmark-names"
+          ],
+          "observed": {
+            "assertion-bookmark-names:redline": [
+              {
+                "kind": "field",
+                "part": "word/document.xml",
+                "reference": "_Toc100"
+              },
+              {
+                "kind": "field",
+                "part": "word/document.xml",
+                "reference": "_Toc101"
+              }
+            ]
+          },
+          "outputSha256": "956ad22679f607f2cbb1a52b1a906f63ea59281c4a48cb596d072af968e6f6be",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "0d17a7457072ab38d98e99c6b882466c598556465d4b2d299ab846a48f1b8da8",
+              "pdfSha256": "891cfd977489e2f3391207a8871e5bf979e1e8df9849106d9a73637ee16bd7fa"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "a753dce56dc6c6108f802bf8452c556103d976c57e9a07e57735b6d3cde666b1",
+              "pdfSha256": "af163ebefa64f3efe98a699155547c766e8c637a9b94825e1d96d305fef36319"
+            },
+            "Redline as opened": {
+              "docxSha256": "956ad22679f607f2cbb1a52b1a906f63ea59281c4a48cb596d072af968e6f6be",
+              "pdfSha256": "a7321416f10a58b5e5fe1b2e2e6b162141beb69eb9efdd5a02545235bf62c760"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "3a7a9e8a203feb5b370bff71360ac805b6598dbdb9ee4436d572c794abd104b5",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e33f9e3e3616fa7cea6ae9d56feeaa37cd17c6c6caaf230220e98d1367fdecac",
+              "pdfSha256": "ddb631166d966d23339b4000677a4261d24d599a9b79a034f3516b1886dd8a7e"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "8382c1d5027d17b1dbb35aa835fb5c306c630e86eab0514a614b2adab2d36bed",
+              "pdfSha256": "f7025f71b767b6f94d8fe812548b101385c3bca4f33109ab1366346ca44a41a9"
+            },
+            "Redline as opened": {
+              "docxSha256": "3a7a9e8a203feb5b370bff71360ac805b6598dbdb9ee4436d572c794abd104b5",
+              "pdfSha256": "9bf484df8cc932fa80b9092f900185b192fae31cb6ace657f5fe37e04101f549"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-rebuilt-bookmark-names.png",
+      "screenshotSha256": "16f365e53792f685dbc940827b9f8dfcc04a142c298e6e1b7db410b5e07223dd"
+    },
+    "redline-contents-rebuilt-same-names-control": {
+      "issue": "JSv4/Docxodus#1953",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "c1c4dd0585d5cc9a029c1c895ce3038537013f1ce094f8dc487f378398b72304",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "b04f329b75b4e115976745027d0822fd25ff37444c3335b008bfdf99899733ef",
+              "pdfSha256": "e91cbbe28e515bd350698630ac1399b3f3694e87a4d273ea9d431d022d36aabf"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "c523219b2cd86ed163a2b165ef2f0d5978dd7b0fa4d5468892925b477784f0a5",
+              "pdfSha256": "3a118c20946b299b6a7acf7dd2d87b63d83af8438b0d97aced6205ef3a09e14b"
+            },
+            "Redline as opened": {
+              "docxSha256": "c1c4dd0585d5cc9a029c1c895ce3038537013f1ce094f8dc487f378398b72304",
+              "pdfSha256": "3d58d499512314df36bf415f96fe23cbf216140d7771044c5bcda1f2302d5c3e"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "0ea0f79931b0c30449fade76cd889079fedc0ccd52d57b1278301728bc7fca65",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "625b015c79e4589551a5d2f0df2a7291436b1a1395a79357b0ad2e74b63e2eef",
+              "pdfSha256": "4898fcf32e677dce9f95508c35f0f83bfbc0047d724f136995ea9d1e37705b3a"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "0b9b1982d059ca67803a6fd48207fcf4aafd009c5d02b9f570cc7b4dbe684db4",
+              "pdfSha256": "021ea7721c0cf3a9346b374e7dc6360693d79375a3b16509609bcbf4da9bfab4"
+            },
+            "Redline as opened": {
+              "docxSha256": "0ea0f79931b0c30449fade76cd889079fedc0ccd52d57b1278301728bc7fca65",
+              "pdfSha256": "42111f550e093f81cc64185f64d08aac91d9938a3fedc61a1367cac6554de92d"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-bookmark-names:redline": []
+          },
+          "outputSha256": "0ea0f79931b0c30449fade76cd889079fedc0ccd52d57b1278301728bc7fca65",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "d21063b911ef5aeb85566d7471f5dc4bc2d42786ce63b9f909823d08d1e1a1bf",
+              "pdfSha256": "7b3bbce1c82a417f07498f2b42075deb60d10b7940a71ca809918641c267e215"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "3527e4e44f6f742a28bde5daad4409feecccf7c3b96fc4a30ea755c76d68a172",
+              "pdfSha256": "59fdb0916cf1653b9d02dcb1189e69f65e343eb0c0f47f8b2f52964dc3376c4d"
+            },
+            "Redline as opened": {
+              "docxSha256": "0ea0f79931b0c30449fade76cd889079fedc0ccd52d57b1278301728bc7fca65",
+              "pdfSha256": "fea723a599ba18018612da685f9161a31d4d3c88d057c1fdccfb8259c477a064"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-contents-rebuilt-same-names-control.png",
+      "screenshotSha256": "5ce8a9ec20ca1fbbae9863b32d2b550a580d3d147394316edf0dc0df171bef36"
+    },
+    "redline-rewritten-definitions": {
+      "issue": "JSv4/Docxodus#1941",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-revision-count:redline": 2
+          },
+          "outputSha256": "5a861e030bd560f310ac800dd12bd7f7b1c0d46e9822970a06f74559e8620e55",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "4bd056e14ac3674339c9f1d4c33ad690abf3a819057dd2718c2c986ddb961f0b",
+              "pdfSha256": "ab4e903bd3d49ad4bd4df49669877693be8f31294e5bb85556fc57581d81c9eb"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "e87fc3088c66be6019289e90bd4fe827b1455f7463680465a1640aa451c518a3",
+              "pdfSha256": "cf2c5ba884e2ea10ab7bc73f95dd83444fd245d1a9765443e1abf1a9be2407fe"
+            },
+            "Redline as opened": {
+              "docxSha256": "5a861e030bd560f310ac800dd12bd7f7b1c0d46e9822970a06f74559e8620e55",
+              "pdfSha256": "127c9012895f29235f92c197dc14844017cd7c0d81d5048bf2715a9a76c4be2d"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [
+            "assertion-revision-count"
+          ],
+          "observed": {
+            "assertion-revision-count:redline": 7
+          },
+          "outputSha256": "605082e1fd975f1e8e8a201f7ef81cc62365b09a83dfc56813dc3bc042f69724",
+          "score": 0.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e460c1340121ea4e770de6cdf7adb29a95908cfa8a2c163d1c7b1e17eba89f27",
+              "pdfSha256": "94cf7b7d27bdb996e7aff16d6d0708504104b86a91edfb15bc1082d08c536cdf"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "2356c12f5a513b690596ea10aeb69d51f47be47036db052e6355361cad2ea8cc",
+              "pdfSha256": "a62a0c2da0b77c6c80056d44f05c6efd95c2f66a4fde270d8829b0b935f59dd8"
+            },
+            "Redline as opened": {
+              "docxSha256": "605082e1fd975f1e8e8a201f7ef81cc62365b09a83dfc56813dc3bc042f69724",
+              "pdfSha256": "a00fcc4da5d381ce0db201662ce2a3114939cd193d089226170246d7d6e26c84"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-revision-count:redline": 2
+          },
+          "outputSha256": "2fedf9b0e82d14a7e3d5681b72bb72e3d5ac43acd9897df8c9793efd3aaff284",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "0d66e90e66334dbcaf870363b82a44fe9286621cfc65dcc9efea7b06404fcf49",
+              "pdfSha256": "bf313fa5f430a34e79574be479cd93ce252ce1fbfa7f1864d0774bb7379eb05d"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "dc2faf8899ad52e591e99e9a8c3c189d8ba7c49b277b656cdb352967ff85a746",
+              "pdfSha256": "865ea4d0ff82b1d8450e5b1111660f4fe96735d379ae06538a1f05815271d181"
+            },
+            "Redline as opened": {
+              "docxSha256": "2fedf9b0e82d14a7e3d5681b72bb72e3d5ac43acd9897df8c9793efd3aaff284",
+              "pdfSha256": "67d997273dc1eed7cfc2836645731e13044b2cb0800b91c2e1cc5b1eac9ade22"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-rewritten-definitions.png",
+      "screenshotSha256": "ddc205a72282bf781bea3c6dd186a9ffc8c1df928d4a9a378726263b5398c96c"
+    },
+    "redline-rewritten-definitions-control": {
+      "issue": "JSv4/Docxodus#1941",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "failedChecks": [],
+          "observed": {
+            "assertion-revision-count:redline": 2
+          },
+          "outputSha256": "e5c1cd9ba88f975f682749d3dbc9aaab4e3e6b0f0d0f50b3892e6ca0bfc9a46f",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "e449b6a65395c455e932cbc4ee2854a89a372b61445f715cd04a1980073f5917",
+              "pdfSha256": "ac05e629a310bb759aea35e096deea629b5ef295b7a2dce73ed0c39dcf035462"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "69e21e1b91cca1f793788230cfedeef84dcdc7774960967a60251b5b9b93571f",
+              "pdfSha256": "533bf904150f7779a8e113b44f8b1313b62f7edc4e61bcda9ad628f8bf2b51e6"
+            },
+            "Redline as opened": {
+              "docxSha256": "e5c1cd9ba88f975f682749d3dbc9aaab4e3e6b0f0d0f50b3892e6ca0bfc9a46f",
+              "pdfSha256": "5ca37f000a85d98f51bfd762ae67ec68c3cb29825338a2d35219a9e143baf947"
+            }
+          }
+        },
+        "Before": {
+          "commit": "99ed626e875f0b48c9a58b540eaaed974e26138a",
+          "failedChecks": [],
+          "observed": {
+            "assertion-revision-count:redline": 2
+          },
+          "outputSha256": "f85990c4b44ef318b4f3baadd122591d2ce8c2bdd6919854dc91ec42274c4fc1",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "1f7121f3d41a20345d949c4860f5eac25cdba8e5f993634e01acb054ab89d67b",
+              "pdfSha256": "4c8551d0e19d22be80757988314a59f3d0152c89b2153b59e7fe5724cbe00d6c"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "315e5f815015a3874c17be9347a80b55244774e71e734bb246e7bd8311c2c8ee",
+              "pdfSha256": "840a2778451b8ea882d599cc532345e345d00e068135be327f773383503a7e15"
+            },
+            "Redline as opened": {
+              "docxSha256": "f85990c4b44ef318b4f3baadd122591d2ce8c2bdd6919854dc91ec42274c4fc1",
+              "pdfSha256": "08a5cecddd7267d371559e6c514a67c5e143c1209e49c631a4d7d5ff8aa551ad"
+            }
+          }
+        },
+        "Fixed": {
+          "commit": "94150efa4c884cb2291d151699c4cbf20afda203",
+          "failedChecks": [],
+          "observed": {
+            "assertion-revision-count:redline": 2
+          },
+          "outputSha256": "f85990c4b44ef318b4f3baadd122591d2ce8c2bdd6919854dc91ec42274c4fc1",
+          "score": 100.0,
+          "views": {
+            "LibreOffice Accept All": {
+              "docxSha256": "9be15f7ea459d885c3c1aa57f24af4a81eb331165ec3a8165859b4d2cb216cf6",
+              "pdfSha256": "31cd01eb515f2a4cc1d809819a5df522ba5a26ad6b20d112cfd4c5159d145c48"
+            },
+            "LibreOffice Reject All": {
+              "docxSha256": "358ff788958e4363c40b25c8366b7ac2754ebbabeca8bfa30439d8eeac7f04e9",
+              "pdfSha256": "9c3fcdbbdd19f5589c5b4e321954c6e47224a5dfa0b59ab52da800d47f29aa73"
+            },
+            "Redline as opened": {
+              "docxSha256": "f85990c4b44ef318b4f3baadd122591d2ce8c2bdd6919854dc91ec42274c4fc1",
+              "pdfSha256": "4b58ba6910dfe713269547bf4028386a6340e1176d34cfff215cfdc8d97658c3"
+            }
+          }
+        }
+      },
+      "screenshot": "redline-rewritten-definitions-control.png",
+      "screenshotSha256": "df5ddb6b9217d0c3f2f364d1e91b2d371d36f837e3ff5d8edc7a58102899155b"
+    }
+  },
+  "composeSha256": "b2e93889f16584b81f89ef45ddd20c2c1cd3ee345dbf033e41c8cbf854d105b8",
+  "libreoffice": "LibreOffice 25.8.7.3 580(Build:3)",
+  "metric": 41,
+  "schema": 1,
+  "scope": "Focused runs of the sixteen new cases only; not a suite score. No reference application capture.",
+  "suite": "redline-v66"
+}
