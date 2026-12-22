@@ -2110,11 +2110,313 @@
         "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
       },
       "sha256": "c8515dee28169988a3c0ba66db736a891c03fe9a44438fee39c37e6f894d2864"
+    },
+    {
+      "action": "enter-over-text-after-citation",
+      "control": false,
+      "expected": {
+        "cited": [
+          "Signal the pilot^",
+          "pennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilot",
+          "pennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "enter-over-text-after-citation",
+      "input": "fixtures/editor/enter-over-text-after-citation.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "extend",
+          "Hoist the "
+        ],
+        [
+          "press",
+          "Enter"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "895b10785e10d8b0d80d586e1d0d781034b96881230dbb3eec249f8b2243d203"
+    },
+    {
+      "action": "type-over-text-after-citation",
+      "control": false,
+      "expected": {
+        "cited": [
+          "Signal the pilot^Xpennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilotXpennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "type-over-text-after-citation",
+      "input": "fixtures/editor/type-over-text-after-citation.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "extend",
+          "Hoist the "
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "895b10785e10d8b0d80d586e1d0d781034b96881230dbb3eec249f8b2243d203"
+    },
+    {
+      "action": "type-after-deletion-after-citation",
+      "control": false,
+      "expected": {
+        "cited": [
+          "Signal the pilot^X",
+          "Hoist the pennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilotX",
+          "Hoist the pennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "type-after-deletion-after-citation",
+      "input": "fixtures/editor/type-after-deletion-after-citation.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "select",
+          " at dusk."
+        ],
+        [
+          "press",
+          "Delete"
+        ],
+        [
+          "caret",
+          "at",
+          "Hoist"
+        ],
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "6fd1006ae354b86e91d1e343fcb371cfad0262eb02390e64afec72070c1fa434"
+    },
+    {
+      "action": "enter-over-text-after-citation",
+      "control": true,
+      "expected": {
+        "cited": [
+          "Signal^ the pilot",
+          "pennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilot",
+          "pennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "enter-over-text-after-citation-control",
+      "input": "fixtures/editor/enter-over-text-after-citation-control.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "extend",
+          "Hoist the "
+        ],
+        [
+          "press",
+          "Enter"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "f454b91d9dc14a9039ed2661e8f99204dcedb95fd5e643257fa697a93b378e0d"
+    },
+    {
+      "action": "type-over-text-after-citation",
+      "control": true,
+      "expected": {
+        "cited": [
+          "Signal^ the pilotXpennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilotXpennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "type-over-text-after-citation-control",
+      "input": "fixtures/editor/type-over-text-after-citation-control.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "extend",
+          "Hoist the "
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "f454b91d9dc14a9039ed2661e8f99204dcedb95fd5e643257fa697a93b378e0d"
+    },
+    {
+      "action": "type-after-deletion-after-citation",
+      "control": true,
+      "expected": {
+        "cited": [
+          "Signal^ the pilotX",
+          "Hoist the pennant at dawn."
+        ],
+        "insertions": 0,
+        "marked": [
+          "Signal the pilotX",
+          "Hoist the pennant at dawn."
+        ],
+        "noteText": " Flown from the main mast.",
+        "notes": 1,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "type-after-deletion-after-citation-control",
+      "input": "fixtures/editor/type-after-deletion-after-citation-control.docx",
+      "issue": "JSv4/Docxodus#1958",
+      "keys": [
+        [
+          "select",
+          " at dusk."
+        ],
+        [
+          "press",
+          "Delete"
+        ],
+        [
+          "caret",
+          "at",
+          "Hoist"
+        ],
+        [
+          "caret",
+          "at",
+          "Signal"
+        ],
+        [
+          "press",
+          "End"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "c2da9300e0840f3d21a2d21012060e1d941d3917a5a5d80406867b777ff62dd5"
     }
   ],
-  "generatorSha256": "bb197355ac39bd6d0c959c7fca9b1faa146aefb50f379854728f587329865d56",
+  "generatorSha256": "054c550b81a8f9584ad00a681ed1155c239abcc7ff8817c83f594edd6d8508d9",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v5",
-  "version": 5
+  "suite": "editor-ui-v6",
+  "version": 6
 }

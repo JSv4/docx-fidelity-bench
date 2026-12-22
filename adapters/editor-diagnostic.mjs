@@ -39,7 +39,8 @@ try {
     const page = await browser.newPage({ viewport: { width: 1250, height: 950 } });
     // Collapse the caret, as a click there would, just before content (at the end of the text node that precedes it:
     // 'before'), just after it (at the start of the text node that follows it: 'after') or just after the first
-    // occurrence of some text ('at'; empty text is the start of the paragraph's first text node), in the first editable
+    // occurrence of some text ('at'; empty text is the start of the paragraph's first text node, or of the paragraph when it
+    // holds none), in the first editable
     // paragraph that holds such a node.
     const caret = ([side, text]) => page.evaluate(({ side, text }) => {
       for (const p of window.editorDiagnostic.ribbon.surface.querySelectorAll('[data-anchor][contenteditable="true"]')) {
@@ -50,6 +51,8 @@ try {
             : side === 'at' && value.includes(text) ? value.indexOf(text) + text.length : -1;
           if (offset >= 0) { p.focus(); window.getSelection().collapse(node, offset); return; }
         }
+        // v6: Docxodus now draws an empty paragraph without a text node; its start is the paragraph's own.
+        if (side === 'at' && !text) { p.focus(); window.getSelection().collapse(p, 0); return; }
       }
       throw new Error('Fixture text for the caret was not rendered');
     }, { side, text });
@@ -186,7 +189,9 @@ try {
         }
         await page.evaluate(() => document.activeElement?.blur());
       } else if (item.action === 'note-enter' || item.action === 'enter-before-deletion' || item.action === 'bold-collapsed-caret'
-          || item.action === 'tab-before-atom' || item.action === 'list-number-click' || item.action === 'list-citation-delete') {
+          || item.action === 'tab-before-atom' || item.action === 'list-number-click' || item.action === 'list-citation-delete'
+          || item.action === 'enter-over-text-after-citation' || item.action === 'type-over-text-after-citation'
+          || item.action === 'type-after-deletion-after-citation') {
         // v5: the declared steps, in order: a caret placed as a click would place it, a selection of the first
         // occurrence of some text, key presses, typing, and real mouse clicks; then the caret leaves the paragraph.
         for (const [kind, ...args] of item.keys) {
@@ -206,6 +211,16 @@ try {
                 }
               }
               throw new Error('Fixture text for the selection was not rendered');
+            }, args[0]);
+          } else if (kind === 'extend') {
+            // v6: extend the selection from the caret to the end of the first occurrence of some text.
+            await page.evaluate(text => {
+              const walker = document.createTreeWalker(window.editorDiagnostic.ribbon.surface, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const at = node.textContent.indexOf(text);
+                if (at >= 0) { window.getSelection().extend(node, at + text.length); return; }
+              }
+              throw new Error('Fixture text to extend the selection to was not rendered');
             }, args[0]);
           } else if (kind === 'click') {
             // 'number': the list number of the block holding the text; 'start': the left edge of the text's first letter,

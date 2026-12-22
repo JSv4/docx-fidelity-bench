@@ -1,3 +1,11 @@
+The six redline cases for Docxodus #1957 and the six editor cases for #1958 contain original boat-hire and harbour
+text, bookmarks, a footnote and literal OOXML authored in `bench/redline_fixtures.py` and `bench/editor_fixtures.py`. No
+product fixture, test, helper, document, image or font program is imported, and no document, script or patch from the
+issues or their fixes was used. The twelve screenshot sheets in
+`docs/results/moved-bookmarks-and-citation-replacements/` show LibreOffice PDFs of Docxodus outputs and the authored
+redlines made from those cases, and the shipped editor's own page in Chromium, composed by that folder's `Compose.py`; no
+Word output is included.
+
 The sixteen redline cases for Docxodus #1941, #1949, #1951, #1952, #1953 and #1956 contain original pilot-boarding, safety-drill,
 supply-agreement and services-contract text, list and style definitions, table-of-contents fields, hyperlinks and
 bookmarks, and literal OOXML authored in `bench/redline_fixtures.py`. No product fixture, test, helper, document, image

@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v66', 'version': 66}
+SUITE = {'id': 'redline-v67', 'version': 67}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -435,6 +435,7 @@ def generate():
     contents_openers(corpus)
     reworded_bookmarked_headings(corpus)
     rebuilt_contents_bookmarks(corpus)
+    moved_bookmarks(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5234,3 +5235,63 @@ def rebuilt_contents_bookmarks(corpus):
                        document(original, headings), document(right_names, right_titles), redline,
                        [{'type': 'bookmark-names', 'version': 1, 'scope': 'redline'},
                         untracked('Contents', 'Section 1 sets out the scope.', CLOSING)])
+
+
+HIRE_TERMS = ['Boat hire terms', 'The deposit is paid on the day of booking.', 'The skiff is returned by dusk on the last day.',
+              'The oars are counted on return.']
+
+
+def moved_bookmarks(corpus):
+    """The revision has a bookmark on other text than the original, and each endpoint must have it where its document
+    does (Docxodus #1957).
+
+    A bookmark takes no room in the text, so a comparison that aligns text says nothing about it. In these shapes
+    Docxodus `2600ce65` kept one document's range for both views: the revised one in the two comparisons, the original's
+    in the consolidation. A correct redline inserts the revised range and deletes the original's. The round trips compare
+    bookmark names and positions. Each control makes the same text edit and leaves the bookmark where it was, once: only
+    there does the name stay unique in the stored redline, so only the controls declare `bookmark-names`."""
+    once = [{'type': 'bookmark-names', 'version': 1, 'scope': 'redline'}]
+
+    def document(marked, edits, moved=None, rev=None, marker='Bench'):
+        """`marked`: the first and last paragraph the bookmark covers; `edits`: {paragraph: (old, new, author)}, tracked
+        by `rev`; `moved`: in the redline, the range `marker` gives the bookmark instead."""
+        def mark(start, index):
+            old, new = (bookmark(start, i, '_RefDeposit') if span and span[0 if start else 1] == index else ''
+                        for i, span in ((1, marked), (2, moved)))
+            if not moved:
+                return old
+            return (rev.dele(old, marker) if old else '') + (rev.ins(new, marker) if new else '')
+
+        def words(index, text):
+            if index not in edits:
+                return t(text)
+            old, new, author = edits[index]
+            head, tail = text.split(old)
+            return t(head) + (rev.dele(t(old), author) + rev.ins(t(new), author) if rev else t(new)) + t(tail)
+        return dict(body=''.join(p(mark(True, i) + words(i, text) + mark(False, i)) for i, text in enumerate(HIRE_TERMS)) + p(t(CLOSING)))
+
+    dusk, oars = {2: ('dusk', 'noon', 'Bench')}, {3: ('counted', 'checked', 'Bench')}
+    for case_id, edits, moved, label, unchanged in [
+            ('redline-bookmark-moved-to-edited-clause', dusk, (2, 2), 'moves to the next clause, one word of which is replaced', 3),
+            ('redline-bookmark-grown-into-next-clause', oars, (1, 2), 'grows into the next clause, and one word of a later clause is replaced', 2)]:
+        for control in (False, True):
+            after = (1, 1) if control else moved
+            corpus.compare(case_id + ('-control' if control else ''), 'bookmarks', 'control' if control else 'reproducer', 'JSv4/Docxodus#1957',
+                           "A clause's bookmark " + (label if not control else 'stays, and one word of a later clause is replaced'),
+                           document((1, 1), {}), document(after, edits),
+                           document((1, 1), edits, None if control else moved, Revisions()),
+                           [untracked(HIRE_TERMS[0], HIRE_TERMS[1], HIRE_TERMS[unchanged], CLOSING)] + (once if control else []))
+
+    oars = {3: ('counted', 'checked', 'Reviewer1')}
+    for control in (False, True):
+        case_id = 'redline-consolidate-bookmark-moved' + ('-control' if control else '')
+        after = (1, 1) if control else (2, 2)
+        second = {0: ('hire', 'loan', 'Reviewer2')}
+        base, one, two, merged = (corpus.file(case_id, role, **document(marked, edits)) for role, marked, edits in [
+            ('base', (1, 1), {}), ('reviewer1', (1, 1), oars), ('reviewer2', after, second), ('merged', after, oars | second)])
+        authored = corpus.file(case_id, 'authored-redline', **document((1, 1), oars | second, None if control else after, Revisions(), 'Reviewer2'))
+        corpus.add(case_id, 'consolidate', 'control' if control else 'reproducer', 'JSv4/Docxodus#1957',
+                   'Two reviewers: the first rewords the last clause, the second rewords the title and '
+                   + ('leaves a clause\'s bookmark where it is' if control else 'moves a clause\'s bookmark to the next clause'), 'consolidate',
+                   [dict(base, role='base'), dict(one, role='reviewer', author='Reviewer1'), dict(two, role='reviewer', author='Reviewer2')],
+                   {'accepted': merged, 'rejected': base}, authored, [untracked(HIRE_TERMS[1], HIRE_TERMS[2], CLOSING)] + (once if control else []))

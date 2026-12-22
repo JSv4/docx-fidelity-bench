@@ -1,3 +1,18 @@
+`redline-v67` adds six comparison cases for one Docxodus defect, and `editor-ui-v6` six browser cases for another. Each
+reproducer has a control that differs only in the defect's trigger:
+- **A bookmark on other text than before** ([#1957](https://github.com/JSv4/Docxodus/issues/1957)):
+  `redline-bookmark-moved-to-edited-clause`, `redline-bookmark-grown-into-next-clause` and
+  `redline-consolidate-bookmark-moved` (one of two reviewers moves it) require Accept All to give the revised range and
+  Reject All the original one (controls: the same text edits, the bookmark where it was).
+- **Text replaced right after a note citation** ([#1958](https://github.com/JSv4/Docxodus/issues/1958)):
+  `enter-over-text-after-citation` and `type-over-text-after-citation` select from a citation that ends a paragraph into
+  the next one, and `type-after-deletion-after-citation` types where the words after a citation were deleted; each requires
+  the citation to stay before the new text (controls: the note is cited two words earlier).
+
+Docxodus `main` 2600ce65 fails the six reproducers and passes the six controls; 5bec9f0b, the head of the unmerged fixes,
+passes all twelve. All earlier inputs and case assertions are unchanged. See [the measured outcomes and labelled
+screenshots](docs/results/moved-bookmarks-and-citation-replacements/README.md).
+
 `redline-v66` adds sixteen comparison cases, eight reproducers and eight controls, for six Docxodus comparison
 defects, and three checks of what neither round trip sees (metric contract 41): `field-nesting` and `bookmark-names`
 read the redline as stored, every insertion and deletion still in it, and `list-starts` reads each endpoint's list
@@ -732,8 +747,8 @@ font names from produced PDFs and keeps missing-font warnings and verification s
 An additional [unweighted editor browser diagnostic](docs/editor/README.md) covers review
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
 reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
-line-break, list and paste inputs, `editor-ui-v4` twenty-six picture, field, link and citation inputs and
-`editor-ui-v5` twelve key and click inputs, above).
+line-break, list and paste inputs, `editor-ui-v4` twenty-six picture, field, link and citation inputs,
+`editor-ui-v5` twelve key and click inputs and `editor-ui-v6` six citation inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.
