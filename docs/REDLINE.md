@@ -2,7 +2,7 @@
 
 The redline track measures document comparison, not rendering. A candidate receives authored inputs and returns one package: a redline for a two-way comparison (`compare`) or an N-way consolidation (`consolidate`), or a resolved document for a revision operation (`reject`, `accept`). The benchmark then asks one question of that package: do its tracked changes reproduce the declared documents exactly, and is the package sound?
 
-The suite is `redline-v66`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
+The suite is `redline-v67`, in `fixtures/redline/manifest.json`. It is separate from the PDF suite and has its own version, digest and results. Like the PDF track it is report-only: CI records the measurement but gates nothing.
 
 ## Cases
 
@@ -1529,3 +1529,27 @@ table of contents (opened in its first entry, ended in its last, `_Toc` bookmark
 definition per list), that is taken from the issues and the shapes Word documents are known to take; no Word output
 was captured for these cases.
 [Measured outcomes](results/stored-fields-bookmarks-and-list-restarts/README.md).
+
+## Bookmarks on other text than before (Docxodus #1957)
+
+`redline-v67` adds three reproducers and three controls. In each reproducer a clause's bookmark marks other text
+in the revision than in the original, and the text around it is edited too:
+
+- `redline-bookmark-moved-to-edited-clause`: the bookmark moves to the next clause, one word of which is replaced;
+- `redline-bookmark-grown-into-next-clause`: it grows to cover the next clause as well, and a later clause is edited;
+- `redline-consolidate-bookmark-moved`: of two reviewers, the first edits the last clause; the second edits the title and
+  moves the bookmark.
+
+Each control makes the same text edit and leaves the bookmark where it was. Accept All must give the revised document's
+bookmark, Reject All the original's, and in the third pair each reviewer's own view that reviewer's: the round trips
+already compare bookmark names and positions, so no check is new. A bookmark takes no room in the text, so a comparison
+that aligns text alone does not see the move. `2600ce65` keeps one of the two ranges only, for both views.
+
+The authored redlines insert the revised range and delete the original's, with `w:ins` and `w:del` around the markers.
+Both carry the bookmark's name, and no single range serves both views, so the reproducers do not declare `bookmark-names`,
+which allows a name once in the stored redline. The controls do: a redline that tracks the bookmark there, where it did
+not move, fails. LibreOffice does not track bookmarks; its comparisons read the text only.
+
+Not cased: a bookmark that moves between unchanged paragraphs, which `2600ce65` already tracks; one that moves into a note,
+a cell or a text box; and two reviewers who move the same bookmark.
+[Measured outcomes](results/moved-bookmarks-and-citation-replacements/README.md).

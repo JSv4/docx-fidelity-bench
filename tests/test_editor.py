@@ -30,7 +30,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(32, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(35, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -530,7 +530,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         self.assertFalse(dropped['notes'])
 
     def test_key_pairs_differ_only_in_their_trigger(self):
-        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c}
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c and c['issue'] != 'JSv4/Docxodus#1958'}
         self.assertEqual(12, len(cases))
         self.assertEqual({c['issue'] for c in cases.values()},
                          {f'JSv4/Docxodus#{n}' for n in (1924, 1925, 1926, 1927, 1928)})
@@ -544,6 +544,27 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         self.assertEqual(editor_fixtures._signals(True)['body'].replace(editor_fixtures.ITEM, '', 1), editor_fixtures._signals(False)['body'])
         self.assertEqual(cases['enter-before-deletion-control']['keys'],
                          cases['enter-before-deletion']['keys'][:1] + [['press', 'End']] + cases['enter-before-deletion']['keys'][1:])
+
+    def test_a_citation_a_split_or_typed_text_moved_fails(self):
+        cite, note, para, run = editor_fixtures._cite, editor_fixtures._note, editor_fixtures.para, editor_fixtures.run
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if c.get('issue') == 'JSv4/Docxodus#1958'}
+        self.assertEqual(6, len(cases))
+        def failed(case_id, *paragraphs, words='Flown from the main mast.'):
+            checks = self._keys(case_id, body=''.join(para(runs=runs) for runs in paragraphs), footnote_list=[(1, note(words))])[1]
+            return [name for name, passed in checks.items() if not passed]
+        pilot, pennant = run('Signal the pilot'), run('pennant at dawn.')
+        entered, typed = 'enter-over-text-after-citation', 'type-over-text-after-citation'
+        self.assertEqual([], failed(entered, pilot + cite(1), pennant))
+        self.assertEqual(['cited'], failed(entered, pilot, cite(1) + pennant))
+        self.assertEqual(['marked'], failed(entered, pilot + cite(1), '<w:r><w:br/></w:r>' + pennant))
+        self.assertEqual(['noteText'], failed(entered, pilot + cite(1), pennant, words=''))
+        self.assertEqual([], failed(typed, pilot + cite(1) + run('X') + pennant))
+        self.assertEqual(['cited'], failed(typed, pilot + run('X') + cite(1) + pennant))
+        raised = run('X').replace('<w:t', '<w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t', 1)
+        self.assertEqual(['cited'], failed(typed, pilot + cite(1) + raised + pennant))
+        for cid in [c for c in cases if not c.endswith('-control')]:
+            # The same keys; only where the first paragraph cites its note differs.
+            self.assertEqual(cases[cid]['keys'], cases[cid + '-control']['keys'])
 
 
 if __name__ == '__main__':

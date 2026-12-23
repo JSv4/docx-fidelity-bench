@@ -72,6 +72,13 @@ def package_facts(path):
         return ''.join(out)
     markers = {'moveFromRangeStart', 'moveFromRangeEnd', 'customXmlInsRangeStart', 'customXmlInsRangeEnd'}
     edits = edit_facts(document, targets)
+    # v6: each body paragraph's own text, with a ^ for each note citation and ^( ) around other raised text, so a citation
+    # a split moved shows, and so does typed text that took its raised format.
+    citation = {W + 'footnoteReference', W + 'endnoteReference'}
+    def cited(run):
+        out = ''.join('^' if node.tag in citation else node.text or '' for node in run if node.tag in {W + 't', *citation})
+        raised = run.find(f'{W}rPr/{W}vertAlign[@{W}val="superscript"]') is not None and out.strip('^')
+        return f'^({out})' if raised else out
     return {'text': ''.join(text), 'tabs': len(document.findall('.//' + W + 'tab')),
             'insertions': len(document.findall('.//' + W + 'ins')),
             'rangeMarkers': sum(node.tag.removeprefix(W) in markers for node in document.iter()),
@@ -82,6 +89,7 @@ def package_facts(path):
             # v5: the body's marked text run together across paragraph marks, so the order of typed text and a
             # deletion reads the same whichever paragraph a split left the deletion in.
             'flow': ''.join(edits['marked']),
+            'cited': [''.join(map(cited, paragraph.iter(W + 'r'))) for paragraph in document.findall(W + 'body/' + W + 'p')],
             **field_facts(document), **edits}
 
 
@@ -229,7 +237,7 @@ def checks(case, observation, facts, schema_findings):
     expected = case['expected']
     out = [{'name': key, 'passed': facts[key] == expected[key], 'actual': facts[key], 'expected': expected[key]}
            for key in ('text', 'tabs', 'insertions', 'rangeMarkers', 'shown', 'fields', 'code', 'marked', 'bold', 'links',
-                       'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'sequence', 'flow', 'shownParagraphs')
+                       'notes', 'paragraphs', 'noteParagraphs', 'noteText', 'sequence', 'flow', 'shownParagraphs', 'cited')
            if key in expected]
     out.append({'name': 'schema', 'passed': not schema_findings, 'findings': schema_findings})
     if case['action'] == 'review-count':

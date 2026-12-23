@@ -284,6 +284,12 @@ def _signals(listed):
             'footnote_list': [(1, _note('Flown from the main mast.')), (2, _note('Two short blasts on the horn.'))]}
 
 
+def _pilot(control, tail=''):
+    # A paragraph that cites a note at its end, or right before `tail`; the control cites it two words earlier.
+    words = run('Signal') + _cite(1) + run(' the pilot' + tail) if control else run('Signal the pilot') + _cite(1) + (run(tail) if tail else '')
+    return {'body': para(runs=words) + para(runs=run('Hoist the pennant at dawn.')), 'footnote_list': [(1, _note('Flown from the main mast.'))]}
+
+
 SAILS = {'body': para(props=ITEM, runs=run('Lower the sail')) + para(props=ITEM, runs=run('Coil the line')), 'numbering_xml': NUMBERING}
 SIGNAL_KEYS = [['caret', 'at', 'nant'], ['press', 'Control+Backspace'], ['caret', 'before', ' at dusk.'], ['type', 'X']]
 SIGNALS_SAVED = {'marked': ['Hoist the  at dawn', 'Signal the pilot at dusk.X'], 'notes': 2, 'citations': ['1', '2']}
@@ -335,6 +341,23 @@ KEY_CASES = [
     ('list-citation-delete', False, 1924, _signals(True), SIGNAL_KEYS, SIGNALS_SAVED),
     ('list-citation-delete', True, 1924, _signals(False), SIGNAL_KEYS, SIGNALS_SAVED),
 ]
+# Docxodus #1958 (v6): text beside a note citation is replaced, and the citation stays in its place, in `cited` a ^. The
+# new text is not raised as the citation is, and nothing else is left behind (`marked`) or lost from the note. From
+# the end of a paragraph that a citation ends to a word of the next one, Enter and a typed character; and a character
+# typed at the paragraph's end after the words that followed the citation were deleted and the caret went elsewhere.
+PILOT_END = [['caret', 'at', 'Signal'], ['press', 'End']]
+NOTE_KEPT = {'notes': 1, 'noteText': ' Flown from the main mast.'}
+for _control in (False, True):
+    _first = 'Signal^ the pilot' if _control else 'Signal the pilot^'
+    KEY_CASES += [
+        ('enter-over-text-after-citation', _control, 1958, _pilot(_control), PILOT_END + [['extend', 'Hoist the '], ['press', 'Enter']],
+         {'cited': [_first, 'pennant at dawn.'], 'marked': ['Signal the pilot', 'pennant at dawn.'], **NOTE_KEPT}),
+        ('type-over-text-after-citation', _control, 1958, _pilot(_control), PILOT_END + [['extend', 'Hoist the '], ['type', 'X']],
+         {'cited': [_first + 'Xpennant at dawn.'], 'marked': ['Signal the pilotXpennant at dawn.'], **NOTE_KEPT}),
+        ('type-after-deletion-after-citation', _control, 1958, _pilot(_control, ' at dusk.'),
+         [['select', ' at dusk.'], ['press', 'Delete'], ['caret', 'at', 'Hoist'], *PILOT_END, ['type', 'X']],
+         {'cited': [_first + 'X', 'Hoist the pennant at dawn.'], 'marked': ['Signal the pilotX', 'Hoist the pennant at dawn.'], **NOTE_KEPT}),
+    ]
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -422,7 +445,7 @@ def generate(root=ROOT):
                                  'origin': 'Original literal OOXML, footnotes, field instructions, list numbering and harbour text '
                                            'authored for this diagnostic',
                                  'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v5', 'version': 5,
+    registry = {'schema': 1, 'suite': 'editor-ui-v6', 'version': 6,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -432,14 +455,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v5' or registry.get('version') != 5:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v6' or registry.get('version') != 6:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 64 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all thirty-two reproducer/control pairs')
+    if len(ids) != 70 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all thirty-five reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])
