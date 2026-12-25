@@ -1,3 +1,8 @@
+The six redline cases for Docxodus #2024 contain original harbour text, a one-column table and literal OOXML authored in
+`bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The six
+screenshot sheets in `docs/results/reformatted-insertions/` show LibreOffice PDFs of those inputs, the authored outputs and
+Docxodus's outputs, composed by that folder's `Compose.py`; no Word output is included.
+
 The six redline cases for Docxodus #1957 and the six editor cases for #1958 contain original boat-hire and harbour
 text, bookmarks, a footnote and literal OOXML authored in `bench/redline_fixtures.py` and `bench/editor_fixtures.py`. No
 product fixture, test, helper, document, image or font program is imported, and no document, script or patch from the

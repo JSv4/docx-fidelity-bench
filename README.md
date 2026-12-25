@@ -1,3 +1,14 @@
+`redline-v69` adds six comparison-track cases, resolved by `RevisionProcessor`, for a defect fixed in
+[JSv4/Docxodus#2024](https://github.com/JSv4/Docxodus/pull/2024). Something was inserted or moved with tracking on, and
+its paragraph mark or table row then had its formatting changed too. Rejecting everything must give the original back:
+- `redline-reject-inserted-paragraph-reformatted` and `redline-reject-moved-paragraph-reformatted` left an empty paragraph.
+- `redline-reject-inserted-row-reformatted` left an empty table row.
+
+Each control has the same formatting without a tracked change. No check is new. Docxodus `main` 88c348cf fails the three
+reproducers and passes the three controls; b4332f53, which has the unmerged fix, passes all six. All earlier inputs and
+case assertions are unchanged. See [the measured outcomes and labelled
+screenshots](docs/results/reformatted-insertions/README.md).
+
 `redline-v68` adds six comparison-track cases, resolved in the session, for two defects fixed in
 [JSv4/Docxodus#2022](https://github.com/JSv4/Docxodus/pull/2022). A paragraph mark is deleted with tracking on, and a
 paragraph beside it was restyled:
