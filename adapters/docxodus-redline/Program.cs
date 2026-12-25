@@ -269,14 +269,20 @@ internal static class Program
                 }
                 case "revision-resolve" when documents.Count == 1:
                 {
-                    // Bulk resolution of the input's own revisions through the public session. The
-                    // actual result is saved even when resolution is refused, so a refusal is
+                    // Resolution of the input's own revisions through the public session: in bulk, or in
+                    // version 2 each listed revision of one type accepted by its id and then the rest in
+                    // bulk. The actual result is saved even when resolution is refused, so a refusal is
                     // measured rather than replaced by an expected document.
                     var spec = settings["revisionResolve"] as JsonObject ?? throw new InvalidDataException("Missing revision resolution");
-                    if ((int?)spec["version"] != 1) throw new InvalidDataException("Unknown revision resolution version");
+                    if ((int?)spec["version"] is not (1 or 2)) throw new InvalidDataException("Unknown revision resolution version");
                     using var session = new DocxSession(documents[0].Document.DocumentByteArray);
                     var before = session.ListRevisions();
-                    var resolved = (string?)spec["resolution"] switch
+                    var first = (int?)spec["version"] == 2
+                        ? (string?)spec["accept"] ?? throw new InvalidDataException("Missing revision type to accept")
+                        : null;
+                    var accepted = before.Where(revision => revision.Type == first)
+                        .Select(revision => session.AcceptRevision(revision.Id).Success).ToList();
+                    var resolved = (string?)spec[first is null ? "resolution" : "then"] switch
                     {
                         "reject-all" => session.RejectAllRevisions(),
                         "accept-all" => session.AcceptAllRevisions(),
@@ -286,7 +292,7 @@ internal static class Program
                     {
                         ["beforeCount"] = before.Count,
                         ["supported"] = before.All(revision => revision.ResolutionStatus == RevisionResolutionStatus.Supported),
-                        ["resolutionSuccess"] = resolved.Success,
+                        ["resolutionSuccess"] = resolved.Success && accepted.All(success => success),
                     };
                     response["revisionRegistryCount"] = session.ListRevisions().Count;
                     result = new WmlDocument("revision-resolve.docx", session.Save());

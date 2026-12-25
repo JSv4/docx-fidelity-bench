@@ -52,10 +52,10 @@ def identical_inputs(record):
 class RedlineRegistry(unittest.TestCase):
     def test_registry_is_valid_and_versioned(self):
         registry = redline.validate_registry()
-        self.assertEqual(registry['suite']['id'], 'redline-v67')
-        self.assertEqual(len(registry['cases']), 457)
+        self.assertEqual(registry['suite']['id'], 'redline-v68')
+        self.assertEqual(len(registry['cases']), 463)
         issues = {c['issue'] for c in registry['cases'] if c['issue']}
-        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1701, 1702, 1716, 1739, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1809, 1810, 1812, 1817, 1844, 1886, 1892, 1894, 1939, 1941, 1949, 1951, 1952, 1953, 1956, 1957)})
+        self.assertEqual(issues, {f'JSv4/Docxodus#{n}' for n in (1165, 1166, 1167, 1170, 1174, 1175, 1176, 1183, 1184, 1188, 1189, 1190, 1195, 1196, 1197, 1206, 1210, 1211, 1212, 1218, 1268, 1312, 1317, 1322, 1330, 1331, 1337, 1340, 1342, 1352, 1384, 1387, 1388, 1404, 1406, 1409, 1420, 1421, 1425, 1426, 1428, 1526, 1533, 1534, 1535, 1545, 1555, 1556, 1557, 1560, 1576, 1652, 1688, 1694, 1699, 1700, 1701, 1702, 1716, 1739, 1757, 1758, 1759, 1763, 1771, 1775, 1784, 1793, 1794, 1797, 1803, 1804, 1805, 1809, 1810, 1812, 1817, 1844, 1886, 1892, 1894, 1939, 1941, 1949, 1951, 1952, 1953, 1956, 1957, 2022)})
 
     def test_every_issue_has_a_reproducer_and_a_control(self):
         by_issue = {}
@@ -2221,6 +2221,35 @@ class RevisionResolution(unittest.TestCase):
         next(c for c in registry['cases'] if c['operation'] == 'column-edit')['resolutionReview'] = {'version': 1}
         with self.assertRaisesRegex(ValueError, 'revision resolution'):
             redline.validate_registry(registry)
+
+    def test_a_restyled_deleted_ending_fails_on_an_extra_entry_or_a_lost_style(self):
+        # Docxodus #2022: the deletion listed as two entries, and the restyling gone with the accepted mark.
+        import shutil
+        accepted, kept = (case('redline-deleted-' + name) for name in ('ending-restyled-accept', 'mark-restyled-paragraph'))
+        for record, count, output, failed in [
+                (accepted, 2, accepted, []), (accepted, 3, accepted, ['revision-resolution']),
+                (kept, 2, kept, []), (kept, 2, accepted, ['markup-output'])]:
+            def candidate(_adapter, _build, _case, target, _candidate, count=count, output=output):
+                shutil.copyfile(common.ROOT / output['expected']['output']['path'], target)
+                return {'status': 'ok', 'revisionRegistryCount': 0,
+                        'resolutionReview': {'beforeCount': count, 'supported': True, 'resolutionSuccess': True}}
+            with self.subTest(case=record['id'], failed=failed), tempfile.TemporaryDirectory() as temp, \
+                    patch.object(redline, 'run_candidate', side_effect=candidate), \
+                    patch.object(redline, '_libreoffice_checks', return_value=[]), \
+                    patch.object(redline, 'validate_packages', side_effect=lambda _v, paths: {str(p): [] for p in paths}):
+                outcome = redline.score_case(record, Path(temp), 'docxodus', 'build', 'commit', {}, 'validator')
+                self.assertEqual([c['name'] for c in outcome['checks'] if c['passed'] is False], failed)
+                self.assertEqual(outcome['score'], 0 if failed else 100)
+
+    def test_resolution_v2_names_the_type_accepted_first(self):
+        accept_first = {'version': 2, 'accept': 'delete', 'then': 'reject-all'}
+        self.assertEqual(case('redline-deleted-mark-restyled-paragraph')['revisionResolve'], accept_first)
+        for spec in (dict(accept_first, version=1), dict(accept_first, accept='format'), dict(accept_first, then='reject-each'),
+                     {'version': 2, 'accept': 'delete'}, dict(accept_first, resolution='reject-all')):
+            registry = common.read_json(redline.MANIFEST)
+            next(c for c in registry['cases'] if c['id'] == 'redline-deleted-mark-restyled-paragraph')['revisionResolve'] = spec
+            with self.subTest(spec=spec), self.assertRaisesRegex(ValueError, 'revision resolution'):
+                redline.validate_registry(registry)
 
     def test_table_state_v2_sees_cells_and_controls_the_text_view_ignores(self):
         record = case('redline-cell-delete-wrapped-accept')

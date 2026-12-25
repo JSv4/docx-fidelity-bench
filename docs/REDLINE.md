@@ -532,7 +532,9 @@ Word's Compare adopts the revised defaults untracked, which cannot reject to the
 
 The `revision-resolve` operation opens one package that already holds tracked changes through
 the public `DocxSession` API, lists its revisions, runs the declared bulk resolver and saves the
-result. The `revisionResolve` declaration v1 names the resolution (`accept-all` or `reject-all`).
+result. The `revisionResolve` declaration v1 names the resolution (`accept-all` or `reject-all`). Version 2
+(`redline-v68`) decides some changes on their own first: every listed revision of the type `accept` (`delete`) is accepted
+by its id, then `then` (`reject-all`) resolves what is left in bulk; `resolutionSuccess` covers both steps.
 The adapter saves the session's actual document even when resolution is refused, so a refusal is
 measured and never replaced by an expected document.
 
@@ -1553,3 +1555,29 @@ not move, fails. LibreOffice does not track bookmarks; its comparisons read the 
 Not cased: a bookmark that moves between unchanged paragraphs, which `2600ce65` already tracks; one that moves into a note,
 a cell or a text box; and two reviewers who move the same bookmark.
 [Measured outcomes](results/moved-bookmarks-and-citation-replacements/README.md).
+
+## A deleted paragraph mark beside a restyled paragraph (Docxodus #2022)
+
+`redline-v68` adds three reproducers and three controls, all resolved in the session. Two paragraphs have the style Clause,
+and the first one's paragraph mark is deleted with tracking on.
+
+| Reproducer | Also pending | Resolution | Listed changes | Expected | Control |
+| --- | --- | --- | --- | --- | --- |
+| `redline-deleted-ending-restyled-accept` | the second paragraph's text is deleted; it was restyled from Term | accept all | 2 | one paragraph, Clause | nothing restyled, 1 change |
+| `redline-deleted-ending-restyled-reject` | the same | reject all | 2 | two paragraphs, Clause and Term | nothing restyled, 1 change |
+| `redline-deleted-mark-restyled-paragraph` | the second paragraph's text is deleted; the first was restyled from Term | accept the deletion, then reject all | 2 | the first paragraph's text, Term | the second paragraph is the restyled one and its text stays |
+
+The second paragraph's `w:pPrChange` is stored between the deleted mark and the deleted text. `88c348cf` listed the mark, the
+restyling and the text as three changes; the exact `beforeCount` catches that. In the third reproducer it accepted the
+deletion, joined the paragraphs and dropped the first one's `w:pPrChange` with the mark, so rejecting what was left found
+nothing to reject and the text stayed Clause; the round trip reads paragraph styles and catches that. Its control passed
+already: the joined paragraph has the second paragraph's properties, so that paragraph's own change was never lost.
+
+Word 2016 writes this shape for text deleted to the end of a document, and LibreOffice 24.2 lists the mark and the text as one
+deletion with the restyling beside it. How Word itself lists them was not captured. What is left after accepting only the deletion follows from the
+reviewer's decisions: they accepted a deletion and rejected a restyling. Word's own result for that step was not captured.
+Metric contract version 42 records version 2 of the declaration. Earlier inputs and case assertions are unchanged.
+
+Not cased: two paragraphs whose current formatting differs, where the restyling goes with the mark, and a mark's own
+`w:rPrChange`, which neither round trip reads.
+[Measured outcomes](results/restyled-deleted-endings/README.md).

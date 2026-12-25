@@ -29,10 +29,13 @@ OPERATIONS = {'compare': 2, 'consolidate': None, 'reject': 1, 'table-widths': 1,
 ASSERTIONS = {'renumbered-labels': {1}, 'untracked-text': {1}, 'paragraph-count': {1}, 'para-ids-valid': {1}, 'style-ids-unique': {1}, 'revision-count': {1, 2}, 'comment-threads': {1}, 'table-widths': {1}, 'table-state': {1, 2, 3}, 'people-identity': {1}, 'pending-insertion-deletion': {1}, 'hyperlink-targets': {1}, 'run-atoms': {1}, 'content-controls': {1}, 'revision-text': {1}, 'inline-trees': {1, 2}, 'paragraph-spacing': {1}, 'revision-blocks': {1}, 'positional-rewrites': {1}, 'section-stories': {1}, 'section-boundaries': {1}, 'section-flags': {1}, 'style-run-history': {1}, 'relationship-ids': {1}, 'deleted-text-owned': {1}, 'picture-bullets': {1}, 'section-change-values': {1}, 'run-formatting': {1}, 'mark-formatting': {1}, 'note-citations': {1}, 'move-pairs': {1}, 'field-nesting': {1}, 'bookmark-names': {1}, 'list-starts': {1}}
 # Operations whose candidate returns the resolved document itself, not a redline.
 OUTPUT_OPERATIONS = {'reject', 'accept', 'column-edit', 'block-insert', 'revision-resolve'}
+# v1 resolves everything in bulk; v2 accepts each listed deletion on its own first, by its id.
+RESOLUTIONS = [{'version': 1, 'resolution': 'accept-all'}, {'version': 1, 'resolution': 'reject-all'},
+               {'version': 2, 'accept': 'delete', 'then': 'reject-all'}]
 RUN_ATOMS = {'tab', 'ptab', 'br', 'cr', 'noBreakHyphen', 'softHyphen', 'sym'}
 CATEGORIES = {'fields', 'comments', 'bookmarks', 'styles', 'revisions', 'consolidate', 'identity', 'tables', 'packages'}
 SCOPES = {'compare': {'redline', 'accepted', 'rejected'}, 'consolidate': {'redline', 'accepted', 'rejected'}, 'reject': {'output'}, 'table-widths': {'redline', 'accepted', 'rejected'}, 'column-edit': {'output'}, 'block-insert': {'output'}, 'replace-span': {'redline', 'accepted', 'rejected'}, 'replace-text': {'redline', 'accepted', 'rejected'}, 'revision-ownership': {'redline', 'accepted', 'rejected'}, 'revision-resolve': {'output'}, 'accept': {'output'}}
-CONTRACT = {'version': 41, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
+CONTRACT = {'version': 42, 'view': revisions.VIEW_VERSION, 'engines': ['bench-markup', 'libreoffice-text'],
             'renumberedLabels': 'ordered before and after labels in retained body paragraphs, including shared text, without move markup',
             'caseScore': '100 when every applicable mandatory check passes, otherwise 0',
             'suiteScore': 'mean of category means over every required case',
@@ -46,7 +49,7 @@ CONTRACT = {'version': 41, 'view': revisions.VIEW_VERSION, 'engines': ['bench-ma
             'columnReview': 'v2 column edits require the declared typed registry count/status before resolution, successful public resolution and an empty final registry',
             'acceptOperation': 'accept cases compare the whole-document acceptance of one tracked input by the candidate with an authored output, as reject cases do for rejection',
             'shortRows': 'a table-state row may declare fewer grid columns than the table grid, as Word leaves a row whose deleted cell took its column with it; never more',
-            'resolutionReview': 'revision-resolve cases require the declared typed registry count/status of the input, successful public bulk resolution and an empty final registry; table-state v2 reads cells through cell-level content controls and names each cell\'s control',
+            'resolutionReview': 'revision-resolve cases require the declared typed registry count/status of the input, successful public resolution (in bulk, or in v2 each listed deletion accepted by its id and then the rest rejected in bulk) and an empty final registry; table-state v2 reads cells through cell-level content controls and names each cell\'s control',
             'tableStateRows': 'table-state v3 also reads a table\'s rows through table-level content controls and names each row\'s controls by w:id, outermost first, a later control reusing an id with #n; unlike v1 and v2 it may be declared on an accepted or rejected endpoint',
             'revisionOwnership': 'account-configured edits require declared before/after public name status, exact raw reviewer identities and retained insertion/deletion markup, in addition to independent round trips',
             'inlineTrees': 'declared math and drawing subtrees retain structure, properties, textbox content and image bytes in both independently resolved views; v2 checks referenced running stories with part-local image relationships',
@@ -223,7 +226,7 @@ def validate_registry(registry=None):
                 raise ValueError('Unexpected column review declaration: ' + case['id'])
         elif operation == 'revision-resolve':
             review = case.get('resolutionReview', {})
-            if (case.get('revisionResolve') not in ({'version': 1, 'resolution': 'accept-all'}, {'version': 1, 'resolution': 'reject-all'})
+            if (case.get('revisionResolve') not in RESOLUTIONS
                     or set(review) != {'version', 'beforeCount', 'supported', 'resolutionSuccess'} or review['version'] != 1
                     or type(review['beforeCount']) is not int or review['beforeCount'] <= 0
                     or review['supported'] is not True or review['resolutionSuccess'] is not True
