@@ -1,3 +1,16 @@
+`redline-v68` adds six comparison-track cases, resolved in the session, for two defects fixed in
+[JSv4/Docxodus#2022](https://github.com/JSv4/Docxodus/pull/2022). A paragraph mark is deleted with tracking on, and a
+paragraph beside it was restyled:
+- **One deletion listed as two changes:** `redline-deleted-ending-restyled-accept` and `redline-deleted-ending-restyled-reject`
+  require two listed changes, the deletion and the restyling (controls: nothing restyled, one change).
+- **A restyling lost with the mark:** `redline-deleted-mark-restyled-paragraph` accepts the deletion alone and rejects the
+  rest, which must give the first paragraph its old style back (control: the second paragraph is the restyled one).
+
+The last pair needs version 2 of the `revisionResolve` declaration, which accepts each listed deletion by its id before the
+bulk step (metric contract 42). Docxodus `main` 88c348cf fails the three reproducers and passes the three controls; 3be87a0f,
+the head of the unmerged fix, passes all six. All earlier inputs and case assertions are unchanged. See [the measured
+outcomes and labelled screenshots](docs/results/restyled-deleted-endings/README.md).
+
 `redline-v67` adds six comparison cases for one Docxodus defect, and `editor-ui-v6` six browser cases for another. Each
 reproducer has a control that differs only in the defect's trigger:
 - **A bookmark on other text than before** ([#1957](https://github.com/JSv4/Docxodus/issues/1957)):

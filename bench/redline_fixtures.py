@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v67', 'version': 67}
+SUITE = {'id': 'redline-v68', 'version': 68}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -436,6 +436,7 @@ def generate():
     reworded_bookmarked_headings(corpus)
     rebuilt_contents_bookmarks(corpus)
     moved_bookmarks(corpus)
+    restyled_deleted_endings(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5295,3 +5296,65 @@ def moved_bookmarks(corpus):
                    + ('leaves a clause\'s bookmark where it is' if control else 'moves a clause\'s bookmark to the next clause'), 'consolidate',
                    [dict(base, role='base'), dict(one, role='reviewer', author='Reviewer1'), dict(two, role='reviewer', author='Reviewer2')],
                    {'accepted': merged, 'rejected': base}, authored, [untracked(HIRE_TERMS[1], HIRE_TERMS[2], CLOSING)] + (once if control else []))
+
+
+NOTICE = ['Notice runs from the day of posting.', 'It ends at noon on the last day.']
+
+
+def restyled_deleted_endings(corpus):
+    """A paragraph mark deleted with tracking on, beside a pending change of a paragraph's style (JSv4/Docxodus#2022).
+
+    Two paragraphs, both styled Clause; the first one's mark is deleted. In the first two reproducers the second paragraph
+    was restyled from Term and its text is deleted too. Its `w:pPrChange` is stored between the mark and the text, and
+    Docxodus `88c348cf` listed three changes where a reviewer made two. In the third reproducer the first paragraph was
+    restyled. Accepting the deletion alone joins it to the second, and `88c348cf` dropped the restyling with it, so
+    rejecting what was left did not give Term back. The controls are the same documents without the restyling, and with
+    it on the second paragraph, whose properties the joined paragraph always had."""
+    styles = styles_part(''.join(f'<w:style w:type="paragraph" w:customStyle="1" w:styleId="{name}"><w:name w:val="{name}"/>'
+                                 f'<w:basedOn w:val="Normal"/><w:pPr>{props}</w:pPr></w:style>'
+                                 for name, props in (('Clause', '<w:ind w:left="720"/>'), ('Term', '<w:jc w:val="right"/>'))))
+
+    def styled(name):
+        return f'<w:pStyle w:val="{name}"/>'
+
+    def source(restyled, struck):
+        """`restyled`: the paragraph with a pending change from Term; `struck`: whether the second one's text is deleted."""
+        rev = Revisions()
+        body = ''
+        for index, text in enumerate(NOTICE):
+            mark = f'<w:rPr>{rev.mark("del")}</w:rPr>' if index == 0 else ''
+            change = f'<w:pPrChange {rev.attrs(AUTHOR)}><w:pPr>{styled("Term")}</w:pPr></w:pPrChange>' if index == restyled else ''
+            body += f'<w:p><w:pPr>{styled("Clause")}{mark}{change}</w:pPr>{rev.dele(t(text)) if index and struck else t(text)}</w:p>'
+        return body
+
+    everything = {way: {'version': 1, 'resolution': way + '-all'} for way in ('accept', 'reject')}
+    deletion_first = {'version': 2, 'accept': 'delete', 'then': 'reject-all'}
+    joined = lambda style: p(t(NOTICE[0]), styled(style))
+    cases = [
+        ('redline-deleted-ending-restyled-accept', 1, True, everything['accept'], joined('Clause'), 2, 'accept-all'),
+        ('redline-deleted-ending-restyled-reject', 1, True, everything['reject'], p(t(NOTICE[0]), styled('Clause')) + p(t(NOTICE[1]), styled('Term')), 2,
+         'reject-all'),
+        ('redline-deleted-mark-restyled-paragraph', 0, True, deletion_first, joined('Term'), 2, 'accept the deletion, then reject-all'),
+    ]
+    controls = [
+        (None, True, joined('Clause'), 1), (None, True, ''.join(p(t(text), styled('Clause')) for text in NOTICE), 1),
+        (1, False, p(''.join(map(t, NOTICE)), styled('Term')), 2),
+    ]
+    what = {(1, True): 'a deletion from a paragraph mark through the next paragraph, which was also restyled',
+            (None, True): 'the same deletion, nothing restyled',
+            (0, True): 'the same deletion, the paragraph before the mark restyled',
+            (1, False): 'a deleted paragraph mark, the paragraph after it restyled'}
+    for (case_id, restyled, struck, resolve, expected, count, way), control in zip(cases, controls):
+        for suffix, kind, (restyled, struck, expected, count) in (('', 'reproducer', (restyled, struck, expected, count)),
+                                                                  ('-control', 'control', control)):
+            name = case_id + suffix
+            tracked = corpus.file(name, 'source', body=source(restyled, struck), styles=styles)
+            result = corpus.file(name, 'expected', body=expected, styles=styles)
+            authored = corpus.file(name, 'authored-output', body=expected, styles=styles)
+            corpus.add(name, 'revisions', kind, 'JSv4/Docxodus#2022',
+                       f'{way[0].upper() + way[1:]}: {what[restyled, struck]}; {count} listed change{"s" if count > 1 else ""}',
+                       'revision-resolve', [dict(tracked, role='source')], {'output': result}, authored,
+                       [{'type': 'revision-count', 'version': 1, 'scope': 'output', 'max': 0}])
+            corpus.cases[-1]['revisionResolve'] = resolve
+            corpus.cases[-1]['resolutionReview'] = {'version': 1, 'beforeCount': count, 'supported': True, 'resolutionSuccess': True}
+            corpus.cases[-1]['revisionRegistry'] = {'version': 1, 'count': 0}
