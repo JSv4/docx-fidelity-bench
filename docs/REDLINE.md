@@ -1581,3 +1581,25 @@ Metric contract version 42 records version 2 of the declaration. Earlier inputs 
 Not cased: two paragraphs whose current formatting differs, where the restyling goes with the mark, and a mark's own
 `w:rPrChange`, which neither round trip reads.
 [Measured outcomes](results/restyled-deleted-endings/README.md).
+
+## An insertion whose mark also has a formatting change (Docxodus #2024)
+
+`redline-v69` adds three reproducers and three controls, all with the `reject` operation. A paragraph mark's `w:rPr` holds
+`w:ins` or `w:moveTo` when the mark was inserted or moved in, and a `w:rPrChange` beside it when its formatting was changed
+as well. A table row's `w:trPr` holds `w:ins` and `w:trPrChange` in the same way. The property change stores only the old
+properties, not the insertion or the move.
+
+| Reproducer | Input | Expected | Control |
+| --- | --- | --- | --- |
+| `redline-reject-inserted-paragraph-reformatted` | a paragraph inserted between two others, its mark then made bold | the two paragraphs | the mark is bold, not tracked |
+| `redline-reject-moved-paragraph-reformatted` | the first of three paragraphs moved down one, its mark made bold there | the three paragraphs in the first order | the same |
+| `redline-reject-inserted-row-reformatted` | a second table row inserted, then kept on one page (`w:cantSplit`) | the one-row table | `w:cantSplit` is there, not tracked |
+
+`88c348cf` put the stored properties in place of all of the mark's or row's, and the insertion or move went with the rest.
+The text was removed and the empty paragraph or row stayed. The round trip and `paragraph-count` on the output catch it, and
+so does LibreOffice's own reading of the output. Each expected document is the one the changes were made to; how Word resolves
+these inputs was not captured. No metric contract changes. Earlier inputs and case assertions are unchanged.
+
+Not cased: the same shape in headers, footers, notes and table cells, which goes through the same code and is covered by
+Docxodus's own tests, and the old formatting of a mark that stays, which the round trip does not read.
+[Measured outcomes](results/reformatted-insertions/README.md).

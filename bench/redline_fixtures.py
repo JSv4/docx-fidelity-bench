@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v68', 'version': 68}
+SUITE = {'id': 'redline-v69', 'version': 69}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -437,6 +437,7 @@ def generate():
     rebuilt_contents_bookmarks(corpus)
     moved_bookmarks(corpus)
     restyled_deleted_endings(corpus)
+    reformatted_insertions(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5358,3 +5359,53 @@ def restyled_deleted_endings(corpus):
             corpus.cases[-1]['revisionResolve'] = resolve
             corpus.cases[-1]['resolutionReview'] = {'version': 1, 'beforeCount': count, 'supported': True, 'resolutionSuccess': True}
             corpus.cases[-1]['revisionRegistry'] = {'version': 1, 'count': 0}
+
+
+MOORING = ['Show the harbour pass at the gate.', 'Moor on the east quay.', 'Leave before the evening tide.']
+
+
+def reformatted_insertions(corpus):
+    """An inserted or moved paragraph, or an inserted table row, whose mark also has a pending formatting change
+    (JSv4/Docxodus#2024).
+
+    The insertion or move is stored beside the `w:rPrChange` or `w:trPrChange`, not in the properties that change stores.
+    `RevisionProcessor.RejectRevisions` in Docxodus `88c348cf` put the stored properties in place of all of them, lost
+    the insertion with the rest, and left an empty paragraph or row. Each document is authored from the original it was
+    made from, so rejecting everything must give that original. The controls have the same formatting, not tracked."""
+    def change(rev, name, stored=''):
+        return f'<w:{name}Change {rev.attrs(AUTHOR)}><w:{name}>{stored}</w:{name}></w:{name}Change>'
+
+    def moved(rev, side, text, mark=''):
+        """One half of a named move of a whole paragraph: `side` is From or To."""
+        attributes = rev.attrs(AUTHOR)
+        identifier = attributes.split('"')[1]
+        return (p(f'<w:move{side}RangeStart {attributes} w:name="move1"/><w:move{side} {rev.attrs(AUTHOR)}>{t(text)}</w:move{side}>',
+                  mark=rev.mark('move' + side) + mark) + f'<w:move{side}RangeEnd w:id="{identifier}"/>')
+
+    def berths(rows):
+        borders = ''.join(f'<w:{edge} w:val="single" w:sz="4" w:space="0" w:color="auto"/>' for edge in ('top', 'left', 'bottom', 'right', 'insideH'))
+        return (f'<w:tbl><w:tblPr><w:tblBorders>{borders}</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid>'
+                + ''.join(f'<w:tr>{properties}<w:tc><w:tcPr><w:tcW w:w="4000" w:type="dxa"/></w:tcPr>{content}</w:tc></w:tr>'
+                          for properties, content in rows) + '</w:tbl>' + p(t(CLOSING)))
+
+    first, second, third = (p(t(text)) for text in MOORING)
+    for control in (False, True):
+        def tracked(rev, name):
+            return '' if control else change(rev, name)
+        rev = Revisions()
+        inserted = first + p(rev.ins(t(MOORING[1])), mark=rev.mark('ins') + '<w:b/>' + tracked(rev, 'rPr')) + third
+        rev = Revisions()
+        moves = moved(rev, 'From', MOORING[1]) + first + moved(rev, 'To', MOORING[1], '<w:b/>' + tracked(rev, 'rPr')) + third
+        rev = Revisions()
+        row = berths([('', first), (f'<w:trPr><w:cantSplit/>{rev.mark("ins")}{tracked(rev, "trPr")}</w:trPr>',
+                                    p(rev.ins(t(MOORING[1])), mark=rev.mark('ins')))])
+        for case_id, what, before, source in [
+                ('inserted-paragraph-reformatted', 'an inserted paragraph whose mark was made bold', first + third, inserted),
+                ('moved-paragraph-reformatted', 'a moved paragraph whose mark was made bold at its new place', second + first + third, moves),
+                ('inserted-row-reformatted', 'an inserted table row then kept on one page', berths([('', first)]), row)]:
+            name = 'redline-reject-' + case_id + ('-control' if control else '')
+            document, original = corpus.file(name, 'tracked', body=source), corpus.file(name, 'original', body=before)
+            corpus.add(name, 'revisions', 'control' if control else 'reproducer', 'JSv4/Docxodus#2024',
+                       f'Rejecting {what}, that formatting {"not " if control else ""}tracked as a change', 'reject',
+                       [dict(document, role='input')], {'output': original}, original,
+                       [{'type': 'revision-count', 'version': 1, 'scope': 'output', 'max': 0}, paragraph_count(before.count('<w:p>'), 'output')])
