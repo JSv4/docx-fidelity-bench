@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v69', 'version': 69}
+SUITE = {'id': 'redline-v70', 'version': 70}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -438,6 +438,7 @@ def generate():
     moved_bookmarks(corpus)
     restyled_deleted_endings(corpus)
     reformatted_insertions(corpus)
+    deleted_moved_tables(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5409,3 +5410,72 @@ def reformatted_insertions(corpus):
                        f'Rejecting {what}, that formatting {"not " if control else ""}tracked as a change', 'reject',
                        [dict(document, role='input')], {'output': original}, original,
                        [{'type': 'revision-count', 'version': 1, 'scope': 'output', 'max': 0}, paragraph_count(before.count('<w:p>'), 'output')])
+
+
+def deleted_moved_tables(corpus):
+    """A table moved with tracking on whose moved copy was then deleted, rejected in the session (JSv4/Docxodus#2025).
+
+    A row can be marked inserted or deleted, not moved. In Word's own files the rows of such a copy carry only `w:del`, and
+    the range of the move, which starts in the paragraph before the table and ends as the table's last child, is the one record
+    that they came with it. `DocxSession.RejectAllRevisions` in Docxodus `78a13854` kept the rows, because their deletion was
+    rejected, and removed their text, because the move was: an empty table stayed. The controls are a copy that was not
+    deleted, and text moved into the empty rows of a table that was there, which must stay."""
+    borders = ''.join(f'<w:{edge} w:val="single" w:sz="4" w:space="0" w:color="auto"/>' for edge in ('top', 'left', 'bottom', 'right', 'insideH'))
+
+    def table(rows, last=''):
+        return (f'<w:tbl><w:tblPr><w:tblBorders>{borders}</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid>'
+                + ''.join(f'<w:tr>{f"<w:trPr>{mark}</w:trPr>" if mark else ""}<w:tc><w:tcPr><w:tcW w:w="4000" w:type="dxa"/></w:tcPr>{cell}</w:tc></w:tr>'
+                          for mark, cell in rows) + last + '</w:tbl>')
+
+    def moved(rev, side, text, deleted=False):
+        """Text at one end of the move: `side` is From or To."""
+        return f'<w:move{side} {rev.attrs(AUTHOR)}>{rev.dele(t(text)) if deleted else t(text)}</w:move{side}>' if text else ''
+
+    def moved_table(side, before, texts, mark):
+        """The paragraph `before` and the table of `texts` after it, as Word writes one end of a table's move."""
+        rev = Revisions(100 if side == 'From' else 200)
+        attributes = rev.attrs(AUTHOR)
+        deleted = side == 'To' and mark == 'del'
+        return (p(t(before) + f'<w:move{side}RangeStart {attributes} w:name="move1"/>')
+                + table([(rev.mark(mark), p(moved(rev, side, text, deleted), mark=rev.mark(mark))) for text in texts],
+                        f'<w:move{side}RangeEnd w:id="{attributes.split(chr(34))[1]}"/>'))
+
+    def put_into_empty_rows(texts):
+        """Three empty rows into which three paragraphs were moved, the rows then deleted, and those paragraphs."""
+        rev = Revisions()
+        to, source = rev.attrs(AUTHOR), rev.attrs(AUTHOR)
+        end = lambda side, attributes: f'<w:move{side}RangeEnd w:id="{attributes.split(chr(34))[1]}"/>'
+        last = len(texts) - 1
+        cells = [p((f'<w:moveToRangeStart {to} w:name="move1"/>' if index == 0 else '') + moved(rev, 'To', text, True)
+                   + (end('To', to) if index == last else ''), mark=rev.mark('del')) for index, text in enumerate(texts)]
+        return (table([(rev.mark('del'), cell) for cell in cells]),
+                f'<w:moveFromRangeStart {source} w:name="move1"/>'
+                + ''.join(p(moved(rev, 'From', text), mark=rev.mark('moveFrom')) for text in texts) + end('From', source))
+
+    first, second, third = MOORING
+    berths, sparse, closing = ['Berth one', 'Berth two'], ['Berth one', '', 'Berth three'], p(t(CLOSING))
+    whole = lambda texts: table([('', p(t(text)) if text else p()) for text in texts])
+    filled, emptied = put_into_empty_rows(MOORING)
+    cases = [
+        ('deleted-table-copy', 'reproducer', 'a table moved down whose moved copy was then deleted',
+         moved_table('From', first, berths, 'del') + moved_table('To', second, berths, 'del') + closing,
+         p(t(first)) + whole(berths) + p(t(second)) + closing, 3),
+        ('deleted-table-copy-control', 'control', 'a table moved down whose moved copy was kept',
+         moved_table('From', first, berths, 'del') + moved_table('To', second, berths, 'ins') + closing,
+         p(t(first)) + whole(berths) + p(t(second)) + closing, 3),
+        ('deleted-table-copy-above', 'reproducer', 'a table with an empty row, moved up, whose moved copy was then deleted',
+         moved_table('To', first, sparse, 'del') + moved_table('From', second, sparse, 'del') + closing,
+         p(t(first)) + p(t(second)) + whole(sparse) + closing, 3),
+        ('deleted-table-copy-above-control', 'control', 'text moved into the empty rows of a table that was then deleted',
+         p(t('Harbour rules')) + filled + p(t('To be sorted:')) + emptied + closing,
+         p(t('Harbour rules')) + whole([''] * 3) + p(t('To be sorted:')) + ''.join(p(t(text)) for text in MOORING) + closing, 2),
+    ]
+    for case_id, kind, what, source, before, count in cases:
+        name = 'redline-reject-' + case_id
+        document, original = corpus.file(name, 'tracked', body=source), corpus.file(name, 'original', body=before)
+        corpus.add(name, 'revisions', kind, 'JSv4/Docxodus#2025', f'Rejecting {what}', 'revision-resolve',
+                   [dict(document, role='source')], {'output': original}, original,
+                   [{'type': 'revision-count', 'version': 1, 'scope': 'output', 'max': 0}, paragraph_count(before.count('<w:p>'), 'output')])
+        corpus.cases[-1]['revisionResolve'] = {'version': 1, 'resolution': 'reject-all'}
+        corpus.cases[-1]['resolutionReview'] = {'version': 1, 'beforeCount': count, 'supported': True, 'resolutionSuccess': True}
+        corpus.cases[-1]['revisionRegistry'] = {'version': 1, 'count': 0}

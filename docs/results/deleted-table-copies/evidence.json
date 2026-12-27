@@ -1,0 +1,231 @@
+{
+  "builds": {
+    "Authored calibration": "authored",
+    "Before": "78a13854a2d82039baeeaf42bf81dd6510344596",
+    "Fixed": "f6da76a255d15419fcb9e8e92c9893bc294abbbd"
+  },
+  "cases": {
+    "redline-reject-deleted-table-copy": {
+      "inputSha256": "4f63f822d6f7b0a25723ccf9734225d42d50a19104d27b72ea83fa483b0046fc",
+      "issue": "JSv4/Docxodus#2025",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "fc155ca55949f49005e64dff89f6b233a2b018c7b47df400d653c310d17dcbab",
+          "paragraphs": 5,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Before": {
+          "commit": "78a13854a2d82039baeeaf42bf81dd6510344596",
+          "diffs": {
+            "libreoffice-output": [
+              "--- expected",
+              "+++ actual",
+              "@@ -9,2 +9,6 @@",
+              " t|Moor on the east quay.",
+              "+p|body/tbl1/tr0/tc0",
+              "+t|",
+              "+p|body/tbl1/tr1/tc0",
+              "+t|",
+              " p|body"
+            ],
+            "markup-output": [
+              "--- expected",
+              "+++ actual",
+              "@@ -9,2 +9,4 @@",
+              " t|Moor on the east quay.",
+              "+p|body/tbl1/tr0/tc0|",
+              "+p|body/tbl1/tr1/tc0|",
+              " p|body|"
+            ]
+          },
+          "failedChecks": [
+            "markup-output",
+            "libreoffice-output",
+            "assertion-paragraph-count"
+          ],
+          "outputSha256": "fc5f9935e0fa084e3f3ef56a0898a1d914f5bfd5a26e41242fb2856448e52038",
+          "paragraphs": 7,
+          "score": 0.0,
+          "tables": 2
+        },
+        "Fixed": {
+          "commit": "f6da76a255d15419fcb9e8e92c9893bc294abbbd",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "a9211b83df6649865b83e2e52e224a566e819e6fd762b15a134e78ffbc833b23",
+          "paragraphs": 5,
+          "score": 100.0,
+          "tables": 1
+        }
+      },
+      "screenshot": "redline-reject-deleted-table-copy.png",
+      "screenshotSha256": "6cfc0d0d4a049ab0506ac32d11a1ee77a6481e28ead49b90d52239c11c309e94"
+    },
+    "redline-reject-deleted-table-copy-above": {
+      "inputSha256": "98019011c0d5715974a9ed0f615e1c5ae34897dad7dc476e8f2c09a5eee484c9",
+      "issue": "JSv4/Docxodus#2025",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "f6585133043751c10cc173980000832c5a6e64316a1e9330b03c537fd9aeb6f2",
+          "paragraphs": 6,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Before": {
+          "commit": "78a13854a2d82039baeeaf42bf81dd6510344596",
+          "diffs": {
+            "libreoffice-output": [
+              "--- expected",
+              "+++ actual",
+              "@@ -3,6 +3,4 @@",
+              " t|Show the harbour pass at the gate.",
+              "-p|body",
+              "-t|Moor on the east quay.",
+              " p|body/tbl0/tr0/tc0",
+              "-t|Berth one",
+              "+t|",
+              " p|body/tbl0/tr1/tc0",
+              "@@ -10,2 +8,10 @@",
+              " p|body/tbl0/tr2/tc0",
+              "+t|",
+              "+p|body",
+              "+t|Moor on the east quay.",
+              "+p|body/tbl1/tr0/tc0",
+              "+t|Berth one",
+              "+p|body/tbl1/tr1/tc0",
+              "+t|",
+              "+p|body/tbl1/tr2/tc0",
+              " t|Berth three"
+            ],
+            "markup-output": [
+              "--- expected",
+              "+++ actual",
+              "@@ -3,8 +3,11 @@",
+              " t|Show the harbour pass at the gate.",
+              "+p|body/tbl0/tr0/tc0|",
+              "+p|body/tbl0/tr1/tc0|",
+              "+p|body/tbl0/tr2/tc0|",
+              " p|body|",
+              " t|Moor on the east quay.",
+              "-p|body/tbl0/tr0/tc0|",
+              "+p|body/tbl1/tr0/tc0|",
+              " t|Berth one",
+              "-p|body/tbl0/tr1/tc0|",
+              "-p|body/tbl0/tr2/tc0|",
+              "+p|body/tbl1/tr1/tc0|",
+              "+p|body/tbl1/tr2/tc0|",
+              " t|Berth three"
+            ]
+          },
+          "failedChecks": [
+            "markup-output",
+            "libreoffice-output",
+            "assertion-paragraph-count"
+          ],
+          "outputSha256": "4181899069e566df3996b4d39a64b45ef85d282c486d0cf112566f39c44c0f54",
+          "paragraphs": 9,
+          "score": 0.0,
+          "tables": 2
+        },
+        "Fixed": {
+          "commit": "f6da76a255d15419fcb9e8e92c9893bc294abbbd",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "8b790b8962450b0e1e1b17bf01d37c700fe4b3481975fa5bbd0dc30976510094",
+          "paragraphs": 6,
+          "score": 100.0,
+          "tables": 1
+        }
+      },
+      "screenshot": "redline-reject-deleted-table-copy-above.png",
+      "screenshotSha256": "355e1cb1693e71114c0dd839c2240d71ad08b238794ce1a5c0f10baaa386f69a"
+    },
+    "redline-reject-deleted-table-copy-above-control": {
+      "inputSha256": "22f0c1c496fbb338bf3145350f55650579cc26887509eafce6cfc8769e80bb5a",
+      "issue": "JSv4/Docxodus#2025",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "d47a83d7d2fcb440ec950d622ccc0028e43ed67287d3bc668f4ae4e47614e420",
+          "paragraphs": 9,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Before": {
+          "commit": "78a13854a2d82039baeeaf42bf81dd6510344596",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "aff0884940f62a176ace2a614c830f60574e28150a5ac855e2438feb23b59317",
+          "paragraphs": 9,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Fixed": {
+          "commit": "f6da76a255d15419fcb9e8e92c9893bc294abbbd",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "aff0884940f62a176ace2a614c830f60574e28150a5ac855e2438feb23b59317",
+          "paragraphs": 9,
+          "score": 100.0,
+          "tables": 1
+        }
+      },
+      "screenshot": "redline-reject-deleted-table-copy-above-control.png",
+      "screenshotSha256": "0ee0c598dfb3ef5633a8957c910f766fdaaf3c2a916c309820ce811301d6a1b5"
+    },
+    "redline-reject-deleted-table-copy-control": {
+      "inputSha256": "d835dbe9ed79d0a40a5466f89a7c19263e098ad14b1d0a1a346f0486472bbf35",
+      "issue": "JSv4/Docxodus#2025",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "fc155ca55949f49005e64dff89f6b233a2b018c7b47df400d653c310d17dcbab",
+          "paragraphs": 5,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Before": {
+          "commit": "78a13854a2d82039baeeaf42bf81dd6510344596",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "a9211b83df6649865b83e2e52e224a566e819e6fd762b15a134e78ffbc833b23",
+          "paragraphs": 5,
+          "score": 100.0,
+          "tables": 1
+        },
+        "Fixed": {
+          "commit": "f6da76a255d15419fcb9e8e92c9893bc294abbbd",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "a9211b83df6649865b83e2e52e224a566e819e6fd762b15a134e78ffbc833b23",
+          "paragraphs": 5,
+          "score": 100.0,
+          "tables": 1
+        }
+      },
+      "screenshot": "redline-reject-deleted-table-copy-control.png",
+      "screenshotSha256": "bbf870670b9c9a91bc5668db1f48b26554f051f3dfb6484f25d7056fe40a1002"
+    }
+  },
+  "composeSha256": "d01a0ef45cda5fef0d2761760082e0e9a7f80c432b6f3da1676e6ac4e9d6ac53",
+  "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+  "metric": 42,
+  "schema": 1,
+  "scope": "Focused runs of the four new comparison-track cases; not a suite score. No reference application capture.",
+  "suite": "redline-v70"
+}

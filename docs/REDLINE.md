@@ -1603,3 +1603,27 @@ these inputs was not captured. No metric contract changes. Earlier inputs and ca
 Not cased: the same shape in headers, footers, notes and table cells, which goes through the same code and is covered by
 Docxodus's own tests, and the old formatting of a mark that stays, which the round trip does not read.
 [Measured outcomes](results/reformatted-insertions/README.md).
+
+## A moved table whose copy was deleted (Docxodus #2025)
+
+`redline-v70` adds two reproducers and two controls with the `revision-resolve` operation and `reject-all`. A table row can be
+marked inserted or deleted, but not moved. Word marks the rows of a moved table `w:ins` at the new place. In two Word documents
+the copy had been deleted later, and its rows carry only `w:del`: the `w:moveTo` on their text and the move's range, which
+starts in the paragraph before the table and ends as the table's last child, are the one record of where they came from.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| `redline-reject-deleted-table-copy` | a two-row table moved down past a paragraph, the copy then deleted | the table at its old place only |
+| its control | the same move, the copy kept (`w:ins` on its rows) | the same |
+| `redline-reject-deleted-table-copy-above` | a table with an empty middle row moved up past a paragraph, the copy then deleted | the table at its old place only |
+| its control | three paragraphs moved into the empty rows of a table, the rows then deleted; the range starts and ends in its cells | the paragraphs at their old place, and the empty table |
+
+`78a13854` rejected the deletion, which kept the copy's rows, and the move, which took their text: an empty table stayed. The
+round trip and `paragraph-count` on the output catch it, and so does LibreOffice's own reading of the output.
+`resolutionReview` requires 3 listed changes (the source's rows, the copy's rows and the move), or 2 for the last control. Each
+expected document is the one the changes were made to; how Word resolves these inputs was not captured. No metric contract
+changes. Earlier inputs and case assertions are unchanged.
+
+Not cased: deciding the deletion or the move on its own, which Docxodus's own tests cover, and rows moved into another table
+where the range starts in the cell above them, which can also be text moved into rows that were there.
+[Measured outcomes](results/deleted-table-copies/README.md).

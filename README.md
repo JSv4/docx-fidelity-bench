@@ -1,3 +1,14 @@
+`redline-v70` adds four comparison-track cases, resolved in the session, for
+[JSv4/Docxodus#2025](https://github.com/JSv4/Docxodus/issues/2025). A table was moved with tracking on and the moved copy
+was then deleted. Rejecting everything must leave the table at its old place only:
+- `redline-reject-deleted-table-copy` (moved down) and `redline-reject-deleted-table-copy-above` (moved up, with an empty
+  row) left an empty table where the copy was.
+
+The controls are a copy that was not deleted, and text moved into the empty rows of a table that was there, which must stay.
+No check is new. Docxodus `main` 78a13854 fails both reproducers and passes both controls; f6da76a2, which has the unmerged
+fix ([JSv4/Docxodus#2027](https://github.com/JSv4/Docxodus/pull/2027)), passes all four. All earlier inputs and case
+assertions are unchanged. See [the measured outcomes and labelled screenshots](docs/results/deleted-table-copies/README.md).
+
 `redline-v69` adds six comparison-track cases, resolved by `RevisionProcessor`, for a defect fixed in
 [JSv4/Docxodus#2024](https://github.com/JSv4/Docxodus/pull/2024). Something was inserted or moved with tracking on, and
 its paragraph mark or table row then had its formatting changed too. Rejecting everything must give the original back:

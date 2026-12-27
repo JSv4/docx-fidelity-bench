@@ -1,3 +1,9 @@
+The four redline cases for Docxodus #2025 contain original harbour text, one-column tables and literal OOXML authored in
+`bench/redline_fixtures.py`. The shape of the markup follows what two Word documents in Docxodus's own tests hold; no text,
+file or other content of theirs is imported, nor any product test, helper, image or font program. The four screenshot sheets
+in `docs/results/deleted-table-copies/` show LibreOffice PDFs of those inputs, the authored outputs and Docxodus's outputs,
+composed by that folder's `Compose.py`; no Word output is included.
+
 The six redline cases for Docxodus #2024 contain original harbour text, a one-column table and literal OOXML authored in
 `bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The six
 screenshot sheets in `docs/results/reformatted-insertions/` show LibreOffice PDFs of those inputs, the authored outputs and
