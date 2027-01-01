@@ -2412,11 +2412,91 @@
         "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
       },
       "sha256": "c2da9300e0840f3d21a2d21012060e1d941d3917a5a5d80406867b777ff62dd5"
+    },
+    {
+      "action": "enter-over-word",
+      "control": false,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Hoist the ",
+          "X at dawn."
+        ],
+        "paragraphs": 2,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "enter-over-word",
+      "input": "fixtures/editor/enter-over-word.docx",
+      "issue": "JSv4/Docxodus#2004",
+      "keys": [
+        [
+          "select",
+          "pennant"
+        ],
+        [
+          "press",
+          "Enter"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "5ccafd595ef668a09404bee9b84fc98f34a01d858980a18b70f1692ec258cd56"
+    },
+    {
+      "action": "enter-over-word",
+      "control": true,
+      "expected": {
+        "insertions": 0,
+        "marked": [
+          "Hoist the ",
+          "X at dawn."
+        ],
+        "paragraphs": 2,
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "enter-over-word-control",
+      "input": "fixtures/editor/enter-over-word-control.docx",
+      "issue": "JSv4/Docxodus#2004",
+      "keys": [
+        [
+          "select",
+          "pennant"
+        ],
+        [
+          "press",
+          "Delete"
+        ],
+        [
+          "press",
+          "Enter"
+        ],
+        [
+          "type",
+          "X"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "5ccafd595ef668a09404bee9b84fc98f34a01d858980a18b70f1692ec258cd56"
     }
   ],
-  "generatorSha256": "054c550b81a8f9584ad00a681ed1155c239abcc7ff8817c83f594edd6d8508d9",
+  "generatorSha256": "f98d90275a55e747feae37cff67464cad8c77635e631cdfe8581b6e956789ccc",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v6",
-  "version": 6
+  "suite": "editor-ui-v7",
+  "version": 7
 }

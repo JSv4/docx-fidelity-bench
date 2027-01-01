@@ -1,3 +1,19 @@
+`redline-v71` adds three comparison-track cases for [JSv4/Docxodus#2033](https://github.com/JSv4/Docxodus/issues/2033). A
+space between two words became a no-break space. The redline must track that space and leave the words around it alone:
+- `redline-respelled-space` and `redline-respelled-space-beside-edit` (where a word further on changed too) had the matched
+  text deleted and inserted whole.
+
+The control changes only the word. No check is new. Docxodus `main` eb32fa82 fails both reproducers and passes the control;
+ffccd244, which has the unmerged fix ([JSv4/Docxodus#2035](https://github.com/JSv4/Docxodus/pull/2035)), passes all three. All
+earlier inputs and case assertions are unchanged. See
+[the measured outcomes and labelled screenshots](docs/results/respelled-spaces/README.md).
+
+`editor-ui-v7` adds two browser cases for [JSv4/Docxodus#2004](https://github.com/JSv4/Docxodus/issues/2004):
+`enter-over-word` selects a word within a paragraph and presses Enter, which must delete the word and split the paragraph
+there (control: Delete first, then Enter). `main` eb32fa82 fails the reproducer and passes the control; 87fdf024, which has the
+unmerged fix ([JSv4/Docxodus#2036](https://github.com/JSv4/Docxodus/pull/2036)), passes both. The seventy earlier editor
+cases are unchanged. See [the measured outcomes and labelled screenshots](docs/results/enter-over-selection/README.md).
+
 `redline-v70` adds four comparison-track cases, resolved in the session, for
 [JSv4/Docxodus#2025](https://github.com/JSv4/Docxodus/issues/2025). A table was moved with tracking on and the moved copy
 was then deleted. Rejecting everything must leave the table at its old place only:
@@ -783,7 +799,8 @@ An additional [unweighted editor browser diagnostic](docs/editor/README.md) cove
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
 reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
 line-break, list and paste inputs, `editor-ui-v4` twenty-six picture, field, link and citation inputs,
-`editor-ui-v5` twelve key and click inputs and `editor-ui-v6` six citation inputs, above).
+`editor-ui-v5` twelve key and click inputs, `editor-ui-v6` six citation inputs and `editor-ui-v7` two
+selection inputs, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.

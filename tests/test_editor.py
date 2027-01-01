@@ -30,7 +30,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(35, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(36, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -530,7 +530,8 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         self.assertFalse(dropped['notes'])
 
     def test_key_pairs_differ_only_in_their_trigger(self):
-        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c and c['issue'] != 'JSv4/Docxodus#1958'}
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c
+                 and c['issue'] not in ('JSv4/Docxodus#1958', 'JSv4/Docxodus#2004')}
         self.assertEqual(12, len(cases))
         self.assertEqual({c['issue'] for c in cases.values()},
                          {f'JSv4/Docxodus#{n}' for n in (1924, 1925, 1926, 1927, 1928)})
@@ -565,6 +566,17 @@ class EditorDiagnosticContractTests(unittest.TestCase):
         for cid in [c for c in cases if not c.endswith('-control')]:
             # The same keys; only where the first paragraph cites its note differs.
             self.assertEqual(cases[cid]['keys'], cases[cid + '-control']['keys'])
+
+    def test_enter_that_keeps_the_selected_word_fails(self):
+        para, run = editor_fixtures.para, editor_fixtures.run
+        def checks(*paragraphs):
+            return self._keys('enter-over-word', body=''.join(para(runs=run(text)) for text in paragraphs))[1]
+        self.assertTrue(all(checks('Hoist the ', 'X at dawn.').values()))
+        self.assertFalse(checks('Hoist the ', 'Xpennant at dawn.')['marked'])
+        cases = {c['id']: c for c in editor_fixtures.validate()['cases']}
+        reproducer, control = cases['enter-over-word'], cases['enter-over-word-control']
+        self.assertEqual(reproducer['sha256'], control['sha256'])
+        self.assertEqual(control['keys'], reproducer['keys'][:1] + [['press', 'Delete']] + reproducer['keys'][1:])
 
 
 if __name__ == '__main__':
