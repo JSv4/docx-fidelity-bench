@@ -1648,3 +1648,24 @@ How Word compares these inputs was not captured. No metric contract changes. Ear
 Not cased: words that differ only in case under the case-insensitive option, which the adapter does not set, and comment or
 bookmark edges beside the space. Docxodus's own tests cover both.
 [Measured outcomes](results/respelled-spaces/README.md).
+
+## Text beside an inline content control (Docxodus #2034)
+
+`redline-v72` adds two reproducers and one control with the `compare` operation. Both documents have the same inline content
+control, and words just before it were added or removed.
+
+| Case | Change | Content control | Most revisions |
+| --- | --- | --- | --- |
+| `redline-control-edge-insertion` | ` on demand` added | ` weekly`, with the space | 2 |
+| `redline-control-edge-deletion` | ` on demand` removed | ` weekly`, with the space | 2 |
+| `redline-control-edge-control` | ` on demand` added | `weekly`, the space outside it | 2 |
+
+`fa616acd` matched the space at the control's edge with the one before `on demand`, so the control belonged to the kept text
+in one document and to the edit in the other. The round trips catch the lost and doubled text and the empty control.
+`untracked-text` requires the control's word to be untracked in the redline. Two revisions are allowed because Docxodus writes the
+added words and the space after them as two in the control case; the reproducers need only one. One control serves both
+reproducers, which differ only in direction. How Word compares these inputs was not captured. No metric contract changes.
+Earlier inputs and case assertions are unchanged.
+
+Not cased: smart tags, controls inside links and moved paragraphs. The tests in JSv4/Docxodus#2039 cover them.
+[Measured outcomes](results/inline-control-edges/README.md).

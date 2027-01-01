@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v71', 'version': 71}
+SUITE = {'id': 'redline-v72', 'version': 72}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -440,6 +440,7 @@ def generate():
     reformatted_insertions(corpus)
     deleted_moved_tables(corpus)
     respelled_spaces(corpus)
+    inline_control_edges(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5508,3 +5509,32 @@ def respelled_spaces(corpus):
                        {'body': p(t(start) + change(' ', nbsp, respelled) + t(middle + ' ') + change('east', 'west', edited) + t(end)) + closing},
                        [untracked(start, middle, end.strip(), CLOSING), paragraph_count(2),
                         {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2 * (respelled + edited)}])
+
+
+def inline_control_edges(corpus):
+    """Words added or removed just before an inline content control that starts with a space (JSv4/Docxodus#2034).
+
+    The words bring a space of their own, so the space at the control's edge can be matched with it. Docxodus `fa616acd` then
+    wrote the control with the kept text on one side and with the edit on the other. With words added, rejecting lost the
+    control's text; with words removed, accepting left an empty control and rejecting wrote the text twice. In the control case
+    the space stands outside the content control. The added words and their space may be two revisions beside each other."""
+    def control(text):
+        return ('<w:sdt><w:sdtPr><w:tag w:val="Term"/><w:id w:val="2034"/></w:sdtPr><w:sdtContent>'
+                + t(text) + '</w:sdtContent></w:sdt>')
+    start, added, end, closing = 'The mooring fee falls due', ' on demand', ' at the quay office.', p(t(CLOSING))
+    cases = [
+        ('control-edge-insertion', 'reproducer', 'Words added before an inline content control that starts with a space', True, False),
+        ('control-edge-deletion', 'reproducer', 'Words removed before an inline content control that starts with a space', True, True),
+        ('control-edge-control', 'control', 'Words added before an inline content control, the space outside it', False, False)]
+    for case_id, kind, what, inside, removed in cases:
+        rev, space = Revisions(), '' if inside else ' '
+        held = control(' weekly' if inside else 'weekly')
+
+        def body(words):
+            return {'body': p(t(start) + words + (t(space) if space else '') + held + t(end)) + closing}
+
+        corpus.compare('redline-' + case_id, 'revisions', kind, 'JSv4/Docxodus#2034', what,
+                       body(t(added) if removed else ''), body('' if removed else t(added)),
+                       body(rev.dele(t(added)) if removed else rev.ins(t(added))),
+                       [untracked(start, 'weekly', end.strip(), CLOSING), paragraph_count(2),
+                        {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2}])

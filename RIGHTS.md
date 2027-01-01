@@ -1,3 +1,13 @@
+The three redline cases for Docxodus #2034 contain original harbour text and literal OOXML authored in
+`bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The three
+screenshot sheets in `docs/results/inline-control-edges/` show LibreOffice PDFs of those inputs, the authored outputs and
+Docxodus's outputs, composed by that folder's `Compose.py`; no Word output is included.
+
+The two editor cases for Docxodus #2037 contain original harbour text and literal OOXML authored in
+`bench/editor_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The two screenshot
+sheets in `docs/results/delete-equal-word/` show the shipped editor's own page in Chromium, composed by that folder's
+`Compose.py`; no Word output is included.
+
 The three redline cases for Docxodus #2033 contain original harbour text and literal OOXML authored in
 `bench/redline_fixtures.py`. The issue was reported by someone outside the project; no text, file or other content of it is
 imported, nor any product test, helper, image or font program. The three screenshot sheets in

@@ -2492,11 +2492,77 @@
         "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
       },
       "sha256": "5ccafd595ef668a09404bee9b84fc98f34a01d858980a18b70f1692ec258cd56"
+    },
+    {
+      "action": "delete-first-equal-word",
+      "control": false,
+      "expected": {
+        "bold": [],
+        "insertions": 0,
+        "marked": [
+          "Hoist the red pennant."
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "delete-first-equal-word",
+      "input": "fixtures/editor/delete-first-equal-word.docx",
+      "issue": "JSv4/Docxodus#2037",
+      "keys": [
+        [
+          "select",
+          "red "
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "f3333dcd9bd7c911c095c32e4cd1cda2a2c96b066f576eef2c8d41f3b4748abc"
+    },
+    {
+      "action": "delete-first-equal-word",
+      "control": true,
+      "expected": {
+        "bold": [],
+        "insertions": 0,
+        "marked": [
+          "Hoist the red pennant."
+        ],
+        "rangeMarkers": 0,
+        "tabs": 0
+      },
+      "id": "delete-first-equal-word-control",
+      "input": "fixtures/editor/delete-first-equal-word-control.docx",
+      "issue": "JSv4/Docxodus#2037",
+      "keys": [
+        [
+          "select",
+          "new "
+        ],
+        [
+          "press",
+          "Delete"
+        ]
+      ],
+      "rights": {
+        "assets": "No imported document, font program, image, or external resource",
+        "author": "John Scrudato IV",
+        "license": "MIT",
+        "origin": "Original literal OOXML, footnotes, field instructions, list numbering and harbour text authored for this diagnostic"
+      },
+      "sha256": "d679fb4533a715707873f88c39e06de202607e6a929c3abed3049d0668157ec8"
     }
   ],
-  "generatorSha256": "f98d90275a55e747feae37cff67464cad8c77635e631cdfe8581b6e956789ccc",
+  "generatorSha256": "b3311e34a268af8b9fcce962e193b7e257f1c8ccfd3bce14f6eab8615feb160a",
   "schema": 1,
   "scope": "Exact browser observations; no weighted PDF/redline fidelity score",
-  "suite": "editor-ui-v7",
-  "version": 7
+  "suite": "editor-ui-v8",
+  "version": 8
 }

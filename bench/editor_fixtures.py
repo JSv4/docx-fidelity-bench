@@ -364,6 +364,13 @@ for _control in (False, True):
     KEY_CASES.append(('enter-over-word', _control, 2004, {'body': para(runs=run('Hoist the pennant at dawn.'))},
                       [['select', 'pennant'], *([['press', 'Delete']] if _control else []), ['press', 'Enter'], ['type', 'X']],
                       {'marked': ['Hoist the ', 'X at dawn.'], 'paragraphs': 2}))
+# Docxodus #2037 (v8): the first of two equal words beside each other, which alone is bold, is selected and deleted. The
+# texts before and after do not say which word went, but the bold does: none may be left. In the control the words differ.
+for _control in (False, True):
+    _word = 'new ' if _control else 'red '
+    KEY_CASES.append(('delete-first-equal-word', _control, 2037,
+                      {'body': para(runs=run('Hoist the ') + run(_word, '<w:b/>') + run('red pennant.'))},
+                      [['select', _word], ['press', 'Delete']], {'marked': ['Hoist the red pennant.'], 'bold': []}))
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -451,7 +458,7 @@ def generate(root=ROOT):
                                  'origin': 'Original literal OOXML, footnotes, field instructions, list numbering and harbour text '
                                            'authored for this diagnostic',
                                  'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v7', 'version': 7,
+    registry = {'schema': 1, 'suite': 'editor-ui-v8', 'version': 8,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -461,14 +468,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v7' or registry.get('version') != 7:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v8' or registry.get('version') != 8:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 72 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all thirty-six reproducer/control pairs')
+    if len(ids) != 74 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all thirty-seven reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

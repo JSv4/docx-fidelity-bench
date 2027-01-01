@@ -1,0 +1,175 @@
+{
+  "builds": {
+    "Authored calibration": "authored",
+    "Before": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+    "Fixed": "ee72df036a17ab9cf5f518a0deb1ed67ba4ca10c"
+  },
+  "cases": {
+    "redline-control-edge-control": {
+      "inputSha256": "e178bd68376b7f831e9a40e927bf59523a444614cdab3dc567f5a359557113a1",
+      "issue": "JSv4/Docxodus#2034",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "f23bfe223aa51ceb58880b6df9c969de54c5bde8abfaec2d43051cb45282bef0",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "4e809ae77840e8d9efba9448fb1cc27b393b5876649b4bc09fd3e0b88eeaa369",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Fixed": {
+          "commit": "ee72df036a17ab9cf5f518a0deb1ed67ba4ca10c",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "4e809ae77840e8d9efba9448fb1cc27b393b5876649b4bc09fd3e0b88eeaa369",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-control-edge-control.png",
+      "screenshotSha256": "90c7ab4d23034fe317ecd456356d58d2ddb3971dc9ffbf115e9e86fa2ef9688b"
+    },
+    "redline-control-edge-deletion": {
+      "inputSha256": "bbc6a9393cd86189dfa4854772d3bee45d936e376b34f5fe6bf5faf5a6eb9064",
+      "issue": "JSv4/Docxodus#2034",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "b2b9bc7f552984e2e119d4e48a052ca6274c800865bdb637748ddf52024176cb",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+          "diffs": {
+            "libreoffice-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,3 @@",
+              " p|body",
+              "-t|The mooring fee falls due on demand weekly at the quay office.",
+              "+t|The mooring fee falls due weeklyon demand weekly at the quay office.",
+              " p|body"
+            ],
+            "markup-accepted": [
+              "--- expected",
+              "+++ actual",
+              "@@ -6,2 +6,4 @@",
+              " m|sdt-end",
+              "+m|sdt-begin",
+              "+m|sdt-end",
+              " t| at the quay office."
+            ],
+            "markup-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,7 @@",
+              " p|body|",
+              "-t|The mooring fee falls due on demand",
+              "+t|The mooring fee falls due",
+              "+m|sdt-begin",
+              "+t| weekly",
+              "+m|sdt-end",
+              "+t|on demand",
+              " m|sdt-begin"
+            ]
+          },
+          "failedChecks": [
+            "markup-accepted",
+            "markup-rejected",
+            "libreoffice-rejected"
+          ],
+          "outputSha256": "8edd5b83b332c0d96183ada776c0fff63936f0156ec254320c7b38b01198d41b",
+          "score": 0.0,
+          "trackedCharacters": 16
+        },
+        "Fixed": {
+          "commit": "ee72df036a17ab9cf5f518a0deb1ed67ba4ca10c",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "51b89a9cffd5b55cc2b3031df32a558b3681da1526ea43082d1bf75d4e0db004",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-control-edge-deletion.png",
+      "screenshotSha256": "ef23a6c9177b723e5526248d884fdd1063f89fd5e14559220fca09215e38187e"
+    },
+    "redline-control-edge-insertion": {
+      "inputSha256": "a8386844823b434136707de96633baaf4503d0d70ac581b25e4f1a4cd1066647",
+      "issue": "JSv4/Docxodus#2034",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "3821d8615b79df74873f743fec44ddbfc5fb3afbb59859ee60e524914879a026",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+          "diffs": {
+            "libreoffice-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,3 @@",
+              " p|body",
+              "-t|The mooring fee falls due weekly at the quay office.",
+              "+t|The mooring fee falls due  at the quay office.",
+              " p|body"
+            ],
+            "markup-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,5 +2,4 @@",
+              " p|body|",
+              "-t|The mooring fee falls due",
+              "+t|The mooring fee falls due ",
+              " m|sdt-begin",
+              "-t| weekly",
+              " m|sdt-end"
+            ]
+          },
+          "failedChecks": [
+            "markup-rejected",
+            "libreoffice-rejected",
+            "assertion-untracked-text"
+          ],
+          "outputSha256": "b86cbb62b20bce1f54b52a64b8fade8f6fd775bf20afe6ee03ad88e0de968969",
+          "score": 0.0,
+          "trackedCharacters": 16
+        },
+        "Fixed": {
+          "commit": "ee72df036a17ab9cf5f518a0deb1ed67ba4ca10c",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "9199c5c7bf14fdcb09ec766ea182dfef34fbc7a239929cca3393bb6a5ea2a532",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-control-edge-insertion.png",
+      "screenshotSha256": "a67ca3ee1f04eb2ad6353dcb9a2e9e45cbc5c81150689aa94a17cfbe71e5ad04"
+    }
+  },
+  "composeSha256": "a0109ea9a481d480f0b1b20954d77ee29bbd2ec7e52e3e8ff1efb29fdf34e22d",
+  "libreoffice": "LibreOffice 25.8.7.3 580(Build:3)",
+  "metric": 42,
+  "schema": 1,
+  "scope": "Focused runs of the three new comparison-track cases; not a suite score. No reference application capture.",
+  "suite": "redline-v72"
+}
