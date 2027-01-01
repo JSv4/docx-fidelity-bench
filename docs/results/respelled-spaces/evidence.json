@@ -1,0 +1,118 @@
+{
+  "builds": {
+    "Authored calibration": "authored",
+    "Before": "eb32fa82df166f7734300f43406dc49a0b9f0e1f",
+    "Fixed": "ffccd244b6ee02e553d842dc9898f312a9be8e10"
+  },
+  "cases": {
+    "redline-respelled-space": {
+      "inputSha256": "0ccf55a370bf30916070297ec36e9d9d5fb9614f3899067c187dbb4ebab9e7bc",
+      "issue": "JSv4/Docxodus#2033",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "da4cc2c881fc5acb3b9b9c9b12878b9882d59c90ea4538ae5767cb351a44a69c",
+          "score": 100.0,
+          "trackedCharacters": 2
+        },
+        "Before": {
+          "commit": "eb32fa82df166f7734300f43406dc49a0b9f0e1f",
+          "diffs": {},
+          "failedChecks": [
+            "assertion-untracked-text"
+          ],
+          "outputSha256": "3f69b52d37e297dd81362015734113db6c0db62d69c57995e1f204983a957749",
+          "score": 0.0,
+          "trackedCharacters": 170
+        },
+        "Fixed": {
+          "commit": "ffccd244b6ee02e553d842dc9898f312a9be8e10",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "8989e9600a64d8c83b14cd14b7ccce278da7c51eef0a176c283a0c5262bf5590",
+          "score": 100.0,
+          "trackedCharacters": 2
+        }
+      },
+      "screenshot": "redline-respelled-space.png",
+      "screenshotSha256": "e0f169681e9bb97999559f2e2decdf12e8fb5a054d776e8ec28c5ace503bd5b7"
+    },
+    "redline-respelled-space-beside-edit": {
+      "inputSha256": "0ccf55a370bf30916070297ec36e9d9d5fb9614f3899067c187dbb4ebab9e7bc",
+      "issue": "JSv4/Docxodus#2033",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "a421d6c40b0f627dc4fef521eb71950e1dcd8e06638e3838558c35e0f8224133",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "eb32fa82df166f7734300f43406dc49a0b9f0e1f",
+          "diffs": {},
+          "failedChecks": [
+            "assertion-untracked-text"
+          ],
+          "outputSha256": "26d60c68357d18fbc4e32f455e87d02f1aa4d6fbf69f141b3f3ac9304e44162d",
+          "score": 0.0,
+          "trackedCharacters": 134
+        },
+        "Fixed": {
+          "commit": "ffccd244b6ee02e553d842dc9898f312a9be8e10",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "a49136321116de2681e4661ef0efc73c7c11557942de1156c32f246aa830a2a6",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-respelled-space-beside-edit.png",
+      "screenshotSha256": "f2935014e0fb73a5ef2dddac821319b2d980368c107464cfdb045984b4e55e97"
+    },
+    "redline-respelled-space-control": {
+      "inputSha256": "0ccf55a370bf30916070297ec36e9d9d5fb9614f3899067c187dbb4ebab9e7bc",
+      "issue": "JSv4/Docxodus#2033",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "52cfcbf264acb4e448b45f1179e35638f8827027035681e47770f6a760d8b531",
+          "score": 100.0,
+          "trackedCharacters": 8
+        },
+        "Before": {
+          "commit": "eb32fa82df166f7734300f43406dc49a0b9f0e1f",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "05a2e58919b9e9ae315e1102fe8ade879a24923d1264278918fc3ac37272a5c8",
+          "score": 100.0,
+          "trackedCharacters": 8
+        },
+        "Fixed": {
+          "commit": "ffccd244b6ee02e553d842dc9898f312a9be8e10",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "05a2e58919b9e9ae315e1102fe8ade879a24923d1264278918fc3ac37272a5c8",
+          "score": 100.0,
+          "trackedCharacters": 8
+        }
+      },
+      "screenshot": "redline-respelled-space-control.png",
+      "screenshotSha256": "0a9bded8772fa363dd6ac7ded006c233b7f9ddb81bd4b8496a3dd72e5d309132"
+    }
+  },
+  "composeSha256": "fa2f3ec48a33ec1b47d43a56d5f353d7875ad6cde82da5201b8925e749ceb42a",
+  "libreoffice": "LibreOffice 25.8.7.3 580(Build:3)",
+  "metric": 42,
+  "schema": 1,
+  "scope": "Focused runs of the three new comparison-track cases; not a suite score. No reference application capture.",
+  "suite": "redline-v71"
+}

@@ -358,6 +358,12 @@ for _control in (False, True):
          [['select', ' at dusk.'], ['press', 'Delete'], ['caret', 'at', 'Hoist'], *PILOT_END, ['type', 'X']],
          {'cited': [_first + 'X', 'Hoist the pennant at dawn.'], 'marked': ['Signal the pilotX', 'Hoist the pennant at dawn.'], **NOTE_KEPT}),
     ]
+# Docxodus #2004 (v7): a word selected within one paragraph, then Enter and a typed character. The word is deleted and the
+# paragraph splits there, so the character starts the new one. The control presses Delete first, so Enter has no selection.
+for _control in (False, True):
+    KEY_CASES.append(('enter-over-word', _control, 2004, {'body': para(runs=run('Hoist the pennant at dawn.'))},
+                      [['select', 'pennant'], *([['press', 'Delete']] if _control else []), ['press', 'Enter'], ['type', 'X']],
+                      {'marked': ['Hoist the ', 'X at dawn.'], 'paragraphs': 2}))
 STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr>'
           f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="22"/>'
           '</w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
@@ -445,7 +451,7 @@ def generate(root=ROOT):
                                  'origin': 'Original literal OOXML, footnotes, field instructions, list numbering and harbour text '
                                            'authored for this diagnostic',
                                  'assets': 'No imported document, font program, image, or external resource'}})
-    registry = {'schema': 1, 'suite': 'editor-ui-v6', 'version': 6,
+    registry = {'schema': 1, 'suite': 'editor-ui-v7', 'version': 7,
                 'scope': 'Exact browser observations; no weighted PDF/redline fidelity score',
                 'generatorSha256': digest(Path(__file__)), 'cases': cases}
     write_json(folder / 'manifest.json', registry)
@@ -455,14 +461,14 @@ def generate(root=ROOT):
 def validate(root=ROOT):
     root = Path(root)
     registry = read_json(root / 'fixtures/editor/manifest.json')
-    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v6' or registry.get('version') != 6:
+    if registry.get('schema') != 1 or registry.get('suite') != 'editor-ui-v7' or registry.get('version') != 7:
         raise ValueError('Unknown editor diagnostic contract')
     if registry.get('generatorSha256') != digest(Path(__file__)):
         raise ValueError('Editor generator changed without regeneration')
     cases = registry.get('cases')
     ids = [c['id'] for c in cases]
-    if len(ids) != 70 or len(set(ids)) != len(ids):
-        raise ValueError('Editor diagnostic requires all thirty-five reproducer/control pairs')
+    if len(ids) != 72 or len(set(ids)) != len(ids):
+        raise ValueError('Editor diagnostic requires all thirty-six reproducer/control pairs')
     for case in cases:
         if case['input'] != f"fixtures/editor/{case['id']}.docx" or digest(root / case['input']) != case['sha256']:
             raise ValueError('Editor input missing or changed: ' + case['id'])

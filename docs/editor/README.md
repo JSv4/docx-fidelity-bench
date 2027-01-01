@@ -1,17 +1,18 @@
-# Editor browser diagnostic v6
+# Editor browser diagnostic v7
 
 This unweighted diagnostic exercises the shipped `mountRibbon` and `DocxEditor` surface.
 It is separate from the PDF and redline metrics. It does not claim Word layout parity or
 satisfy the standalone PDF export's browser-sandbox eligibility contract.
 
-Seventy original inputs form thirty-five reproducer/control pairs: empty move/custom-XML review counts,
+Seventy-two original inputs form thirty-six reproducer/control pairs: empty move/custom-XML review counts,
 unanchored revision lookup, ArrowRight across a tab, actual plain/rich clipboard copy
 with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, (v3, Docxodus
 #1911, #1912, #1914 and #1916) a line break before a deletion or an atom, a list item's tracked deletion on the page,
 and a rich paste into a paragraph that holds text, (v4) thirteen gestures beside pictures, fields, links and note
 citations, (v5, Docxodus #1924 to #1928) Enter in a footnote and before a tracked deletion, Ctrl+B with a collapsed
 caret, Tab before an atom, a click on a list item's number, and a word deletion that takes a note citation in a list
-item, and (v6, Docxodus #1958) text replaced or typed right after a note citation. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
+item, (v6, Docxodus #1958) text replaced or typed right after a note citation, and (v7, Docxodus #2004) Enter over a word
+selected within one paragraph. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
 list numbering, footnotes, clipboard markup, an 8 by 8 solid-colour PNG, identities, expected text and native carrier counts. No
 product fixtures, test
 harness, private editor state, imported document, or generation helper is copied in.
@@ -173,12 +174,17 @@ Tracked changes are off, as in the editor's default. The saved-document fact `ci
 paragraph's own text with a `^` for each note citation, and `^( )` around other text formatted as superscript, which text
 typed beside a citation must not become. A citation takes no room in the paragraph's text, so `text` and `paragraphs` read
 the same wherever it goes. `marked` and `noteText` check that nothing else changed: no line break or tracked deletion left
-behind, and the footnote's words kept. Enter over a selection inside one paragraph is not cased: Docxodus
-then keeps the selected text, citation or not ([#2004](https://github.com/JSv4/Docxodus/issues/2004)).
+behind, and the footnote's words kept. Enter over a selection inside one paragraph is the v7 pair.
 
 An empty paragraph now has no text node in Docxodus's page, so the `caret` helper falls back to the paragraph's own start
 for it. The sixty-four v1 to v5 inputs, keys and checks are unchanged.
 [Measured outcomes and labelled screenshots](../results/moved-bookmarks-and-citation-replacements/README.md).
+
+The v7 pair (version 7, [#2004](https://github.com/JSv4/Docxodus/issues/2004)), `enter-over-word`, selects `pennant` in
+`Hoist the pennant at dawn.`, presses Enter and types `X`. The saved paragraphs must be `Hoist the ` and `X at dawn.`: Enter
+deletes the word, then splits the paragraph there. The control presses Delete first, so Enter has no selection. Tracked
+changes are off. The seventy v1 to v6 inputs, keys and checks are unchanged.
+[Measured outcomes and labelled screenshots](../results/enter-over-selection/README.md).
 
 The lookup case calls the public `revisionAt` on a detached copy of the actual rendered mark,
 then accepts that entry through the public API. The saved OOXML must have accepted the real
@@ -196,7 +202,7 @@ Every run binds exact clean renderer source, the production build receipt and ru
 hashes, the additional ribbon build command/bundle hash, browser version/executable hash,
 input manifest, action scripts, saved DOCX and labeled screenshot hashes. All declarations
 and input hashes are checked before and after the run. Unsupported browser/runtime actions
-remain unmeasured; the summary is complete only when all seventy actions are observed and every
+remain unmeasured; the summary is complete only when all seventy-two actions are observed and every
 control passes. Individual failures remain visible. There is no weighted score.
 
 Provision .NET 10, the WASM workload, Node and Chromium as described in the main README.

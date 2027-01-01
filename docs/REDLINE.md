@@ -1627,3 +1627,24 @@ changes. Earlier inputs and case assertions are unchanged.
 Not cased: deciding the deletion or the move on its own, which Docxodus's own tests cover, and rows moved into another table
 where the range starts in the cell above them, which can also be text moved into rows that were there.
 [Measured outcomes](results/deleted-table-copies/README.md).
+
+## A space that became a no-break space (Docxodus #2033)
+
+`redline-v71` adds two reproducers and one control with the `compare` operation. Docxodus matches a no-break space with an
+ordinary one by default, so that swapping them does not unmatch the words beside them. The redline must still give back each
+document's own space.
+
+| Case | Change | Most revisions |
+| --- | --- | --- |
+| `redline-respelled-space` | one space of a paragraph became a no-break space | 2 |
+| `redline-respelled-space-beside-edit` | the same, and a word further on was replaced | 4 |
+| `redline-respelled-space-control` | the word was replaced, every space the same | 2 |
+
+`eb32fa82` deleted and inserted all the matched text around the space. Accepting and rejecting still gave the two documents,
+so the round trip does not catch it: `untracked-text` does. It requires the words beside the space to be untracked, so a
+redline that replaces `buoy 12` whole fails by design. `revision-count` only keeps the change from being cut into more pieces.
+How Word compares these inputs was not captured. No metric contract changes. Earlier inputs and case assertions are unchanged.
+
+Not cased: words that differ only in case under the case-insensitive option, which the adapter does not set, and comment or
+bookmark edges beside the space. Docxodus's own tests cover both.
+[Measured outcomes](results/respelled-spaces/README.md).

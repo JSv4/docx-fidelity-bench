@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v70', 'version': 70}
+SUITE = {'id': 'redline-v71', 'version': 71}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -439,6 +439,7 @@ def generate():
     restyled_deleted_endings(corpus)
     reformatted_insertions(corpus)
     deleted_moved_tables(corpus)
+    respelled_spaces(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5479,3 +5480,31 @@ def deleted_moved_tables(corpus):
         corpus.cases[-1]['revisionResolve'] = {'version': 1, 'resolution': 'reject-all'}
         corpus.cases[-1]['resolutionReview'] = {'version': 1, 'beforeCount': count, 'supported': True, 'resolutionSuccess': True}
         corpus.cases[-1]['revisionRegistry'] = {'version': 1, 'count': 0}
+
+
+def respelled_spaces(corpus):
+    """A space between two words that became a no-break space (JSv4/Docxodus#2033).
+
+    Docxodus matches the two spaces by default, so the words around them stay matched, but the redline must still give back
+    each document's own space. Docxodus `eb32fa82` did that by deleting and inserting the whole run of matched text, here the
+    whole paragraph. Accepting and rejecting were right, so `untracked-text` carries the requirement: the words beside the space
+    are untracked. `revision-count` only keeps the change from being cut into more pieces. In the second reproducer a word at the other end
+    of the paragraph changes too. The control changes that word alone."""
+    nbsp = '\u00a0'
+    start, middle, end, closing = 'The pilot boat meets every ship at buoy', '12 and leads it to the', ' quay before dark.', p(t(CLOSING))
+    cases = [
+        ('respelled-space', 'reproducer', 'A space between two words that became a no-break space', True, False),
+        ('respelled-space-beside-edit', 'reproducer', 'A space that became a no-break space, and a word that changed further on', True, True),
+        ('respelled-space-control', 'control', 'A word that changed, every space the same', False, True)]
+    for case_id, kind, what, respelled, edited in cases:
+        rev = Revisions()
+
+        def change(before, after, changed):
+            return rev.dele(t(before)) + rev.ins(t(after)) if changed else t(before)
+
+        corpus.compare('redline-' + case_id, 'revisions', kind, 'JSv4/Docxodus#2033', what,
+                       {'body': p(t(f'{start} {middle} east{end}')) + closing},
+                       {'body': p(t(f'{start}{nbsp if respelled else " "}{middle} {"west" if edited else "east"}{end}')) + closing},
+                       {'body': p(t(start) + change(' ', nbsp, respelled) + t(middle + ' ') + change('east', 'west', edited) + t(end)) + closing},
+                       [untracked(start, middle, end.strip(), CLOSING), paragraph_count(2),
+                        {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2 * (respelled + edited)}])

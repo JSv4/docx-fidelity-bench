@@ -1,3 +1,14 @@
+The three redline cases for Docxodus #2033 contain original harbour text and literal OOXML authored in
+`bench/redline_fixtures.py`. The issue was reported by someone outside the project; no text, file or other content of it is
+imported, nor any product test, helper, image or font program. The three screenshot sheets in
+`docs/results/respelled-spaces/` show LibreOffice PDFs of those inputs, the authored outputs and Docxodus's outputs, composed
+by that folder's `Compose.py`; no Word output is included.
+
+The two editor cases for Docxodus #2004 contain original harbour text and literal OOXML authored in
+`bench/editor_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The two screenshot
+sheets in `docs/results/enter-over-selection/` show the shipped editor's own page in Chromium, composed by that folder's
+`Compose.py`; no Word output is included.
+
 The four redline cases for Docxodus #2025 contain original harbour text, one-column tables and literal OOXML authored in
 `bench/redline_fixtures.py`. The shape of the markup follows what two Word documents in Docxodus's own tests hold; no text,
 file or other content of theirs is imported, nor any product test, helper, image or font program. The four screenshot sheets
