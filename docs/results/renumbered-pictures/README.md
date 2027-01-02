@@ -5,8 +5,8 @@ fix) and `862d9ee0` (with the unmerged fix, <DOCXODUS_PR_URL>), with LibreOffice
 These are not suite scores, and no Word output was captured. There is no Docxodus issue, so the cases carry no `issue`.
 
 `862d9ee0` is the fix on `main` `a9e6fb95`, on the branch `fix/picture-nonvisual-id-on-a9e6fb95` of `steketo/Docxodus`.
-The Docxodus pull request carries the same fix as commit `5cf0a32f`, rebased on `main` `924b48cb`, whose only changes
-since `a9e6fb95` are documentation, package descriptions and tests of them. The two commits change the same code; only
+The Docxodus pull request is commit `5cf0a32f`: the same fix, rebased on `main` `924b48cb`, whose only changes since
+`a9e6fb95` are documentation, package descriptions and tests of them. The two commits change the same code; only
 their comments and documentation differ, and those of `862d9ee0` still state the renumbering as Word's general
 behaviour, which was observed in one document only.
 
