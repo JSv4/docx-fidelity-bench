@@ -1,3 +1,9 @@
+The two redline cases for renumbered picture ids contain original harbour text, three single-colour 8x8 PNG squares and
+literal OOXML authored in `bench/redline_fixtures.py`. The numbering of the two ids follows what one real document showed; no
+text, file, image or other content of it is imported, nor any product test, helper or font program. The two screenshot sheets
+in `docs/results/renumbered-pictures/` show LibreOffice PDFs of those inputs, the authored outputs and Docxodus's outputs,
+composed by that folder's `Compose.py`; no Word output is included.
+
 The four redline cases for Docxodus #2040 contain original harbour text and literal OOXML authored in
 `bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The four
 screenshot sheets in `docs/results/empty-control-equation-link/` show LibreOffice PDFs of those inputs, the authored outputs and
