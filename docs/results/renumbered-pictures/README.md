@@ -4,9 +4,10 @@ Focused runs of the two cases `redline-v74` adds ([contract](../../REDLINE.md)),
 fix) and `862d9ee0` (with the unmerged fix, <DOCXODUS_PR_URL>), with LibreOffice 24.2.7.2 and the Open XML SDK validator.
 These are not suite scores, and no Word output was captured. There is no Docxodus issue, so the cases carry no `issue`.
 
-`862d9ee0` is the fix on `main` `a9e6fb95`. The Docxodus pull request carries the same change as `20bb870c`, rebased
-on `main` `924b48cb`, which changes only documentation, package descriptions and tests of them; the code diff of the two
-commits is identical.
+`862d9ee0` is the fix on `main` `a9e6fb95`, on the branch `fix/picture-nonvisual-id-on-a9e6fb95` of `steketo/Docxodus`.
+The Docxodus pull request carries the same change as `4ceb08bd`, on `main` `924b48cb`, whose only changes since
+`a9e6fb95` are documentation, package descriptions and tests of them. The two commits change the same code; only their
+comments and documentation differ.
 
 | Case | Kind | Revision records, authored | `a9e6fb95` (before) | `862d9ee0` (fixed) |
 | --- | --- | --- | --- | --- |
