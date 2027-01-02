@@ -1,7 +1,7 @@
 # A picture whose two ids the revised document renumbers
 
 Focused runs of the two cases `redline-v74` adds ([contract](../../REDLINE.md)), on Docxodus `main` `a9e6fb95` (before the
-fix) and `862d9ee0` (with the unmerged fix, <DOCXODUS_PR_URL>), with LibreOffice 24.2.7.2 and the Open XML SDK validator.
+fix) and `862d9ee0` (with the unmerged fix, https://github.com/JSv4/Docxodus/pull/2047), with LibreOffice 24.2.7.2 and the Open XML SDK validator.
 These are not suite scores, and no Word output was captured. There is no Docxodus issue, so the cases carry no `issue`.
 
 `862d9ee0` is the fix on `main` `a9e6fb95`, on the branch `fix/picture-nonvisual-id-on-a9e6fb95` of `steketo/Docxodus`.
