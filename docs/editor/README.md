@@ -1,18 +1,18 @@
-# Editor browser diagnostic v7
+# Editor browser diagnostic v8
 
 This unweighted diagnostic exercises the shipped `mountRibbon` and `DocxEditor` surface.
 It is separate from the PDF and redline metrics. It does not claim Word layout parity or
 satisfy the standalone PDF export's browser-sandbox eligibility contract.
 
-Seventy-two original inputs form thirty-six reproducer/control pairs: empty move/custom-XML review counts,
+Seventy-four original inputs form thirty-seven reproducer/control pairs: empty move/custom-XML review counts,
 unanchored revision lookup, ArrowRight across a tab, actual plain/rich clipboard copy
 with inline or class-based formatting, (v2, Docxodus #1886) four edits beside field atoms, (v3, Docxodus
 #1911, #1912, #1914 and #1916) a line break before a deletion or an atom, a list item's tracked deletion on the page,
 and a rich paste into a paragraph that holds text, (v4) thirteen gestures beside pictures, fields, links and note
 citations, (v5, Docxodus #1924 to #1928) Enter in a footnote and before a tracked deletion, Ctrl+B with a collapsed
 caret, Tab before an atom, a click on a list item's number, and a word deletion that takes a note citation in a list
-item, (v6, Docxodus #1958) text replaced or typed right after a note citation, and (v7, Docxodus #2004) Enter over a word
-selected within one paragraph. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
+item, (v6, Docxodus #1958) text replaced or typed right after a note citation, (v7, Docxodus #2004) Enter over a word
+selected within one paragraph, and (v8, Docxodus #2037) the first of two equal words deleted. `bench/editor_fixtures.py` authors the complete OOXML, Cedar, lamp and harbour text, field instructions,
 list numbering, footnotes, clipboard markup, an 8 by 8 solid-colour PNG, identities, expected text and native carrier counts. No
 product fixtures, test
 harness, private editor state, imported document, or generation helper is copied in.
@@ -186,6 +186,13 @@ deletes the word, then splits the paragraph there. The control presses Delete fi
 changes are off. The seventy v1 to v6 inputs, keys and checks are unchanged.
 [Measured outcomes and labelled screenshots](../results/enter-over-selection/README.md).
 
+The v8 pair (version 8, [#2037](https://github.com/JSv4/Docxodus/issues/2037)), `delete-first-equal-word`, selects the first
+`red ` of `Hoist the red red pennant.`, which alone is bold, and presses Delete. The text saved is the same whichever of the
+two words went, so `bold` carries the requirement: no bold text is left. In the control the bold word is `new `, which the
+text does tell apart. Tracked changes are off. Not cased: tracked changes, Backspace, Ctrl+X and equal words beside a field,
+which the tests in JSv4/Docxodus#2038 cover. The seventy-two v1 to v7 inputs, keys and checks are unchanged.
+[Measured outcomes and labelled screenshots](../results/delete-equal-word/README.md).
+
 The lookup case calls the public `revisionAt` on a detached copy of the actual rendered mark,
 then accepts that entry through the public API. The saved OOXML must have accepted the real
 insertion while preserving the unrelated empty markers. This deliberately tests the API's
@@ -202,7 +209,7 @@ Every run binds exact clean renderer source, the production build receipt and ru
 hashes, the additional ribbon build command/bundle hash, browser version/executable hash,
 input manifest, action scripts, saved DOCX and labeled screenshot hashes. All declarations
 and input hashes are checked before and after the run. Unsupported browser/runtime actions
-remain unmeasured; the summary is complete only when all seventy-two actions are observed and every
+remain unmeasured; the summary is complete only when all seventy-four actions are observed and every
 control passes. Individual failures remain visible. There is no weighted score.
 
 Provision .NET 10, the WASM workload, Node and Chromium as described in the main README.

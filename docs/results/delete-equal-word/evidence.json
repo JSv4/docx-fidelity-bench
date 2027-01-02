@@ -1,0 +1,393 @@
+{
+  "composeSha256": "fd3cad6df35c87249a9a12cd8ac638208b459feef9d12eec240d1858bbd8b71e",
+  "editor": {
+    "browser": "143.0.7499.4",
+    "builds": {
+      "Before": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+      "Fixed": "79fb073b9a415d2bc9b410b7ff024300bbb9a572"
+    },
+    "cases": {
+      "delete-first-equal-word": {
+        "control": false,
+        "issue": "JSv4/Docxodus#2037",
+        "renderers": {
+          "Before": {
+            "commit": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+            "failedChecks": [
+              "bold"
+            ],
+            "outputSha256": "3d7db43ad499c2ee1605c03d0cdbde4be8590b21f0b39725d4e6495ef88a0c17",
+            "passed": false,
+            "pngSha256": "406e677d48be66c65decfd0f5af5a7acd7eb717cc4d90e0bcde6eff4e5e4530e",
+            "saved": {
+              "bold": [
+                "red "
+              ],
+              "marked": [
+                "Hoist the red pennant."
+              ]
+            }
+          },
+          "Fixed": {
+            "commit": "79fb073b9a415d2bc9b410b7ff024300bbb9a572",
+            "failedChecks": [],
+            "outputSha256": "7792912eaccffe19df675258ab6fddf7ca4709edadb4a4fdb8809cac449984d9",
+            "passed": true,
+            "pngSha256": "e07f7075b28e4e049ef83d36479862d4267e51fb5471c504a5c4fa8e5464c187",
+            "saved": {
+              "bold": [],
+              "marked": [
+                "Hoist the red pennant."
+              ]
+            }
+          }
+        },
+        "screenshot": "delete-first-equal-word.png",
+        "screenshotSha256": "6b29dc7fc849e341688ffbd069b6d4e677f3d65246b549b690bd280a2db35c9e"
+      },
+      "delete-first-equal-word-control": {
+        "control": true,
+        "issue": "JSv4/Docxodus#2037",
+        "renderers": {
+          "Before": {
+            "commit": "fa616acd85b6db3e1ec9fd16ab0a0ede83885c62",
+            "failedChecks": [],
+            "outputSha256": "7792912eaccffe19df675258ab6fddf7ca4709edadb4a4fdb8809cac449984d9",
+            "passed": true,
+            "pngSha256": "8e3a1f4440c2fff50946253cdf23dd3add7f393d4b2913481e1e980831dafd1b",
+            "saved": {
+              "bold": [],
+              "marked": [
+                "Hoist the red pennant."
+              ]
+            }
+          },
+          "Fixed": {
+            "commit": "79fb073b9a415d2bc9b410b7ff024300bbb9a572",
+            "failedChecks": [],
+            "outputSha256": "7792912eaccffe19df675258ab6fddf7ca4709edadb4a4fdb8809cac449984d9",
+            "passed": true,
+            "pngSha256": "5c95f03c29354f1ee85db7836d2efacf4924620e9c9375521b534440c1d637d7",
+            "saved": {
+              "bold": [],
+              "marked": [
+                "Hoist the red pennant."
+              ]
+            }
+          }
+        },
+        "screenshot": "delete-first-equal-word-control.png",
+        "screenshotSha256": "5a4f9dcc58664e38df6a91dd40fa33c581d5579c5918ad58a08bafb0c6b1b315"
+      }
+    },
+    "earlierCases": {
+      "atom-delete": {
+        "Before": true,
+        "Fixed": true
+      },
+      "atom-delete-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "atom-edits": {
+        "Before": true,
+        "Fixed": true
+      },
+      "atom-edits-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "backspace-beside-citation": {
+        "Before": true,
+        "Fixed": true
+      },
+      "backspace-beside-citation-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "backspace-over-deletion-to-citation": {
+        "Before": true,
+        "Fixed": true
+      },
+      "backspace-over-deletion-to-citation-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "bold-collapsed-caret": {
+        "Before": true,
+        "Fixed": true
+      },
+      "bold-collapsed-caret-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-atom": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-atom-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-deletion": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-deletion-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-field": {
+        "Before": true,
+        "Fixed": true
+      },
+      "break-before-field-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "caret": {
+        "Before": true,
+        "Fixed": true
+      },
+      "caret-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "clipboard-html": {
+        "Before": true,
+        "Fixed": true
+      },
+      "clipboard-html-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "copy": {
+        "Before": true,
+        "Fixed": true
+      },
+      "copy-classes": {
+        "Before": true,
+        "Fixed": true
+      },
+      "copy-classes-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "copy-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-before-citation-join": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-before-citation-join-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-before-citation-tab": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-before-citation-tab-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-end-of-split-note-part": {
+        "Before": true,
+        "Fixed": true
+      },
+      "delete-end-of-split-note-part-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "empty-field-typing": {
+        "Before": true,
+        "Fixed": true
+      },
+      "empty-field-typing-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-before-deletion": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-before-deletion-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-over-text-after-citation": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-over-text-after-citation-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-over-word": {
+        "Before": true,
+        "Fixed": true
+      },
+      "enter-over-word-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "host-copy": {
+        "Before": true,
+        "Fixed": true
+      },
+      "host-copy-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "link-display-text": {
+        "Before": true,
+        "Fixed": true
+      },
+      "link-display-text-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-citation-delete": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-citation-delete-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-deletion-shown": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-deletion-shown-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-number-click": {
+        "Before": true,
+        "Fixed": true
+      },
+      "list-number-click-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "note-enter": {
+        "Before": true,
+        "Fixed": true
+      },
+      "note-enter-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "paste-formatting": {
+        "Before": true,
+        "Fixed": true
+      },
+      "paste-formatting-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "picture-backspace": {
+        "Before": true,
+        "Fixed": true
+      },
+      "picture-backspace-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "picture-typing": {
+        "Before": true,
+        "Fixed": true
+      },
+      "picture-typing-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "review-count": {
+        "Before": true,
+        "Fixed": true
+      },
+      "review-count-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "revision-target": {
+        "Before": true,
+        "Fixed": true
+      },
+      "revision-target-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "script-link-display-text": {
+        "Before": true,
+        "Fixed": true
+      },
+      "script-link-display-text-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "space-after-field": {
+        "Before": true,
+        "Fixed": true
+      },
+      "space-after-field-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "tab-after-typing": {
+        "Before": true,
+        "Fixed": true
+      },
+      "tab-after-typing-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "tab-before-atom": {
+        "Before": true,
+        "Fixed": true
+      },
+      "tab-before-atom-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "type-after-deletion-after-citation": {
+        "Before": true,
+        "Fixed": true
+      },
+      "type-after-deletion-after-citation-control": {
+        "Before": true,
+        "Fixed": true
+      },
+      "type-over-text-after-citation": {
+        "Before": true,
+        "Fixed": true
+      },
+      "type-over-text-after-citation-control": {
+        "Before": true,
+        "Fixed": true
+      }
+    },
+    "suite": "editor-ui-v8",
+    "summaries": {
+      "Before": {
+        "complete": true,
+        "controlsPassed": true,
+        "observed": 74,
+        "passed": 73,
+        "required": 74
+      },
+      "Fixed": {
+        "complete": true,
+        "controlsPassed": true,
+        "observed": 74,
+        "passed": 74,
+        "required": 74
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Runs of the whole editor diagnostic; not a suite score. No reference application capture."
+}

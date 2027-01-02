@@ -30,7 +30,7 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             root = Path(folder)
             declared = editor_fixtures.generate(root)
             self.assertEqual(declared, editor_fixtures.validate(root))
-            self.assertEqual(36, sum(c['control'] for c in declared['cases']))
+            self.assertEqual(37, sum(c['control'] for c in declared['cases']))
             first = read_json(root / 'fixtures/editor/manifest.json')
             first['cases'][0]['expected']['badge'] = '2 changes'
             write_json(root / 'fixtures/editor/manifest.json', first)
@@ -529,9 +529,18 @@ class EditorDiagnosticContractTests(unittest.TestCase):
             + para(runs=run('Signal the pilot') + cite(2) + run(' at dusk.X'))))[1]
         self.assertFalse(dropped['notes'])
 
+    def test_keeping_the_word_that_was_deleted_fails(self):
+        para, run = editor_fixtures.para, editor_fixtures.run
+        def checks(*runs):
+            return self._keys('delete-first-equal-word', body=para(runs=''.join(runs)))[1]
+        self.assertTrue(all(checks(run('Hoist the red pennant.')).values()))
+        # The same text, but the bold word is the one that stayed.
+        wrong = checks(run('Hoist the '), run('red ', '<w:b/>'), run('pennant.'))
+        self.assertEqual(['bold'], [name for name, passed in wrong.items() if not passed])
+
     def test_key_pairs_differ_only_in_their_trigger(self):
         cases = {c['id']: c for c in editor_fixtures.validate()['cases'] if 'keys' in c
-                 and c['issue'] not in ('JSv4/Docxodus#1958', 'JSv4/Docxodus#2004')}
+                 and c['issue'] not in ('JSv4/Docxodus#1958', 'JSv4/Docxodus#2004', 'JSv4/Docxodus#2037')}
         self.assertEqual(12, len(cases))
         self.assertEqual({c['issue'] for c in cases.values()},
                          {f'JSv4/Docxodus#{n}' for n in (1924, 1925, 1926, 1927, 1928)})

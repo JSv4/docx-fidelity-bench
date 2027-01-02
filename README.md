@@ -1,3 +1,20 @@
+`redline-v72` adds three comparison-track cases for [JSv4/Docxodus#2034](https://github.com/JSv4/Docxodus/issues/2034). Words
+were added or removed just before an inline content control that starts with a space. The redline must keep the control and
+its text, and give back both documents:
+- `redline-control-edge-insertion` lost the control's text on reject.
+- `redline-control-edge-deletion` left an empty control on accept and wrote the control's text twice on reject.
+
+In the control case the space stands outside the content control. No check is new. Docxodus `main` fa616acd fails both
+reproducers and passes the control; ee72df03, which has the unmerged fix
+([JSv4/Docxodus#2039](https://github.com/JSv4/Docxodus/pull/2039)), passes all three. All earlier inputs and case assertions are
+unchanged. See [the measured outcomes and labelled screenshots](docs/results/inline-control-edges/README.md).
+
+`editor-ui-v8` adds two browser cases for [JSv4/Docxodus#2037](https://github.com/JSv4/Docxodus/issues/2037):
+`delete-first-equal-word` deletes the first of two equal words beside each other, which alone is bold; no bold may be left
+(control: the two words differ). `main` fa616acd fails the reproducer and passes the control; 79fb073b, which has the unmerged fix
+([JSv4/Docxodus#2038](https://github.com/JSv4/Docxodus/pull/2038)), passes both. The seventy-two earlier editor cases are
+unchanged. See [the measured outcomes and labelled screenshots](docs/results/delete-equal-word/README.md).
+
 `redline-v71` adds three comparison-track cases for [JSv4/Docxodus#2033](https://github.com/JSv4/Docxodus/issues/2033). A
 space between two words became a no-break space. The redline must track that space and leave the words around it alone:
 - `redline-respelled-space` and `redline-respelled-space-beside-edit` (where a word further on changed too) had the matched
@@ -799,8 +816,8 @@ An additional [unweighted editor browser diagnostic](docs/editor/README.md) cove
 counts/targets, tab caret movement and native plain/rich clipboard actions with ten original
 reproducer/control inputs (`editor-ui-v1`; `editor-ui-v2` adds eight field-atom inputs, `editor-ui-v3` eight
 line-break, list and paste inputs, `editor-ui-v4` twenty-six picture, field, link and citation inputs,
-`editor-ui-v5` twelve key and click inputs, `editor-ui-v6` six citation inputs and `editor-ui-v7` two
-selection inputs, above).
+`editor-ui-v5` twelve key and click inputs, `editor-ui-v6` six citation inputs and `editor-ui-v7` and
+`editor-ui-v8` two selection inputs each, above).
 [Labeled before/after evidence](docs/results/editor-review-tabs/README.md)
 records five baseline failures, five passing controls and ten candidate passes. The PDF and
 redline suites and their metrics are unchanged.
