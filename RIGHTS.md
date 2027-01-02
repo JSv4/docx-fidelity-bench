@@ -1,3 +1,8 @@
+The four redline cases for Docxodus #2040 contain original harbour text and literal OOXML authored in
+`bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The four
+screenshot sheets in `docs/results/empty-control-equation-link/` show LibreOffice PDFs of those inputs, the authored outputs and
+Docxodus's outputs, composed by that folder's `Compose.py`; no Word output is included.
+
 The three redline cases for Docxodus #2034 contain original harbour text and literal OOXML authored in
 `bench/redline_fixtures.py`. No product fixture, test, helper, document, image or font program is imported. The three
 screenshot sheets in `docs/results/inline-control-edges/` show LibreOffice PDFs of those inputs, the authored outputs and
