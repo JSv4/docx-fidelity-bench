@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v73', 'version': 73}
+SUITE = {'id': 'redline-v74', 'version': 74}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -442,6 +442,7 @@ def generate():
     respelled_spaces(corpus)
     inline_control_edges(corpus)
     empty_controls_and_equation_links(corpus)
+    renumbered_pictures(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5583,3 +5584,61 @@ def empty_controls_and_equation_links(corpus):
                        body(t('barge')), body(t('ferry')), body(change(rev, 'barge', 'ferry')),
                        [untracked('The', 'needs', 'at low water.', CLOSING), paragraph_count(2),
                         {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2}])
+
+
+def renumbered_pictures(corpus):
+    """A figure removed before a picture, whose two ids are renumbered in the revised document.
+
+    A picture has two ids: `wp:docPr/@id`, one per drawing in the document, and `pic:cNvPr/@id`, its own id inside the
+    graphic. After a figure before it was removed, one real Word document numbered the picture that followed one lower in
+    both; this was not reproduced in a controlled Word session. Docxodus `fa616acd` ignored the first id when it compared
+    drawings and kept the second, so it deleted the unchanged picture and inserted it again. Accepting and rejecting are right
+    either way, so `revision-count` carries the requirement: the removed figure, its run and its paragraph mark, is the only
+    change. The control also changes the picture's image, which the comparison must mark; `inline-trees` reads each side's
+    images by their bytes."""
+    figure, picture, changed = (png(8, 8, lambda x, y, rgb=rgb: rgb) for rgb in ((0x22, 0x66, 0x88), (176, 64, 32), (0, 128, 128)))
+    images = {'rFigure': figure, 'rPicture': picture, 'rChanged': changed}
+    hashes = {rid: hashlib.sha256(payload).hexdigest() for rid, payload in images.items()}
+    intro = 'The harbour office posts two plans at the gate.'
+
+    def drawing(number, name, rid):
+        return ('<w:r><w:drawing xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+                'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+                'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+                f'<wp:inline><wp:extent cx="914400" cy="457200"/><wp:docPr id="{number}" name="{name}"/><a:graphic>'
+                '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>'
+                f'<pic:nvPicPr><pic:cNvPr id="{number}" name="{name}"/><pic:cNvPicPr/></pic:nvPicPr>'
+                f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+                '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="457200"/></a:xfrm>'
+                '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
+                '</wp:inline></w:drawing></w:r>')
+
+    def document(body, *rids):
+        return {'body': p(t(intro)) + body + p(t(CLOSING)),
+                'relations_extra': [(rid, 'image', f'media/{rid[1:].lower()}.png') for rid in rids],
+                'content_types_extra': '<Default Extension="png" ContentType="image/png"/>',
+                'extra_parts': {f'word/media/{rid[1:].lower()}.png': images[rid] for rid in rids}}
+
+    removed, kept = drawing(1, 'Harbour map', 'rFigure'), drawing(2, 'Quay plan', 'rPicture')
+    assets = ('All text is generated here. word/media/*.png are original single-colour 8x8 PNG squares written by fixtures.png '
+              'in this function; no other images or embedded font files')
+    for control in (False, True):
+        rev = Revisions()
+        revised = drawing(1, 'Quay plan', 'rChanged' if control else 'rPicture')
+        left, right = p(removed) + p(kept), p(revised)
+        tracked = p(rev.dele(removed), mark=rev.mark('del')) + (
+            p(rev.dele(kept), mark=rev.mark('del')) + p(rev.ins(revised.replace('<wp:docPr id="1"', '<wp:docPr id="3"')), mark=rev.mark('ins')) if control else p(kept))
+        checks = [untracked(intro, CLOSING)]
+        if control:
+            checks += [{'type': 'inline-trees', 'version': 1, 'scope': scope, 'name': 'drawing',
+                        'trees': [ET.tostring(e, encoding='unicode') for e in
+                                  ET.fromstring(f'<root {NAMESPACES}>{content}</root>').iter(f'{{{W}}}drawing')],
+                        'images': hashes} for scope, content in (('rejected', left), ('accepted', right))]
+        else:
+            checks.append({'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2})
+        corpus.compare('redline-renumbered-picture' + ('-control' if control else ''), 'revisions',
+                       'control' if control else 'reproducer', None,
+                       'A figure removed before a picture ' + ('whose image changed' if control else 'that did not change')
+                       + ', both of whose ids the revised document numbers one lower',
+                       document(left, 'rFigure', 'rPicture'), document(right, 'rChanged' if control else 'rPicture'),
+                       document(tracked, 'rFigure', 'rPicture', *(['rChanged'] if control else [])), checks, assets=assets)

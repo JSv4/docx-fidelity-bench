@@ -1,0 +1,83 @@
+{
+  "builds": {
+    "Authored calibration": "authored-calibration",
+    "Before": "a9e6fb956d6fd4e767cba549ad1b976bac8614b5",
+    "Fixed": "862d9ee0c89499688f7b3b69da54bb9170a826cc"
+  },
+  "cases": {
+    "redline-renumbered-picture": {
+      "inputSha256": "76b337fa1c88b6c826a9cd938b4e72fd59898fcdf141b57980c7399769fada80",
+      "issue": null,
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "18396c2c024076892d29f87e8cfd4d59fcd4d835c13d67682fe8a2a977249201",
+          "revisionRecords": 2,
+          "score": 100.0
+        },
+        "Before": {
+          "commit": "a9e6fb956d6fd4e767cba549ad1b976bac8614b5",
+          "diffs": {},
+          "failedChecks": [
+            "assertion-revision-count"
+          ],
+          "outputSha256": "d8108dab7a7986057bb73a3eedf820c4a020edb5d7c986a414426ceb2c36f524",
+          "revisionRecords": 6,
+          "score": 0.0
+        },
+        "Fixed": {
+          "commit": "862d9ee0c89499688f7b3b69da54bb9170a826cc",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "af49ef3da4c44014d0457113ce4d9414eeeacb9e90e452e6bffe2ca4ba2f94c0",
+          "revisionRecords": 2,
+          "score": 100.0
+        }
+      },
+      "screenshot": "redline-renumbered-picture.png",
+      "screenshotSha256": "32ff14e6f4697130512683e563babe3da294d402b94ce79d25e5ac4fe1ab6991"
+    },
+    "redline-renumbered-picture-control": {
+      "inputSha256": "76b337fa1c88b6c826a9cd938b4e72fd59898fcdf141b57980c7399769fada80",
+      "issue": null,
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "550f84783c9c917f11e930d03e147374a537939fb9659372d2714a43076dbf36",
+          "revisionRecords": 6,
+          "score": 100.0
+        },
+        "Before": {
+          "commit": "a9e6fb956d6fd4e767cba549ad1b976bac8614b5",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "3bd6e9eb57d0a66178ed435fce29f428cf8f6e88a280b4f7569be0954fcfa2e5",
+          "revisionRecords": 6,
+          "score": 100.0
+        },
+        "Fixed": {
+          "commit": "862d9ee0c89499688f7b3b69da54bb9170a826cc",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "3bd6e9eb57d0a66178ed435fce29f428cf8f6e88a280b4f7569be0954fcfa2e5",
+          "revisionRecords": 6,
+          "score": 100.0
+        }
+      },
+      "screenshot": "redline-renumbered-picture-control.png",
+      "screenshotSha256": "59f41bb9b9ed7261db73f42637bd686282ca8032c9aa190868a486ae318257e4"
+    }
+  },
+  "composeSha256": "c8052d9e54ef139995b15191cd1f68e2b12c2cae948a5df7bfccb565fbfd6da1",
+  "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+  "metric": 42,
+  "schema": 1,
+  "scope": "Focused runs of the two new comparison-track cases; not a suite score. No reference application capture.",
+  "suite": "redline-v74"
+}

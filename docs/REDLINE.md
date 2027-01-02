@@ -1690,3 +1690,25 @@ unchanged.
 
 Not cased: several reviewers, moved paragraphs, and links that hold only right-to-left text. The tests in JSv4/Docxodus#2041 cover them.
 [Measured outcomes](results/empty-control-equation-link/README.md).
+
+## A picture whose two ids the revised document renumbers
+
+`redline-v74` adds one reproducer and one control with the `compare` operation. A picture has two ids: `wp:docPr/@id`, one
+per drawing in the document, and `pic:cNvPr/@id`, the picture's own id inside its graphic. In both cases a figure is removed,
+and the revised document numbers the picture after it one lower in both ids. One real Word document showed this after a
+figure was removed; it was not reproduced in a controlled Word session.
+
+| Case | The picture after the removed figure | Most revisions |
+| --- | --- | --- |
+| `redline-renumbered-picture` | the same image and name | 2 |
+| `redline-renumbered-picture-control` | another image, the same name | not limited |
+
+`a9e6fb95` ignored `wp:docPr/@id` when it compared drawings but kept `pic:cNvPr/@id`, so it deleted the unchanged picture and
+inserted it again. Accepting and rejecting still gave the two documents, and the semantic view records a drawing only as an
+object marker, so the round trip does not catch it: `revision-count` does. A correct redline holds two revision records, the
+deletions of the removed figure's run and of its paragraph mark. In the control the picture's image changed, and the redline
+must mark it: `inline-trees` reads each resolved side's drawings, with the SHA-256 of their image bytes. How Word compares
+these inputs was not captured. No metric contract changes. Earlier inputs and case assertions are unchanged.
+
+Not cased: a picture whose name changes, which Docxodus's own unit test covers, and floating (anchored) pictures.
+[Measured outcomes](results/renumbered-pictures/README.md).

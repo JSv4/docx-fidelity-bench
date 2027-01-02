@@ -1,3 +1,10 @@
+`redline-v74` adds two comparison-track cases, a reproducer and a control, for a picture whose two ids the revised document
+renumbers after a figure before it was removed. `redline-renumbered-picture` keeps the picture's image and name, and the
+redline deleted and inserted it again (control: the image changes too, and the redline must mark it). There is no Docxodus
+issue, so the cases carry no `issue`. No check is new. Docxodus `main` a9e6fb95 fails the reproducer and passes the control;
+862d9ee0, which has the unmerged fix (<DOCXODUS_PR_URL>), passes both. All earlier inputs and case assertions are unchanged.
+See [the measured outcomes and labelled screenshots](docs/results/renumbered-pictures/README.md).
+
 `redline-v73` adds four comparison-track cases, two reproducers and two controls, for
 [JSv4/Docxodus#2040](https://github.com/JSv4/Docxodus/issues/2040):
 - `redline-empty-control-between-edits` replaces the words on both sides of an empty inline content control, which was written twice
