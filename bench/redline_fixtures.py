@@ -25,7 +25,7 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 FONT = 'Liberation Serif'
 AUTHOR = 'Bench'
 DATE = '2026-01-01T00:00:00Z'
-SUITE = {'id': 'redline-v72', 'version': 72}
+SUITE = {'id': 'redline-v73', 'version': 73}
 NAMESPACES = (f'xmlns:w="{W}" xmlns:r="{R}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
               'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
               'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"')
@@ -441,6 +441,7 @@ def generate():
     deleted_moved_tables(corpus)
     respelled_spaces(corpus)
     inline_control_edges(corpus)
+    empty_controls_and_equation_links(corpus)
     registry ={'schema': 1, 'suite': dict(SUITE, cases=[c['id'] for c in corpus.cases]), 'cases': corpus.cases}
     target = ROOT / 'fixtures' / 'redline' / 'manifest.json'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5537,4 +5538,48 @@ def inline_control_edges(corpus):
                        body(t(added) if removed else ''), body('' if removed else t(added)),
                        body(rev.dele(t(added)) if removed else rev.ins(t(added))),
                        [untracked(start, 'weekly', end.strip(), CLOSING), paragraph_count(2),
+                        {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2}])
+
+
+def empty_controls_and_equation_links(corpus):
+    """An empty inline content control between two replaced words, and a link that holds only an equation (JSv4/Docxodus#2040).
+
+    An empty control gives a comparison nothing to match. Docxodus `d267e3cc` wrote it with the deleted words and again with the
+    inserted ones, so accepting and rejecting each gave two. In its control case only the word before the content control changes.
+    The space between the two replaced words may be replaced with them, each word and space a revision of its own.
+    It also left a link that holds only an equation out of the redline, although nothing in the link changed: a comparison first
+    accepts the changes its inputs already have, and that step dropped such a link. In its control case the link holds a word too."""
+    def change(rev, old, new):
+        return rev.dele(t(old)) + rev.ins(t(new))
+
+    closing = p(t(CLOSING))
+    empty = '<w:sdt><w:sdtPr><w:tag w:val="Berth"/><w:id w:val="2040"/></w:sdtPr><w:sdtContent/></w:sdt>'
+    for case_id, kind, what, after in [
+            ('empty-control-between-edits', 'reproducer', 'The words on both sides of an empty inline content control replaced', ('morning', 'evening')),
+            ('empty-control-between-edits-control', 'control', 'Only the word before an empty inline content control replaced', ('morning', 'morning'))]:
+        rev = Revisions()
+
+        def body(first, second):
+            return {'body': p(t('Moor the ') + first + t(' ') + empty + second + t(' tide at the north quay.')) + closing}
+
+        edited = after[0] != after[1]
+        corpus.compare('redline-' + case_id, 'revisions', kind, 'JSv4/Docxodus#2040', what,
+                       body(t('barge'), t(after[0])), body(t('ferry'), t(after[1])),
+                       body(change(rev, 'barge', 'ferry'), change(rev, *after) if edited else t(after[0])),
+                       [untracked('Moor the', 'tide at the north quay.', CLOSING), paragraph_count(2),
+                        {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 6 if edited else 2}])
+
+    equation = '<m:oMath><m:r><m:t>d=3</m:t></m:r></m:oMath>'
+    closing = p('<w:bookmarkStart w:id="1" w:name="Depth"/>' + t(CLOSING) + '<w:bookmarkEnd w:id="1"/>')
+    for case_id, kind, what, word in [
+            ('equation-link-beside-edit', 'reproducer', 'A word replaced beside a link that holds only an equation', ''),
+            ('equation-link-beside-edit-control', 'control', 'A word replaced beside a link that holds a word and an equation', 'depth ')]:
+        rev, link = Revisions(), '<w:hyperlink w:anchor="Depth">' + (t(word) if word else '') + equation + '</w:hyperlink>'
+
+        def body(changed):
+            return {'body': p(t('The ') + changed + t(' needs ') + link + t(' at low water.')) + closing}
+
+        corpus.compare('redline-' + case_id, 'revisions', kind, 'JSv4/Docxodus#2040', what,
+                       body(t('barge')), body(t('ferry')), body(change(rev, 'barge', 'ferry')),
+                       [untracked('The', 'needs', 'at low water.', CLOSING), paragraph_count(2),
                         {'type': 'revision-count', 'version': 1, 'scope': 'redline', 'max': 2}])

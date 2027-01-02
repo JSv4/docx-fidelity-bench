@@ -1669,3 +1669,24 @@ Earlier inputs and case assertions are unchanged.
 
 Not cased: smart tags, controls inside links and moved paragraphs. The tests in JSv4/Docxodus#2039 cover them.
 [Measured outcomes](results/inline-control-edges/README.md).
+
+## An empty inline content control, and a link holding an equation (Docxodus #2040)
+
+`redline-v73` adds two reproducers, each with a control, using the `compare` operation.
+
+| Case | Change | Most revisions |
+| --- | --- | --- |
+| `redline-empty-control-between-edits` | the words on both sides of an empty inline content control replaced | 6 |
+| `redline-empty-control-between-edits-control` | only the word before it replaced | 2 |
+| `redline-equation-link-beside-edit` | a word replaced beside a link that holds only an equation | 2 |
+| `redline-equation-link-beside-edit-control` | the same, and the link holds a word too | 2 |
+
+`d267e3cc` wrote the empty content control twice, so accepting and rejecting each gave two. An empty control draws nothing, so
+only the markup round trips see it, not LibreOffice's. It also left the link and its equation out of the redline, so neither
+accepting nor rejecting gave them back; both round trips see that. Six revisions are allowed in the first case because Docxodus
+replaces the space between the two words with them, and writes each word and space as a revision of its own. The count is the
+same before and after the fix. How Word compares these inputs was not captured. No metric contract changes. Earlier inputs and case assertions are
+unchanged.
+
+Not cased: several reviewers, moved paragraphs, and links that hold only right-to-left text. The tests in JSv4/Docxodus#2041 cover them.
+[Measured outcomes](results/empty-control-equation-link/README.md).

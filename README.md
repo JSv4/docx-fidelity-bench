@@ -1,3 +1,14 @@
+`redline-v73` adds four comparison-track cases, two reproducers and two controls, for
+[JSv4/Docxodus#2040](https://github.com/JSv4/Docxodus/issues/2040):
+- `redline-empty-control-between-edits` replaces the words on both sides of an empty inline content control, which was written twice
+  (control: only one side changes).
+- `redline-equation-link-beside-edit` replaces a word beside a link that holds only an equation, and the redline lacked the link
+  (control: the link holds a word too).
+
+No check is new. Docxodus `main` d267e3cc fails both reproducers and passes the controls; 1efc835f, which has the unmerged fix
+([JSv4/Docxodus#2041](https://github.com/JSv4/Docxodus/pull/2041)), passes all four. All earlier inputs and case assertions are
+unchanged. See [the measured outcomes and labelled screenshots](docs/results/empty-control-equation-link/README.md).
+
 `redline-v72` adds three comparison-track cases for [JSv4/Docxodus#2034](https://github.com/JSv4/Docxodus/issues/2034). Words
 were added or removed just before an inline content control that starts with a space. The redline must keep the control and
 its text, and give back both documents:

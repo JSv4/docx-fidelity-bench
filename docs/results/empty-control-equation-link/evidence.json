@@ -1,0 +1,229 @@
+{
+  "builds": {
+    "Authored calibration": "authored-calibration",
+    "Before": "d267e3cc7215007e40139f031b1f9e35b3600745",
+    "Fixed": "1efc835fb07386d0bbe60eeb911987714ae24faf"
+  },
+  "cases": {
+    "redline-empty-control-between-edits": {
+      "inputSha256": "df16c9f4c2c55608c9ffb6ccc1bafad5ace5f0318c4cbd4a8d491a70f4852334",
+      "issue": "JSv4/Docxodus#2040",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "6b3354f77a1eaa07231620842750e02bda65837cc3de8087f89ffc32fc0f8efb",
+          "score": 100.0,
+          "trackedCharacters": 24
+        },
+        "Before": {
+          "commit": "d267e3cc7215007e40139f031b1f9e35b3600745",
+          "diffs": {
+            "markup-accepted": [
+              "--- expected",
+              "+++ actual",
+              "@@ -5,3 +5,6 @@",
+              " m|sdt-end",
+              "-t|evening tide at the north quay.",
+              "+t|evening",
+              "+m|sdt-begin",
+              "+m|sdt-end",
+              "+t| tide at the north quay.",
+              " p|body|"
+            ],
+            "markup-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,6 @@",
+              " p|body|",
+              "-t|Moor the barge ",
+              "+t|Moor the ",
+              "+m|sdt-begin",
+              "+m|sdt-end",
+              "+t|barge ",
+              " m|sdt-begin"
+            ]
+          },
+          "failedChecks": [
+            "markup-accepted",
+            "markup-rejected"
+          ],
+          "outputSha256": "6a54dee58a804dbe5b03c870c0e8d4c619894f4deb78739be5b748148cda8cde",
+          "score": 0.0,
+          "trackedCharacters": 26
+        },
+        "Fixed": {
+          "commit": "1efc835fb07386d0bbe60eeb911987714ae24faf",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "c65704ff3e9ead6bd3dd6694a9325b337d7802922294b3d7e5b86d95ca1ed34f",
+          "score": 100.0,
+          "trackedCharacters": 26
+        }
+      },
+      "screenshot": "redline-empty-control-between-edits.png",
+      "screenshotSha256": "b24d024529d388dfe102d40a709586dbf24338e6065915cf3c0fd97a1a5ea111"
+    },
+    "redline-empty-control-between-edits-control": {
+      "inputSha256": "df16c9f4c2c55608c9ffb6ccc1bafad5ace5f0318c4cbd4a8d491a70f4852334",
+      "issue": "JSv4/Docxodus#2040",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "88194ab75a7edf25aace1291609400344d8b6c854c45bf2b8f4da37bba8ccd7d",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "d267e3cc7215007e40139f031b1f9e35b3600745",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "8604ac1de4b0da47598bcccf90f7aab7af67c2dacad10783a497b74ec2c4caa7",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Fixed": {
+          "commit": "1efc835fb07386d0bbe60eeb911987714ae24faf",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "8604ac1de4b0da47598bcccf90f7aab7af67c2dacad10783a497b74ec2c4caa7",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-empty-control-between-edits-control.png",
+      "screenshotSha256": "2187ec80d15ab686201d7d9e7c78f58544299d64097d043aaa0f4ddc935cd680"
+    },
+    "redline-equation-link-beside-edit": {
+      "inputSha256": "d62e103a5bf1746e0fcb10bfa959db2e32d56dd33ea26c634fd2e46e1f3f9b95",
+      "issue": "JSv4/Docxodus#2040",
+      "kind": "reproducer",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "3c7a185da0d442494dd8da9e0385b4940ad9844330176a3f89a896b9470fe471",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "d267e3cc7215007e40139f031b1f9e35b3600745",
+          "diffs": {
+            "libreoffice-accepted": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,3 @@",
+              " p|body",
+              "-t|The ferry needs d=3 at low water.",
+              "+t|The ferry needs  at low water.",
+              " p|body"
+            ],
+            "libreoffice-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,3 +2,3 @@",
+              " p|body",
+              "-t|The barge needs d=3 at low water.",
+              "+t|The barge needs  at low water.",
+              " p|body"
+            ],
+            "markup-accepted": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,9 +2,3 @@",
+              " p|body|",
+              "-t|The ferry needs ",
+              "-m|hyperlink-begin",
+              "-m|oMath-begin",
+              "-t|d=3",
+              "-m|oMath-end",
+              "-m|hyperlink-end",
+              "-t| at low water.",
+              "+t|The ferry needs  at low water.",
+              " p|body|"
+            ],
+            "markup-rejected": [
+              "--- expected",
+              "+++ actual",
+              "@@ -2,9 +2,3 @@",
+              " p|body|",
+              "-t|The barge needs ",
+              "-m|hyperlink-begin",
+              "-m|oMath-begin",
+              "-t|d=3",
+              "-m|oMath-end",
+              "-m|hyperlink-end",
+              "-t| at low water.",
+              "+t|The barge needs  at low water.",
+              " p|body|"
+            ]
+          },
+          "failedChecks": [
+            "markup-accepted",
+            "markup-rejected",
+            "libreoffice-accepted",
+            "libreoffice-rejected"
+          ],
+          "outputSha256": "135f31ca4c09986c45de5a0a3e48079508830b958d35f00151dfc24c42d811f0",
+          "score": 0.0,
+          "trackedCharacters": 10
+        },
+        "Fixed": {
+          "commit": "1efc835fb07386d0bbe60eeb911987714ae24faf",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "f88a7b26b820b0e2838b643797435c2da1f67a59e555fe4b13f612c9cdd22665",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-equation-link-beside-edit.png",
+      "screenshotSha256": "bbbcb5bbe858d068cf4768d35deff37ef1bb0a28aabf1d9d7dc6d3d3b4717658"
+    },
+    "redline-equation-link-beside-edit-control": {
+      "inputSha256": "0336ee85f6c1911ca4bc48bd407caa8916cba66acd5ecadeb44af73cf82d5133",
+      "issue": "JSv4/Docxodus#2040",
+      "kind": "control",
+      "renderers": {
+        "Authored calibration": {
+          "commit": "authored-calibration",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "9bf404b641a3c5fea4eb04a668e72442a0dbd8f75746f0e0e2b610274b7c2b2c",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Before": {
+          "commit": "d267e3cc7215007e40139f031b1f9e35b3600745",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "64e143ad1485a60f5cafe9a39c268a53e688a4913daf4cd98c90e71600cb93a5",
+          "score": 100.0,
+          "trackedCharacters": 10
+        },
+        "Fixed": {
+          "commit": "1efc835fb07386d0bbe60eeb911987714ae24faf",
+          "diffs": {},
+          "failedChecks": [],
+          "outputSha256": "64e143ad1485a60f5cafe9a39c268a53e688a4913daf4cd98c90e71600cb93a5",
+          "score": 100.0,
+          "trackedCharacters": 10
+        }
+      },
+      "screenshot": "redline-equation-link-beside-edit-control.png",
+      "screenshotSha256": "ca7a2c3941d20df4513d5795094f05648da9803c7cbea409ddaeb47dc69fbe2d"
+    }
+  },
+  "composeSha256": "e5bcf433d7e53f56b0e65984cf21888a3268420ea6c434661e2b1e90c17b99aa",
+  "libreoffice": "LibreOffice 25.8.7.3 580(Build:3)",
+  "metric": 42,
+  "schema": 1,
+  "scope": "Focused runs of the four new comparison-track cases; not a suite score. No reference application capture.",
+  "suite": "redline-v73"
+}
